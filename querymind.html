@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --bg:#f4f5fb;--bg2:#eceef8;--surface:#fff;--surface2:#f9fafd;
+  --border:#e1e4f0;--border2:#ccd0e6;
+  --accent:#5746ea;--accent-lt:#f0effe;--accent-dk:#4334d3;
+  --purple:#7c3aed;--purple-lt:#f5f0ff;
+  --teal:#0d9488;--teal-lt:#e6faf8;
+  --amber:#d97706;--amber-lt:#fef8ec;
+  --red:#dc2626;--red-lt:#fef2f2;
+  --green:#16a34a;--green-lt:#f0fdf4;
+  --txt:#0f1130;--txt2:#3d4175;--txt3:#7e84b0;--txt4:#b4b8d4;
+  --fd:'Plus Jakarta Sans',sans-serif;--fb:'Inter',sans-serif;
+  --r:8px;--r2:12px;--sidebar:292px;--hh:56px;--detail:316px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--fb);background:var(--bg);color:var(--txt);font-size:14px;line-height:1.5}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+
+/* ── HEADER ── */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:300;height:var(--hh);background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 20px;gap:0}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;font-family:var(--fd);font-weight:800;font-size:17px;color:var(--txt);letter-spacing:-.025em;flex-shrink:0}
+.logo-mark{width:30px;height:30px;background:linear-gradient(135deg,var(--accent) 0%,var(--purple) 100%);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;box-shadow:0 2px 8px rgba(87,70,234,.3)}
+.logo em{color:var(--accent);font-style:normal}
+.logo-tag{font-size:9px;font-weight:600;background:var(--accent-lt);color:var(--accent);padding:2px 6px;border-radius:20px;margin-left:2px;letter-spacing:.03em;align-self:center}
+.hdr-nav{display:flex;align-items:center;gap:1px;margin-left:20px}
+.hdr-nav a{padding:5px 11px;font-size:12.5px;color:var(--txt2);text-decoration:none;border-radius:6px;transition:all .12s;font-weight:500}
+.hdr-nav a:hover{background:var(--bg2);color:var(--txt)}
+.hdr-nav a.on{background:var(--accent-lt);color:var(--accent);font-weight:600}
+.hdr-r{margin-left:auto;display:flex;align-items:center;gap:8px}
+.btn{padding:6px 14px;font-size:12px;font-weight:600;border-radius:6px;cursor:pointer;font-family:var(--fb);text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:all .12s;border:1px solid var(--border);color:var(--txt2);background:transparent}
+.btn:hover{background:var(--bg2)}
+.btn-p{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-p:hover{background:var(--accent-dk)}
+.country-sel{padding:5px 8px;font-size:12px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--txt2);font-family:var(--fb);outline:none;cursor:pointer;min-width:130px}
+.country-sel:focus{border-color:var(--accent)}
+
+/* ── SHELL ── */
+.shell{margin-top:var(--hh);display:flex;height:calc(100vh - var(--hh));overflow:hidden}
+
+/* ── SIDEBAR ── */
+.sidebar{width:var(--sidebar);flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
+.sb-s{padding:13px 16px;border-bottom:1px solid var(--border)}
+.sb-l{font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--txt3);text-transform:uppercase;margin-bottom:8px}
+.sw{position:relative}
+.sw .ti{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:var(--txt3);font-size:14px;pointer-events:none}
+.si{width:100%;padding:8px 9px 8px 32px;background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r);color:var(--txt);font-family:var(--fb);font-size:13px;outline:none;transition:border-color .15s}
+.si::placeholder{color:var(--txt4)}
+.si:focus{border-color:var(--accent);background:var(--surface)}
+.mb{width:100%;margin-top:8px;padding:9px;background:var(--accent);border:none;border-radius:var(--r);color:#fff;font-family:var(--fd);font-weight:700;font-size:13px;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:7px}
+.mb:hover:not(:disabled){background:var(--accent-dk);transform:translateY(-1px);box-shadow:0 4px 16px rgba(87,70,234,.3)}
+.mb:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.sb-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+.sb-row span{font-size:11px;color:var(--txt2);font-weight:500}
+.tog{position:relative;width:34px;height:18px;flex-shrink:0}
+.tog input{opacity:0;width:0;height:0;position:absolute}
+.tog-t{position:absolute;inset:0;background:var(--border2);border-radius:10px;cursor:pointer;transition:background .18s}
+.tog input:checked~.tog-t{background:var(--accent)}
+.tog-k{position:absolute;top:2px;left:2px;width:14px;height:14px;background:#fff;border-radius:50%;transition:transform .18s;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tog input:checked~.tog-k{transform:translateX(16px)}
+.chip-row{display:flex;gap:4px;flex-wrap:wrap}
+.chip{padding:3px 9px;font-size:11px;font-weight:500;border:1px solid var(--border);border-radius:20px;background:transparent;color:var(--txt2);cursor:pointer;transition:all .12s;font-family:var(--fb)}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip.on{background:var(--accent-lt);border-color:var(--accent);color:var(--accent)}
+.sb-scroll{flex:1;overflow-y:auto}
+.hi{padding:9px 16px;border-bottom:1px solid var(--bg2);cursor:pointer;transition:background .1s;display:flex;align-items:center;gap:8px}
+.hi:hover{background:var(--bg)}
+.hi.cur{background:var(--accent-lt);border-left:2px solid var(--accent)}
+.hi-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.hi-txt{font-size:12px;color:var(--txt2);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hi-t{font-size:10px;color:var(--txt4);flex-shrink:0}
+
+/* ── MAIN ── */
+.main{flex:1;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.tbar{height:48px;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 18px;gap:8px;background:var(--surface);flex-shrink:0}
+.tbar-title{font-family:var(--fd);font-weight:700;font-size:13px;color:var(--txt);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:280px}
+.pill{padding:3px 9px;font-size:11px;font-weight:600;border-radius:20px;background:var(--bg2);color:var(--txt3);display:none}
+.pill.v{display:inline-block}
+.vtabs{display:flex;background:var(--bg2);border-radius:6px;padding:2px;gap:1px}
+.vt{padding:4px 10px;font-size:12px;font-weight:500;border-radius:5px;cursor:pointer;color:var(--txt2);transition:all .12s;border:none;background:transparent;font-family:var(--fb);display:flex;align-items:center;gap:4px;white-space:nowrap}
+.vt:hover{color:var(--txt)}
+.vt.on{background:var(--surface);color:var(--txt);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.tbar-acts{display:flex;gap:3px;margin-left:auto}
+.ib{width:30px;height:30px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:6px;background:transparent;color:var(--txt3);cursor:pointer;font-size:15px;transition:all .12s}
+.ib:hover{background:var(--bg2);color:var(--txt)}
+.ib.active{background:var(--accent-lt);color:var(--accent);border-color:var(--accent)}
+
+/* ── CONTENT SPLIT ── */
+.csplit{flex:1;overflow:hidden;display:flex;min-height:0}
+
+/* ── TREE AREA ── */
+.tree-area{flex:1;overflow:auto;padding:24px;background:var(--bg);min-width:0}
+
+/* ── EMPTY STATE ── */
+.empty-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100%;text-align:center;padding:32px 20px;gap:0}
+.hiw{width:100%;max-width:700px;margin:0 auto 28px}
+.hiw-title{font-family:var(--fd);font-size:11px;font-weight:700;color:var(--txt3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+.hiw-flow{display:flex;align-items:flex-start;justify-content:center;gap:0}
+.hiw-step{display:flex;flex-direction:column;align-items:center;gap:7px;flex:1;max-width:110px}
+.hiw-icon{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.s0{background:var(--accent-lt);color:var(--accent)}
+.s1{background:var(--purple-lt);color:var(--purple)}
+.s2{background:var(--teal-lt);color:var(--teal)}
+.s3{background:var(--amber-lt);color:var(--amber)}
+.s4{background:var(--green-lt);color:var(--green)}
+.s5{background:var(--bg2);color:var(--txt3)}
+.hiw-lbl{font-size:11px;font-weight:600;color:var(--txt2);text-align:center;line-height:1.3}
+.hiw-sub{font-size:10px;color:var(--txt3);text-align:center;line-height:1.4}
+.hiw-arr{color:var(--border2);font-size:20px;flex-shrink:0;margin-top:12px;padding:0 2px}
+.demo-wrap{width:100%;max-width:620px;margin:20px auto 0;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 20px;text-align:left}
+.demo-label{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--txt4);margin-bottom:14px}
+.demo-tree{display:flex;align-items:flex-start}
+.dn{background:var(--accent-lt);border:1.5px solid rgba(87,70,234,.2);border-radius:8px;padding:6px 10px;font-size:11px;font-weight:600;color:var(--accent);white-space:nowrap;flex-shrink:0}
+.dn.d1{background:var(--purple-lt);border-color:rgba(124,58,237,.18);color:var(--purple)}
+.dn.d2{background:var(--bg2);border-color:var(--border);color:var(--txt2);font-size:10px}
+.dh{width:16px;height:1.5px;background:var(--border2);flex-shrink:0;align-self:center}
+.dc{display:flex;flex-direction:column;gap:6px;position:relative}
+.dc::before{content:'';position:absolute;left:0;top:50%;height:calc(100% - 24px);width:1.5px;background:var(--border2);transform:translateY(-50%)}
+.dr{display:flex;align-items:center}
+.drh{width:14px;height:1.5px;background:var(--border2);flex-shrink:0}
+.dc2{display:flex;flex-direction:column;gap:5px;position:relative}
+.dc2::before{content:'';position:absolute;left:0;top:50%;height:calc(100% - 20px);width:1.5px;background:var(--border2);transform:translateY(-50%)}
+.dr2{display:flex;align-items:center}
+.drh2{width:12px;height:1.5px;background:var(--border2);flex-shrink:0}
+.demo-domain{display:inline-flex;align-items:center;gap:4px;font-size:10px;color:var(--txt3);margin-left:8px;background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:2px 6px}
+.demo-domain img{width:12px;height:12px;border-radius:2px}
+.empty-icon{width:60px;height:60px;background:var(--accent-lt);border:1.5px solid rgba(87,70,234,.15);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--accent);margin-bottom:12px}
+.empty-h{font-family:var(--fd);font-size:22px;font-weight:800;color:var(--txt);margin-bottom:8px}
+.empty-p{font-size:13px;color:var(--txt2);max-width:360px;line-height:1.7;margin-bottom:20px}
+.eg-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:460px}
+.eg-chip{padding:5px 13px;font-size:12px;border:1.5px solid var(--border);border-radius:20px;color:var(--txt2);cursor:pointer;background:var(--surface);transition:all .12s}
+.eg-chip:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-lt)}
+
+/* ── LOADING ── */
+.load-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:14px}
+.load-ring{width:40px;height:40px;border:2.5px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.load-txt{font-size:13px;color:var(--txt2);font-weight:600;font-family:var(--fd)}
+.load-sub{font-size:11px;color:var(--txt3)}
+
+/* ── TREE NODES ── */
+#treeOut{display:none}
+.tree-canvas{display:inline-flex;align-items:flex-start;padding:4px 0 60px}
+.nc{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r2);padding:11px 13px 10px;cursor:pointer;transition:border-color .15s,box-shadow .15s;min-width:224px;max-width:268px;position:relative;flex-shrink:0;user-select:none}
+.nc:hover{border-color:var(--border2);box-shadow:0 2px 14px rgba(0,0,0,.07)}
+.nc.sel{border-color:var(--accent)!important;box-shadow:0 0 0 3px var(--accent-lt),0 2px 12px rgba(87,70,234,.14)}
+.nc.d0{border-color:rgba(87,70,234,.4);background:linear-gradient(135deg,var(--accent-lt) 0%,#f8f7ff 100%)}
+.nc.dimmed{opacity:.38}
+.nc-ribbon{position:absolute;top:0;left:0;width:3px;height:100%;border-radius:var(--r2) 0 0 var(--r2)}
+.nc-top{display:flex;align-items:center;gap:5px;margin-bottom:6px;flex-wrap:wrap}
+.dbadge{font-size:9px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:20px}
+.db0{background:rgba(87,70,234,.1);color:var(--accent)}
+.db1{background:rgba(124,58,237,.08);color:var(--purple)}
+.db2{background:rgba(13,148,136,.08);color:var(--teal)}
+.db3{background:rgba(217,119,6,.08);color:var(--amber)}
+.db4{background:var(--bg2);color:var(--txt3)}
+.turn-badge{font-size:9px;font-weight:600;padding:2px 6px;border-radius:20px;background:var(--bg2);color:var(--txt3)}
+.i-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.nc-trend{font-size:10px;font-weight:600;margin-left:auto;white-space:nowrap}
+.tr-up{color:var(--teal)} .tr-dn{color:var(--red)} .tr-st{color:var(--txt3)}
+.nc-q{font-size:12.5px;font-weight:600;color:var(--txt);line-height:1.4;margin-bottom:8px}
+.nc-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:7px}
+.vol-tag{display:flex;align-items:center;gap:2px;font-size:12px;font-weight:700;color:var(--txt);font-family:var(--fd)}
+.kd-pill{padding:2px 7px;border-radius:20px;font-size:10px;font-weight:700}
+.kd-e{background:#d1fae5;color:#065f46}.kd-m{background:#fef3c7;color:#92400e}.kd-h{background:#fee2e2;color:#991b1b}
+.fo-tag{font-size:10px;color:var(--txt3);margin-left:auto;display:flex;align-items:center;gap:2px}
+.vbar{height:3px;background:var(--bg2);border-radius:2px;margin-bottom:8px;overflow:hidden}
+.vbar-f{height:100%;border-radius:2px;transition:width .5s ease}
+
+/* Cited domains in node */
+.nc-domains{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:2px}
+.domain-fav{display:inline-flex;align-items:center;gap:3px;padding:2px 6px;background:var(--bg2);border:1px solid var(--border);border-radius:4px;font-size:10px;color:var(--txt2);cursor:default;transition:all .12s}
+.domain-fav:hover{background:var(--surface);border-color:var(--accent);color:var(--accent)}
+.domain-fav img{width:11px;height:11px;border-radius:2px}
+.domain-more{font-size:10px;color:var(--txt3);padding:2px 5px}
+
+/* Node action buttons */
+.col-btn{position:absolute;top:8px;right:8px;width:18px;height:18px;border-radius:4px;border:1px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--txt3);cursor:pointer;transition:all .12s;z-index:2}
+.col-btn:hover{background:var(--bg2);color:var(--txt)}
+.cp-btn{position:absolute;bottom:8px;right:8px;width:18px;height:18px;border-radius:4px;border:1px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--txt4);cursor:pointer;transition:all .12s;opacity:0;z-index:2}
+.nc:hover .cp-btn{opacity:1}
+.cp-btn:hover{color:var(--accent);border-color:var(--accent)}
+.exp-btn{margin-top:7px;width:100%;padding:5px 8px;background:transparent;border:1.5px dashed var(--border);border-radius:6px;color:var(--txt3);font-size:11px;font-weight:500;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:5px;font-family:var(--fb)}
+.exp-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent);background:var(--accent-lt)}
+.exp-btn:disabled{opacity:.38;cursor:not-allowed}
+
+/* Connectors */
+.h-line{width:24px;height:1.5px;background:var(--border2);flex-shrink:0;align-self:center}
+.children-col{display:flex;flex-direction:column;gap:8px;position:relative}
+.children-col::before{content:'';position:absolute;left:0;top:50%;height:calc(100% - 36px);width:1.5px;background:var(--border2);transform:translateY(-50%)}
+.child-row{display:flex;align-items:center}
+.child-h{width:22px;height:1.5px;background:var(--border2);flex-shrink:0}
+.nwk{display:flex;align-items:flex-start}
+.ncol{display:flex;flex-direction:column}
+
+/* ── TABLE VIEW ── */
+#tableOut{display:none;padding:20px}
+.tbl-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+thead th{background:var(--bg2);padding:9px 14px;text-align:left;font-size:10.5px;font-weight:700;color:var(--txt3);letter-spacing:.05em;text-transform:uppercase;border-bottom:1px solid var(--border);white-space:nowrap}
+tbody td{padding:9px 14px;border-bottom:1px solid var(--bg2);vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--bg)}
+.tbl-q{font-weight:500;color:var(--txt)}
+.tbl-dp{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;flex-shrink:0}
+.tbl-vol{font-weight:700;font-family:var(--fd);color:var(--txt)}
+.sort-btn{cursor:pointer;user-select:none;display:inline-flex;align-items:center;gap:3px}
+.sort-btn:hover{color:var(--txt)}
+.domain-list{display:flex;flex-wrap:wrap;gap:3px}
+.domain-sm{display:inline-flex;align-items:center;gap:3px;padding:2px 5px;background:var(--bg2);border-radius:3px;font-size:10px;color:var(--txt3)}
+.domain-sm img{width:10px;height:10px;border-radius:2px}
+
+/* ── CITATIONS VIEW ── */
+#citationsOut{display:none;padding:20px}
+.cit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.cit-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden}
+.cit-card-hdr{padding:10px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.cit-site-icon{width:22px;height:22px;border-radius:5px;object-fit:cover;flex-shrink:0}
+.cit-site-name{font-size:12px;font-weight:600;color:var(--txt);flex:1}
+.cit-site-count{font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-lt);padding:2px 7px;border-radius:20px}
+.cit-card-body{padding:10px 14px}
+.cit-query-row{padding:6px 0;border-bottom:1px solid var(--bg2);font-size:11px;display:flex;align-items:flex-start;gap:6px}
+.cit-query-row:last-child{border-bottom:none}
+.cit-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.cit-q-text{color:var(--txt2);line-height:1.4;flex:1}
+
+/* ── DETAIL PANE ── */
+.detail-pane{width:var(--detail);flex-shrink:0;border-left:1px solid var(--border);background:var(--surface);overflow-y:auto;display:flex;flex-direction:column}
+.dp-hdr{padding:12px 16px 10px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.dp-hdr h3{font-family:var(--fd);font-weight:700;font-size:13px;color:var(--txt)}
+.dp-cl{width:22px;height:22px;border-radius:4px;display:flex;align-items:center;justify-content:center;background:transparent;border:none;color:var(--txt3);cursor:pointer;font-size:13px;transition:all .12s}
+.dp-cl:hover{background:var(--bg2);color:var(--txt)}
+.dp-body{padding:14px;flex:1}
+.dp-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:220px;gap:10px;text-align:center;padding:20px}
+.dp-empty .ti{font-size:28px;color:var(--txt4)}
+.dp-empty p{font-size:12px;color:var(--txt3);line-height:1.7}
+.dp-q{font-size:13px;font-weight:600;color:var(--txt);line-height:1.5;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}
+.mc{background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:9px 11px}
+.mc-l{font-size:9.5px;color:var(--txt3);font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:3px}
+.mc-v{font-family:var(--fd);font-size:17px;font-weight:800;color:var(--txt);line-height:1.1}
+.mc-s{font-size:10px;color:var(--txt4);margin-top:2px}
+.dp-sec{margin-bottom:14px}
+.dp-sl{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--txt3);margin-bottom:7px;display:flex;align-items:center;gap:5px}
+.dp-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--bg2);font-size:12px}
+.dp-row:last-child{border-bottom:none}
+.dp-row span:first-child{color:var(--txt3)}
+.dp-row span:last-child{color:var(--txt);font-weight:500}
+.ipill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600}
+.ip-i{background:var(--teal-lt);color:var(--teal)}.ip-c{background:var(--amber-lt);color:var(--amber)}
+.ip-a{background:var(--accent-lt);color:var(--accent)}.ip-t{background:var(--purple-lt);color:var(--purple)}.ip-cr{background:var(--purple-lt);color:var(--purple)}
+.tpill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600}
+.tp-u{background:var(--teal-lt);color:var(--teal)}.tp-s{background:var(--bg2);color:var(--txt3)}.tp-d{background:var(--red-lt);color:var(--red)}
+.dp-sum{font-size:12px;color:var(--txt2);line-height:1.7;background:var(--bg);border-radius:var(--r);padding:10px 12px}
+.ai-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:var(--r);background:var(--purple-lt);border:1px solid rgba(124,58,237,.15);font-size:11px;color:var(--purple);font-weight:500}
+.vbar2{height:5px;background:var(--bg2);border-radius:3px;overflow:hidden;margin-top:4px}
+.vbar2-f{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--purple),var(--accent));transition:width .6s}
+.vpct{font-size:10px;color:var(--txt4);margin-top:3px}
+.spark-svg{width:100%;height:38px}
+/* LLM confidence bar */
+.conf-bar{height:7px;background:var(--bg2);border-radius:4px;overflow:hidden;margin-top:5px}
+.conf-fill{height:100%;border-radius:4px;transition:width .5s}
+/* Cited domains detail */
+.cited-domain{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--bg2)}
+.cited-domain:last-child{border-bottom:none}
+.cd-icon{width:20px;height:20px;border-radius:4px;object-fit:cover;flex-shrink:0;background:var(--bg2)}
+.cd-name{font-size:12px;font-weight:500;color:var(--txt);flex:1}
+.cd-bar-wrap{width:60px}
+.cd-bar{height:4px;background:var(--bg2);border-radius:2px;overflow:hidden}
+.cd-fill{height:100%;border-radius:2px;background:var(--accent)}
+.cd-pct{font-size:10px;color:var(--txt3);width:28px;text-align:right;flex-shrink:0}
+/* Turn timeline */
+.turn-timeline{display:flex;flex-direction:column;gap:0}
+.turn-item{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px solid var(--bg2)}
+.turn-item:last-child{border-bottom:none}
+.turn-num{width:20px;height:20px;border-radius:50%;background:var(--accent-lt);color:var(--accent);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.turn-content{flex:1;min-width:0}
+.turn-q{font-size:11px;font-weight:500;color:var(--txt);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.turn-meta{font-size:10px;color:var(--txt3);margin-top:2px}
+/* Prompt evolution */
+.prompt-evo{font-size:11px;color:var(--txt2);line-height:1.6;background:var(--bg);border-radius:var(--r);padding:10px 12px;font-style:italic;border-left:3px solid var(--accent-mid)}
+
+/* ── STATUS BAR ── */
+.sbar{height:30px;background:var(--surface);border-top:1px solid var(--border);display:flex;align-items:center;padding:0 18px;gap:14px;flex-shrink:0}
+.sb-i{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--txt3)}
+.sb-i strong{color:var(--txt2);font-weight:600}
+.sb-live{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.sb-sep{width:1px;height:12px;background:var(--border)}
+.sb-r{margin-left:auto;font-size:11px;color:var(--txt4)}
+.country-flag{font-size:13px}
+
+/* ERROR */
+.err-bar{margin:0 16px 8px;padding:8px 12px;border-radius:var(--r);background:var(--red-lt);border:1px solid rgba(220,38,38,.18);font-size:12px;color:var(--red);display:none;align-items:center;gap:7px}
+.err-bar.on{display:flex}
+
+/* TOAST */
+.toast{position:fixed;bottom:46px;left:50%;transform:translateX(-50%) translateY(10px);background:var(--txt);color:#fff;padding:8px 18px;border-radius:20px;font-size:12px;font-weight:500;opacity:0;transition:all .2s;pointer-events:none;z-index:9999;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+<title>QueryMind - Map LLM Conversation Fan-out</title>
+<meta name="description" content="See how AI conversations branch from your core keywords, and who gets cited at every turn.">
+<link rel="canonical" href="https://davorkarafiloski.com/querymind">
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G6Y5C70CDK"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G6Y5C70CDK');</script>
+<link rel="icon" type="image/svg+xml" href="/assets/dk-mark.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+</head>
+<body>
+
+<header class="hdr">
+  <a href="#" class="logo">
+    <div class="logo-mark"><i class="ti ti-git-branch"></i></div>
+    Query<em>Mind</em>
+    <span class="logo-tag">AI Journey</span>
+  </a>
+  <nav class="hdr-nav">
+    <a href="#" class="on">LLM Journey Mapper</a>
+    <a href="#">Citation Explorer</a>
+    <a href="#">Intent Clusters</a>
+    <a href="#">API Connect <span style="font-size:9px;background:var(--purple);color:#fff;padding:1px 5px;border-radius:20px;margin-left:2px">SOON</span></a>
+  </nav>
+  <div class="hdr-r">
+    <select class="country-sel" id="countrySel" onchange="onCountryChange()">
+      <option value="US">🇺🇸 United States</option>
+      <option value="GB">🇬🇧 United Kingdom</option>
+      <option value="MK">🇲🇰 North Macedonia</option>
+      <option value="DE">🇩🇪 Germany</option>
+      <option value="FR">🇫🇷 France</option>
+      <option value="CA">🇨🇦 Canada</option>
+      <option value="AU">🇦🇺 Australia</option>
+      <option value="NL">🇳🇱 Netherlands</option>
+      <option value="SE">🇸🇪 Sweden</option>
+      <option value="IN">🇮🇳 India</option>
+      <option value="BR">🇧🇷 Brazil</option>
+      <option value="SG">🇸🇬 Singapore</option>
+      <option value="AE">🇦🇪 UAE</option>
+      <option value="JP">🇯🇵 Japan</option>
+    </select>
+    <a href="#" class="btn">Log in</a>
+    <a href="#" class="btn btn-p"><i class="ti ti-sparkles"></i>Try free</a>
+  </div>
+</header>
+
+<div class="shell">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sb-s">
+      <div class="sb-l">AI Prompt / Seed keyword</div>
+      <div class="sw"><i class="ti ti-message-2"></i>
+        <input class="si" id="seedInput" type="text" placeholder="e.g. best project management software">
+      </div>
+      <button class="mb" id="mapBtn" onclick="startMapping()">
+        <i class="ti ti-hierarchy-2"></i>Map LLM journey
+      </button>
+      <div class="err-bar" id="errBar"><i class="ti ti-alert-triangle"></i><span id="errTxt"></span></div>
+    </div>
+
+    <div class="sb-s">
+      <div class="sb-l">Journey settings</div>
+      <div class="sb-row"><span>Show cited domains</span><label class="tog"><input type="checkbox" id="togDomains" checked><div class="tog-t"></div><div class="tog-k"></div></label></div>
+      <div class="sb-row"><span>Show KD score</span><label class="tog"><input type="checkbox" id="togKD" checked><div class="tog-t"></div><div class="tog-k"></div></label></div>
+      <div class="sb-row"><span>Show conversation turns</span><label class="tog"><input type="checkbox" id="togTurns" checked><div class="tog-t"></div><div class="tog-k"></div></label></div>
+      <div class="sb-row"><span>Show LLM confidence</span><label class="tog"><input type="checkbox" id="togConf" checked><div class="tog-t"></div><div class="tog-k"></div></label></div>
+      <div class="sb-row"><span>Auto-expand depth 1</span><label class="tog"><input type="checkbox" id="togAuto"><div class="tog-t"></div><div class="tog-k"></div></label></div>
+      <select class="sel-sm" id="maxDepthSel" style="width:100%;padding:6px 8px;background:var(--bg);border:1px solid var(--border);border-radius:6px;font-size:12px;color:var(--txt2);font-family:var(--fb);outline:none;cursor:pointer;margin-top:2px">
+        <option value="3">Max depth: 3 levels</option>
+        <option value="4" selected>Max depth: 4 levels</option>
+        <option value="5">Max depth: 5 levels</option>
+      </select>
+    </div>
+
+    <div class="sb-s">
+      <div class="sb-l">Filter journey</div>
+      <div style="margin-bottom:8px">
+        <div style="font-size:10px;color:var(--txt3);margin-bottom:5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase">Prompt intent</div>
+        <div class="chip-row">
+          <button class="chip on" data-v="all" onclick="setFilter(this,'intent')">All</button>
+          <button class="chip" data-v="informational" onclick="setFilter(this,'intent')">Info</button>
+          <button class="chip" data-v="comparison" onclick="setFilter(this,'intent')">Compare</button>
+          <button class="chip" data-v="action" onclick="setFilter(this,'intent')">Action</button>
+          <button class="chip" data-v="troubleshoot" onclick="setFilter(this,'intent')">Support</button>
+          <button class="chip" data-v="creative" onclick="setFilter(this,'intent')">Creative</button>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:10px;color:var(--txt3);margin-bottom:5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase">AI response trend</div>
+        <div class="chip-row">
+          <button class="chip on" data-v="all" onclick="setFilter(this,'trend')">All</button>
+          <button class="chip" data-v="rising" onclick="setFilter(this,'trend')">↑ Rising</button>
+          <button class="chip" data-v="stable" onclick="setFilter(this,'trend')">→ Stable</button>
+          <button class="chip" data-v="declining" onclick="setFilter(this,'trend')">↓ Declining</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sb-s" style="border-bottom:none"><div class="sb-l">Recent journeys</div></div>
+    <div class="sb-scroll" id="histList"></div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="tbar">
+      <span class="tbar-title" id="tbarTitle">AI LLM Journey Mapper</span>
+      <span class="pill" id="pillN"></span>
+      <span class="pill" id="pillV"></span>
+      <div class="vtabs" style="margin-left:10px">
+        <button class="vt on" id="vt-tree" onclick="switchView('tree')"><i class="ti ti-binary-tree" style="font-size:12px"></i>Journey</button>
+        <button class="vt" id="vt-table" onclick="switchView('table')"><i class="ti ti-table" style="font-size:12px"></i>Table</button>
+        <button class="vt" id="vt-cit" onclick="switchView('citations')"><i class="ti ti-world" style="font-size:12px"></i>Citations</button>
+      </div>
+      <div class="tbar-acts">
+        <button class="ib" id="btnCollapseAll" title="Collapse all" onclick="collapseAll()"><i class="ti ti-arrows-minimize"></i></button>
+        <button class="ib" id="btnExpandAll" title="Expand all" onclick="expandAll()"><i class="ti ti-arrows-maximize"></i></button>
+        <button class="ib" title="Export CSV" onclick="exportCSV()"><i class="ti ti-download"></i></button>
+        <button class="ib" title="Copy all prompts" onclick="copyAll()"><i class="ti ti-copy"></i></button>
+      </div>
+    </div>
+
+    <div class="csplit">
+      <div class="tree-area" id="treeArea">
+
+        <!-- EMPTY STATE -->
+        <div class="empty-wrap" id="emptyState">
+          <div class="hiw">
+            <div class="hiw-title">How the LLM Journey Map works</div>
+            <div class="hiw-flow">
+              <div class="hiw-step"><div class="hiw-icon s0"><i class="ti ti-message-2"></i></div><div class="hiw-lbl">1. Seed prompt</div><div class="hiw-sub">Your starting question to any AI model</div></div>
+              <div class="hiw-arr">›</div>
+              <div class="hiw-step"><div class="hiw-icon s1"><i class="ti ti-git-branch"></i></div><div class="hiw-lbl">2. Query fan-out</div><div class="hiw-sub">How users branch into follow-up turns</div></div>
+              <div class="hiw-arr">›</div>
+              <div class="hiw-step"><div class="hiw-icon s2"><i class="ti ti-world"></i></div><div class="hiw-lbl">3. Cited sources</div><div class="hiw-sub">Which sites LLMs cite per query node</div></div>
+              <div class="hiw-arr">›</div>
+              <div class="hiw-step"><div class="hiw-icon s3"><i class="ti ti-chart-bar"></i></div><div class="hiw-lbl">4. Volume + intent</div><div class="hiw-sub">Monthly volume, KD & prompt intent</div></div>
+              <div class="hiw-arr">›</div>
+              <div class="hiw-step"><div class="hiw-icon s4"><i class="ti ti-telescope"></i></div><div class="hiw-lbl">5. Explore deeper</div><div class="hiw-sub">Expand any node for next conversation turn</div></div>
+              <div class="hiw-arr">›</div>
+              <div class="hiw-step"><div class="hiw-icon s5"><i class="ti ti-download"></i></div><div class="hiw-lbl">6. Export</div><div class="hiw-sub">CSV, copy or connect Ahrefs API</div></div>
+            </div>
+            <div class="demo-wrap">
+              <div class="demo-label">Example journey - "best project management software"</div>
+              <div class="demo-tree">
+                <div class="dn">best project management software</div>
+                <div class="dh"></div>
+                <div class="dc">
+                  <div class="dr"><div class="drh"></div><div class="dn d1">top project management tools compared</div><div class="demo-domain"><img src="https://www.google.com/s2/favicons?domain=g2.com&sz=16" onerror="this.style.display='none'">g2.com</div></div>
+                  <div class="dr">
+                    <div class="drh"></div><div class="dn d1">how to set up project management software</div>
+                    <div class="dh" style="width:10px"></div>
+                    <div class="dc2">
+                      <div class="dr2"><div class="drh2"></div><div class="dn d2">Asana vs Monday pricing</div></div>
+                      <div class="dr2"><div class="drh2"></div><div class="dn d2">free project management tools 2025</div></div>
+                    </div>
+                  </div>
+                  <div class="dr"><div class="drh"></div><div class="dn d1">project management software not working</div><div class="demo-domain"><img src="https://www.google.com/s2/favicons?domain=reddit.com&sz=16" onerror="this.style.display='none'">reddit.com</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="empty-icon"><i class="ti ti-git-branch"></i></div>
+          <div class="empty-h">Map any AI conversation journey</div>
+          <div class="empty-p">Enter a seed prompt to visualize how real users branch through multi-turn AI conversations - with cited sources, volume, intent &amp; difficulty at every node.</div>
+          <div class="eg-chips">
+            <span class="eg-chip" onclick="useExample(this)">best project management software</span>
+            <span class="eg-chip" onclick="useExample(this)">how to start a SaaS business</span>
+            <span class="eg-chip" onclick="useExample(this)">learn Python for data science</span>
+            <span class="eg-chip" onclick="useExample(this)">affordable electric cars 2025</span>
+            <span class="eg-chip" onclick="useExample(this)">how to rank on AI search</span>
+            <span class="eg-chip" onclick="useExample(this)">best CRM for small teams</span>
+          </div>
+        </div>
+
+        <div class="load-wrap" id="loadState" style="display:none">
+          <div class="load-ring"></div>
+          <div class="load-txt" id="loadTxt">Mapping LLM journey…</div>
+          <div class="load-sub" id="loadSub">Tracing AI conversation paths</div>
+        </div>
+
+        <div id="treeOut"><div class="tree-canvas" id="treeCanvas"></div></div>
+        <div id="tableOut"></div>
+        <div id="citationsOut"></div>
+      </div>
+
+      <!-- DETAIL PANE -->
+      <div class="detail-pane" id="detailPane">
+        <div class="dp-hdr">
+          <h3>Node details</h3>
+          <button class="dp-cl" onclick="clearSel()"><i class="ti ti-x"></i></button>
+        </div>
+        <div class="dp-body" id="dpBody">
+          <div class="dp-empty"><i class="ti ti-message-dots"></i><p>Click any node to explore cited sources, LLM confidence, conversation turns &amp; intent signals</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sbar">
+      <div class="sb-i"><div class="sb-live"></div>Live</div>
+      <div class="sb-sep"></div>
+      <div class="sb-i"><span class="country-flag" id="flagDisp">🇺🇸</span><strong id="sbCountry">United States</strong></div>
+      <div class="sb-sep"></div>
+      <div class="sb-i">Nodes: <strong id="sbN">-</strong></div>
+      <div class="sb-sep"></div>
+      <div class="sb-i">Total volume: <strong id="sbV">-</strong></div>
+      <div class="sb-sep"></div>
+      <div class="sb-i">Max depth: <strong id="sbD">-</strong></div>
+      <div class="sb-sep"></div>
+      <div class="sb-i">Unique domains: <strong id="sbDom">-</strong></div>
+      <div class="sb-r">QueryMind v2.0 · Connect Ahrefs API for live data</div>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// UTILS
+// ═══════════════════════════════════════════════════════════
+const $ = id => document.getElementById(id);
+function fmt(n){ return n>=1e6?(n/1e6).toFixed(1)+'M':n>=1000?(n/1000).toFixed(0)+'K':String(n) }
+function fmtFull(n){ return n.toLocaleString() }
+function vpct(v){ return Math.min(100,Math.round(v/maxVol*100)) }
+function dcolor(d){ return ['#5746ea','#7c3aed','#0d9488','#d97706','#7e84b0'][Math.min(d,4)] }
+function icolor(i){ return {informational:'#0d9488',comparison:'#d97706',action:'#5746ea',troubleshoot:'#7c3aed',creative:'#7c3aed'}[i]||'#7e84b0' }
+function iclass(i){ return {informational:'ip-i',comparison:'ip-c',action:'ip-a',troubleshoot:'ip-t',creative:'ip-cr'}[i]||'ip-i' }
+function trendArrow(t){ return t==='rising'?'↑ Rising':t==='declining'?'↓ Declining':'→ Stable' }
+function trendCls(t){ return t==='rising'?'tr-up':t==='declining'?'tr-dn':'tr-st' }
+function trendCls2(t){ return t==='rising'?'tp-u':t==='declining'?'tp-d':'tp-s' }
+function dlabel(d){ return ['Seed prompt','Turn 1','Turn 2','Turn 3','Turn 4+'][d]||'Deep turn' }
+function dbcls(d){ return ['db0','db1','db2','db3','db4'][Math.min(d,4)] }
+function kdClass(kd){ return kd<=30?'kd-e':kd<=60?'kd-m':'kd-h' }
+function kdLabel(kd){ return kd<=30?'Easy':kd<=60?'Medium':'Hard' }
+function countN(n){ return n?1+(n.children||[]).reduce((s,c)=>s+countN(c),0):0 }
+function maxD(n){ return n?Math.max(n.depth,...(n.children||[]).map(maxD)):0 }
+function sumV(n){ return n?n.volume+(n.children||[]).reduce((s,c)=>s+sumV(c),0):0 }
+function avgFO(n){ const a=[]; (function c(x){if(x.children?.length){a.push(x.children.length);x.children.forEach(c)}})(n); return a.length?(a.reduce((x,y)=>x+y,0)/a.length).toFixed(1):'0' }
+function assignIds(n,p='n'){ n._id=p+Math.random().toString(36).slice(2,7); (n.children||[]).forEach((c,i)=>assignIds(c,p+i)); }
+function findN(n,id){ if(!n)return null; if(n._id===id)return n; for(const c of n.children||[]){const r=findN(c,id);if(r)return r} return null }
+function allNodes(n,a=[]){ a.push(n); (n.children||[]).forEach(c=>allNodes(c,a)); return a }
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200) }
+function favUrl(domain){ return `https://www.google.com/s2/favicons?domain=${domain}&sz=16` }
+
+// ═══════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════
+let tree=null, maxVol=1, selId=null;
+let history=[], filters={intent:'all',trend:'all'};
+let collapsed=new Set(), expanding=new Set();
+let currentView='tree', sortCol='volume', sortDir=-1;
+let currentCountry='US';
+
+// ═══════════════════════════════════════════════════════════
+// DOMAIN DATABASE - cited sources per intent & topic
+// These will be replaced by live Ahrefs API data later
+// ═══════════════════════════════════════════════════════════
+const DOMAINS_BY_INTENT = {
+  informational: [
+    {d:'wikipedia.org',label:'Wikipedia'},
+    {d:'investopedia.com',label:'Investopedia'},
+    {d:'hubspot.com',label:'HubSpot'},
+    {d:'forbes.com',label:'Forbes'},
+    {d:'techcrunch.com',label:'TechCrunch'},
+    {d:'medium.com',label:'Medium'},
+    {d:'nytimes.com',label:'NYTimes'},
+    {d:'wired.com',label:'Wired'},
+  ],
+  comparison: [
+    {d:'g2.com',label:'G2'},
+    {d:'capterra.com',label:'Capterra'},
+    {d:'trustpilot.com',label:'Trustpilot'},
+    {d:'pcmag.com',label:'PCMag'},
+    {d:'techradar.com',label:'TechRadar'},
+    {d:'forbes.com',label:'Forbes'},
+    {d:'cnet.com',label:'CNET'},
+    {d:'getapp.com',label:'GetApp'},
+  ],
+  action: [
+    {d:'youtube.com',label:'YouTube'},
+    {d:'wikihow.com',label:'wikiHow'},
+    {d:'stackoverflow.com',label:'Stack Overflow'},
+    {d:'dev.to',label:'Dev.to'},
+    {d:'digitalocean.com',label:'DigitalOcean'},
+    {d:'css-tricks.com',label:'CSS-Tricks'},
+    {d:'docs.microsoft.com',label:'Microsoft Docs'},
+    {d:'support.google.com',label:'Google Support'},
+  ],
+  troubleshoot: [
+    {d:'reddit.com',label:'Reddit'},
+    {d:'stackoverflow.com',label:'Stack Overflow'},
+    {d:'superuser.com',label:'Super User'},
+    {d:'community.atlassian.com',label:'Atlassian'},
+    {d:'answers.microsoft.com',label:'Microsoft Answers'},
+    {d:'quora.com',label:'Quora'},
+    {d:'serverfault.com',label:'Server Fault'},
+    {d:'github.com',label:'GitHub'},
+  ],
+  creative: [
+    {d:'medium.com',label:'Medium'},
+    {d:'behance.net',label:'Behance'},
+    {d:'dribbble.com',label:'Dribbble'},
+    {d:'smashingmagazine.com',label:'Smashing Mag'},
+    {d:'nngroup.com',label:'NN/g'},
+    {d:'fastcompany.com',label:'Fast Company'},
+    {d:'hbr.org',label:'HBR'},
+    {d:'producthunt.com',label:'Product Hunt'},
+  ],
+};
+
+const DOMAIN_VARIANTS_BY_COUNTRY = {
+  GB: {informational:[{d:'bbc.co.uk',label:'BBC'},{d:'theguardian.com',label:'Guardian'}]},
+  DE: {informational:[{d:'spiegel.de',label:'Spiegel'},{d:'heise.de',label:'Heise'}]},
+  FR: {informational:[{d:'lemonde.fr',label:'Le Monde'},{d:'lefigaro.fr',label:'Le Figaro'}]},
+  IN: {informational:[{d:'ndtv.com',label:'NDTV'},{d:'thehindu.com',label:'The Hindu'}]},
+  BR: {informational:[{d:'globo.com',label:'Globo'},{d:'folha.uol.com.br',label:'Folha'}]},
+  MK: {informational:[{d:'mkd.mk',label:'MKD.mk'},{d:'time.mk',label:'Time.mk'}]},
+};
+
+function getDomainsForNode(node, rand) {
+  const pool = [...(DOMAINS_BY_INTENT[node.intent] || DOMAINS_BY_INTENT.informational)];
+  const countryExtra = DOMAIN_VARIANTS_BY_COUNTRY[currentCountry];
+  if(countryExtra && countryExtra[node.intent]) pool.unshift(...countryExtra[node.intent]);
+  const count = Math.floor(rand()*2)+2; // 2–3 domains
+  return pickN(pool, Math.min(count, pool.length), rand);
+}
+
+// LLM confidence - which AI models tend to give confident answers here
+function getLLMConfidence(node, rand) {
+  const base = node.depth===0 ? 70+Math.floor(rand()*20) : 40+Math.floor(rand()*45);
+  return Math.min(98, base);
+}
+
+// Prompt evolution - how the user's phrasing shifts as they go deeper
+const PROMPT_EVOLUTION = {
+  0: s => `"${s}"`,
+  1: s => `"Can you give me more detail about ${s.toLowerCase()}?"`,
+  2: s => `"Which of these would you recommend for my specific case?"`,
+  3: s => `"OK walk me through how to actually do that step by step."`,
+  4: s => `"It's not working - here's the error I'm getting…"`,
+};
+
+// Conversation turn labels
+function turnLabel(d){ return ['Initial prompt','First follow-up','Drilling deeper','Getting specific','Edge case / debug'][d]||'Deep exploration' }
+
+// ═══════════════════════════════════════════════════════════
+// SEEDED RANDOM
+// ═══════════════════════════════════════════════════════════
+function seededRand(seed){
+  let s=[...String(seed)].reduce((a,c)=>a+c.charCodeAt(0),0);
+  return ()=>{ s=(s*1664525+1013904223)&0xffffffff; return (s>>>0)/0xffffffff; };
+}
+function pickN(arr,n,rand){ return [...arr].sort(()=>rand()-.5).slice(0,n) }
+function rb(min,max,rand){ return Math.round(min+rand()*(max-min)) }
+function ft(tpl,topic){ return tpl.replace(/\{t\}/g,topic) }
+function xt(seed){ return seed.replace(/^(best|top|how to|what is|guide to|learn|cheap|free|affordable)\s+/i,'').trim() }
+
+// ═══════════════════════════════════════════════════════════
+// QUERY TEMPLATES (LLM-conversation framed)
+// ═══════════════════════════════════════════════════════════
+const QT = {
+  informational:['what is {t}','explain how {t} works','{t} explained simply','what are the benefits of {t}','give me an overview of {t}','{t} for beginners','history and background of {t}','what makes {t} different'],
+  comparison:   ['compare the best {t} options','what is the difference between {t} tools','which {t} should I choose','{t} pricing and value comparison','free vs paid {t}','enterprise {t} vs SMB options','pros and cons of {t}','{t} head-to-head comparison'],
+  action:       ['how do I get started with {t}','walk me through setting up {t}','step by step guide to {t}','how do I implement {t}','best practices for {t}','how to migrate to {t}','how to optimize {t}','how to use {t} effectively'],
+  troubleshoot: ['{t} is not working what do I do','{t} common errors and fixes','why is {t} slow or broken','debug {t} problems','{t} troubleshooting guide','how to fix {t} issues','{t} error messages explained','contact support for {t}'],
+  creative:     ['creative ways to use {t}','innovative {t} strategies','real world {t} examples','{t} case studies and success stories','future of {t}','{t} ideas for my business','{t} inspiration and best examples','how companies use {t} differently'],
+};
+const ART = {
+  informational:['detailed explanation','structured overview','Q&A format','definition + examples','concept breakdown'],
+  comparison:   ['comparison table','side-by-side analysis','ranked list','scoring matrix','pros/cons breakdown'],
+  action:       ['step-by-step guide','numbered tutorial','checklist','code walkthrough','visual how-to'],
+  troubleshoot: ['diagnostic walkthrough','FAQ format','common fixes list','root-cause analysis','debug flowchart'],
+  creative:     ['idea list','case study narrative','inspiration gallery','strategic framework','example showcase'],
+};
+const SUMS = {
+  informational:'At this turn, the user wants foundational context. The AI delivers a broad overview - this is typically where LLMs cite encyclopedic and editorial sources most heavily.',
+  comparison:   'The user has basic understanding and is now asking the AI to help them evaluate options. LLMs pull in review sites and comparison platforms at this stage.',
+  action:       'The user has decided on a direction and wants the AI to walk them through it. LLMs cite documentation, tutorials, and how-to guides here.',
+  troubleshoot: 'The user hit a problem. This turn is often triggered after an action attempt failed. LLMs cite community forums and official support docs.',
+  creative:     'The user is exploring beyond the obvious. They want the AI to surface ideas they hadn\'t thought of. LLMs cite thought leadership and case study content.',
+};
+const REL = {
+  informational:['what are the main types of {t}','is {t} worth it in 2025','{t} statistics and market data','{t} future outlook','who are the main players in {t}'],
+  comparison:   ['{t} pricing plans breakdown','{t} free trial options','best {t} for small business','{t} user reviews','hidden costs of {t}'],
+  action:       ['{t} onboarding checklist','{t} templates and resources','how long does {t} setup take','{t} integrations guide','advanced {t} configurations'],
+  troubleshoot: ['{t} known issues and bugs','{t} status page and uptime','community help for {t}','how to contact {t} support','{t} workarounds and alternatives'],
+  creative:     ['{t} real world case studies','{t} success stories','{t} innovative approaches','{t} ROI and impact examples','{t} industry-specific applications'],
+};
+
+// ═══════════════════════════════════════════════════════════
+// NODE BUILDER
+// ═══════════════════════════════════════════════════════════
+function buildNode(query,depth,rand,topic){
+  const intents=Object.keys(QT);
+  const intent=intents[Math.floor(rand()*intents.length)];
+  const trends=['rising','rising','stable','stable','declining'];
+  const trend=trends[Math.floor(rand()*trends.length)];
+  const vr=[[40000,180000],[8000,52000],[1800,20000],[600,7000],[150,2200]][Math.min(depth,4)];
+  const volume=rb(vr[0],vr[1],rand);
+  const kd=rb(8,92,rand);
+  const fanoutRate=rb(18,80,rand)+'%';
+  const llmConfidence=getLLMConfidence({depth},rand);
+  const aiResponseType=ART[intent][Math.floor(rand()*ART[intent].length)];
+  const summary=SUMS[intent];
+  const relatedQuestions=pickN(REL[intent].map(t=>ft(t,topic)),3,rand);
+  const citedDomains=getDomainsForNode({intent},rand);
+  const promptEvolution=(PROMPT_EVOLUTION[depth]||PROMPT_EVOLUTION[4])(query);
+  const conversationTurn=turnLabel(depth);
+  return {query,depth,volume,kd,intent,trend,fanoutRate,llmConfidence,aiResponseType,summary,relatedQuestions,citedDomains,promptEvolution,conversationTurn,children:[]};
+}
+
+// ═══════════════════════════════════════════════════════════
+// TREE GENERATOR
+// ═══════════════════════════════════════════════════════════
+function generateTree(seed){
+  const rand=seededRand(seed+currentCountry);
+  const topic=xt(seed);
+  const root=buildNode(seed,0,rand,topic);
+  root.volume=rb(40000,180000,rand);
+  root.intent='informational';
+  root.summary=`This is the seed prompt - the entry point of the AI conversation journey. Approximately ${fmt(root.volume)} people per month start here. LLMs typically respond with a broad, structured overview citing authoritative sources.`;
+  root.relatedQuestions=pickN(REL.informational.map(t=>ft(t,topic)),3,rand);
+  root.citedDomains=getDomainsForNode({intent:'informational'},rand);
+  root.promptEvolution=`"${seed}"`;
+  root.conversationTurn='Initial prompt';
+  root.llmConfidence=85+Math.floor(rand()*12);
+
+  const d1intents=['comparison','action','informational','troubleshoot','creative'];
+  const d1count=rb(3,4,rand);
+  const d1tpls=pickN([...QT.comparison,...QT.action,...QT.informational],d1count,rand);
+  const quals=['for teams','with AI','in 2025','step by step','without coding','for beginners','advanced','free','enterprise'];
+
+  for(let i=0;i<d1count;i++){
+    const q=ft(d1tpls[i],topic);
+    const intent=d1intents[i%d1intents.length];
+    const node=buildNode(q,1,rand,topic);
+    node.intent=intent; node.summary=SUMS[intent];
+    node.relatedQuestions=pickN(REL[intent].map(t=>ft(t,topic)),3,rand);
+    node.citedDomains=getDomainsForNode({intent},rand);
+
+    const d2count=rb(2,3,rand);
+    const d2intents=['action','comparison','troubleshoot','informational','creative'];
+    for(let j=0;j<d2count;j++){
+      const d2intent=d2intents[(i+j)%d2intents.length];
+      const pool=QT[d2intent];
+      const tpl=pool[Math.floor(rand()*pool.length)];
+      const qual=rand()>.45?' '+quals[Math.floor(rand()*quals.length)]:'';
+      const d2q=ft(tpl,topic)+qual;
+      const d2node=buildNode(d2q,2,rand,topic);
+      d2node.intent=d2intent; d2node.summary=SUMS[d2intent];
+      d2node.relatedQuestions=pickN(REL[d2intent].map(t=>ft(t,topic)),3,rand);
+      d2node.citedDomains=getDomainsForNode({intent:d2intent},rand);
+      node.children.push(d2node);
+    }
+    root.children.push(node);
+  }
+  return root;
+}
+
+function generateExpansion(parentNode){
+  const rand=seededRand(parentNode.query+currentCountry+String(Date.now()));
+  const topic=xt(tree.query);
+  const intents=['action','troubleshoot','comparison','creative','informational'];
+  const specs=['advanced','enterprise','free','automated','with integrations','for professionals','at scale'];
+  return Array.from({length:3},(_,i)=>{
+    const intent=intents[i%intents.length];
+    const pool=QT[intent];
+    const tpl=pool[Math.floor(rand()*pool.length)];
+    const spec=specs[Math.floor(rand()*specs.length)];
+    const q=ft(tpl,topic)+' '+spec;
+    const node=buildNode(q,parentNode.depth+1,rand,topic);
+    node.intent=intent; node.summary=SUMS[intent];
+    node.relatedQuestions=pickN(REL[intent].map(t=>ft(t,topic)),3,rand);
+    node.citedDomains=getDomainsForNode({intent},rand);
+    return node;
+  });
+}
+
+async function fetchTree(seed){ await new Promise(r=>setTimeout(r,700+Math.random()*500)); return generateTree(seed); }
+async function fetchExpansion(node){ await new Promise(r=>setTimeout(r,350+Math.random()*300)); return generateExpansion(node); }
+
+// ═══════════════════════════════════════════════════════════
+// FILTERS
+// ═══════════════════════════════════════════════════════════
+function passesFilter(n){
+  if(filters.intent!=='all'&&n.intent!==filters.intent)return false;
+  if(filters.trend!=='all'&&n.trend!==filters.trend)return false;
+  return true;
+}
+
+// ═══════════════════════════════════════════════════════════
+// RENDER TREE
+// ═══════════════════════════════════════════════════════════
+function renderNode(n){
+  const pct=vpct(n.volume);
+  const hasKids=n.children&&n.children.length>0;
+  const isCol=collapsed.has(n._id);
+  const showKD=$('togKD').checked;
+  const showDomains=$('togDomains').checked;
+  const showTurns=$('togTurns').checked;
+  const passes=passesFilter(n);
+  const mdepth=parseInt($('maxDepthSel').value);
+  const kd=n.kd||50;
+  const vc=dcolor(n.depth);
+  const domains=n.citedDomains||[];
+
+  const domainsHtml=showDomains&&domains.length?`
+<div class="nc-domains">
+  ${domains.slice(0,3).map(d=>`<span class="domain-fav" title="${d.label}"><img src="${favUrl(d.d)}" onerror="this.style.display='none'" width="11" height="11">${d.label}</span>`).join('')}
+  ${domains.length>3?`<span class="domain-more">+${domains.length-3}</span>`:''}
+</div>`:''
+
+  const card=`
+<div class="nc d${Math.min(n.depth,4)}${selId===n._id?' sel':''}${!passes&&n.depth>0?' dimmed':''}" id="${n._id}" onclick="selNode('${n._id}')">
+  <div class="nc-ribbon" style="background:${vc}"></div>
+  <div class="nc-top">
+    <span class="dbadge ${dbcls(n.depth)}">${showTurns&&n.depth>0?'Turn '+n.depth:dlabel(n.depth)}</span>
+    <span class="i-dot" style="background:${icolor(n.intent)}"></span>
+    <span class="nc-trend ${trendCls(n.trend)}">${n.trend==='rising'?'↑':n.trend==='declining'?'↓':'→'} ${n.trend}</span>
+  </div>
+  <div class="nc-q">${n.query}</div>
+  <div class="nc-meta">
+    <div class="vol-tag">${fmt(n.volume)}<span style="font-size:10px;font-weight:400;color:var(--txt3);font-family:var(--fb)">/mo</span></div>
+    ${showKD?`<span class="kd-pill ${kdClass(kd)}">${kd} KD</span>`:''}
+    <div class="fo-tag"><i class="ti ti-arrow-fork" style="font-size:10px"></i>${n.fanoutRate||'-'}</div>
+  </div>
+  <div class="vbar"><div class="vbar-f" style="width:${pct}%;background:${vc}"></div></div>
+  ${domainsHtml}
+  ${hasKids?`<button class="col-btn" onclick="event.stopPropagation();toggleCol('${n._id}')"><i class="ti ti-${isCol?'plus':'minus'}" style="font-size:10px"></i></button>`:''}
+  ${n.depth<mdepth&&!hasKids?`<button class="exp-btn" id="xb-${n._id}" onclick="event.stopPropagation();expandUI('${n._id}')"><i class="ti ti-hierarchy-2" style="font-size:11px"></i>Explore next turn</button>`:''}
+  <button class="cp-btn" onclick="event.stopPropagation();copyQ('${n._id}')"><i class="ti ti-copy" style="font-size:10px"></i></button>
+</div>`;
+
+  if(!hasKids||isCol) return `<div style="display:flex;flex-direction:column">${card}</div>`;
+  const kids=n.children.map(c=>`<div class="child-row"><div class="child-h"></div>${renderNode(c)}</div>`).join('');
+  return `<div class="nwk"><div class="ncol">${card}</div><div class="h-line"></div><div class="children-col">${kids}</div></div>`;
+}
+
+function renderTree(){ if(!tree)return; $('treeCanvas').innerHTML=renderNode(tree); }
+
+// ═══════════════════════════════════════════════════════════
+// TABLE VIEW
+// ═══════════════════════════════════════════════════════════
+function renderTable(){
+  if(!tree)return;
+  const nodes=allNodes(tree);
+  const sorted=[...nodes].sort((a,b)=>{
+    let av=a[sortCol],bv=b[sortCol];
+    if(sortCol==='query'){av=av.toLowerCase();bv=bv.toLowerCase()}
+    return av<bv?-sortDir:av>bv?sortDir:0;
+  });
+  const filt=sorted.filter(n=>passesFilter(n)||n.depth===0);
+  const showKD=$('togKD').checked;
+  const arr=col=>sortCol===col?(sortDir>0?'↑':'↓'):'↕';
+  $('tableOut').innerHTML=`<div class="tbl-wrap"><table>
+<thead><tr>
+  <th><span class="sort-btn" onclick="sortTable('query')">Prompt / Query ${arr('query')}</span></th>
+  <th><span class="sort-btn" onclick="sortTable('depth')">Turn ${arr('depth')}</span></th>
+  <th><span class="sort-btn" onclick="sortTable('volume')">Volume ${arr('volume')}</span></th>
+  ${showKD?`<th><span class="sort-btn" onclick="sortTable('kd')">KD ${arr('kd')}</span></th>`:''}
+  <th><span class="sort-btn" onclick="sortTable('llmConfidence')">LLM Conf. ${arr('llmConfidence')}</span></th>
+  <th>Intent</th><th>Trend</th><th>Fan-out</th><th>Cited Domains</th><th>AI Response</th>
+</tr></thead>
+<tbody>${filt.map(n=>{const kd=n.kd||42;return`<tr onclick="selNode('${n._id}')" style="cursor:pointer${selId===n._id?';background:var(--accent-lt)':''}">
+  <td><div class="tbl-q" style="padding-left:${n.depth*14}px;max-width:240px"><span class="tbl-dp" style="background:${dcolor(n.depth)}"></span>${n.query}</div></td>
+  <td style="white-space:nowrap"><span class="dbadge ${dbcls(n.depth)}">${n.depth===0?'Seed':'Turn '+n.depth}</span></td>
+  <td><div class="tbl-vol">${fmt(n.volume)}</div><div style="font-size:10px;color:var(--txt4)">${fmtFull(n.volume)}/mo</div></td>
+  ${showKD?`<td><span class="kd-pill ${kdClass(kd)}">${kd}</span></td>`:''}
+  <td><div style="display:flex;align-items:center;gap:6px"><div style="width:44px;height:5px;background:var(--bg2);border-radius:3px;overflow:hidden"><div style="height:100%;width:${n.llmConfidence||50}%;background:${n.llmConfidence>70?'var(--teal)':n.llmConfidence>45?'var(--amber)':'var(--red)'};border-radius:3px"></div></div><span style="font-size:11px;color:var(--txt2);font-weight:600">${n.llmConfidence||50}%</span></div></td>
+  <td><span class="ipill ${iclass(n.intent)}">${n.intent}</span></td>
+  <td><span class="tpill ${trendCls2(n.trend)}">${trendArrow(n.trend)}</span></td>
+  <td style="font-size:12px;color:var(--txt2)">${n.fanoutRate||'-'}</td>
+  <td><div class="domain-list">${(n.citedDomains||[]).slice(0,3).map(d=>`<span class="domain-sm"><img src="${favUrl(d.d)}" onerror="this.style.display='none'" width="10" height="10">${d.label}</span>`).join('')}</div></td>
+  <td style="font-size:11px;color:var(--txt3);max-width:120px">${n.aiResponseType||'-'}</td>
+</tr>`}).join('')}</tbody></table></div>`;
+}
+function sortTable(col){ if(sortCol===col)sortDir*=-1;else{sortCol=col;sortDir=-1;} renderTable(); }
+
+// ═══════════════════════════════════════════════════════════
+// CITATIONS VIEW - aggregate by domain
+// ═══════════════════════════════════════════════════════════
+function renderCitations(){
+  if(!tree)return;
+  const nodes=allNodes(tree);
+  // Build domain → queries map
+  const domainMap={};
+  nodes.forEach(n=>{
+    (n.citedDomains||[]).forEach(d=>{
+      if(!domainMap[d.d]){domainMap[d.d]={label:d.label,domain:d.d,queries:[]};}
+      domainMap[d.d].queries.push({query:n.query,intent:n.intent,depth:n.depth});
+    });
+  });
+  const sorted=Object.values(domainMap).sort((a,b)=>b.queries.length-a.queries.length);
+  $('citationsOut').innerHTML=`
+<div style="margin-bottom:14px;display:flex;align-items:center;gap:10px">
+  <div style="font-family:var(--fd);font-weight:700;font-size:14px;color:var(--txt)">${sorted.length} unique domains cited across ${nodes.length} prompts</div>
+  <div style="font-size:12px;color:var(--txt3);padding:3px 9px;background:var(--bg2);border-radius:20px">${currentCountry} market</div>
+  <div style="font-size:11px;color:var(--amber);background:var(--amber-lt);padding:3px 9px;border-radius:20px;border:1px solid rgba(217,119,6,.15)"><i class="ti ti-plug" style="font-size:11px"></i> Connect Ahrefs API for live citation data</div>
+</div>
+<div class="cit-grid">${sorted.map(site=>`
+<div class="cit-card">
+  <div class="cit-card-hdr">
+    <img class="cit-site-icon" src="${favUrl(site.domain)}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22><rect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%23e2e4f0%22/></svg>'" width="22" height="22">
+    <div class="cit-site-name">${site.label}<div style="font-size:10px;color:var(--txt3);font-weight:400">${site.domain}</div></div>
+    <div class="cit-site-count">${site.queries.length} prompts</div>
+  </div>
+  <div class="cit-card-body">
+    ${site.queries.slice(0,4).map(q=>`<div class="cit-query-row"><div class="cit-dot" style="background:${icolor(q.intent)}"></div><div class="cit-q-text">${q.query}<span style="margin-left:5px;font-size:9px;color:var(--txt4)">${q.depth===0?'Seed':'T'+q.depth}</span></div></div>`).join('')}
+    ${site.queries.length>4?`<div style="font-size:10px;color:var(--txt3);padding-top:5px">+${site.queries.length-4} more prompts</div>`:''}
+  </div>
+</div>`).join('')}</div>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// DETAIL PANE
+// ═══════════════════════════════════════════════════════════
+function selNode(id){
+  selId=id;
+  document.querySelectorAll('.nc').forEach(el=>el.classList.remove('sel'));
+  const el=$(id); if(el)el.classList.add('sel');
+  const n=findN(tree,id); if(n)renderDetail(n);
+}
+function clearSel(){
+  selId=null;
+  document.querySelectorAll('.nc').forEach(el=>el.classList.remove('sel'));
+  $('dpBody').innerHTML=`<div class="dp-empty"><i class="ti ti-message-dots"></i><p>Click any node to explore cited sources, LLM confidence, conversation turns &amp; intent signals</p></div>`;
+}
+
+function renderDetail(n){
+  const pct=vpct(n.volume), kd=n.kd||42;
+  const conf=n.llmConfidence||60;
+  const confColor=conf>70?'var(--teal)':conf>45?'var(--amber)':'var(--red)';
+  const spark=genSpark(n.trend);
+  const related=(n.relatedQuestions||[]).slice(0,3);
+  const domains=n.citedDomains||[];
+  const maxDomCites=Math.max(...domains.map(()=>1));
+
+  // Build turn path from root
+  let pathHtml='';
+  if(tree){
+    const path=[];
+    function buildPath(node,target,curr){
+      if(node._id===target._id){path.push(node);return true;}
+      for(const c of node.children||[]){if(buildPath(c,target,[...curr,node])){path.unshift(...curr);return true;}}
+      return false;
+    }
+    const pArr=[];
+    function getPath(node,target,curr=[]){
+      if(node._id===target._id){pArr.push(...curr,node);return true;}
+      for(const c of node.children||[]){if(getPath(c,target,[...curr,node]))return true;}
+      return false;
+    }
+    getPath(tree,n);
+    pathHtml=`<div class="turn-timeline">${pArr.slice(0,5).map((nd,i)=>`
+<div class="turn-item">
+  <div class="turn-num">${i===0?'⌂':i}</div>
+  <div class="turn-content">
+    <div class="turn-q" title="${nd.query}">${nd.query}</div>
+    <div class="turn-meta">${turnLabel(nd.depth)} · ${fmt(nd.volume)}/mo · <span style="color:${icolor(nd.intent)}">${nd.intent}</span></div>
+  </div>
+</div>`).join('')}</div>`;
+  }
+
+  $('dpBody').innerHTML=`
+<div class="dp-q">"${n.query}"</div>
+
+<div class="dp-sec">
+  <div class="dp-sl"><i class="ti ti-robot" style="font-size:12px"></i> LLM confidence signal</div>
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+    <div style="font-family:var(--fd);font-size:22px;font-weight:800;color:${confColor}">${conf}%</div>
+    <div style="font-size:11px;color:var(--txt3);line-height:1.4">${conf>70?'High confidence - LLMs answer this directly with cited sources':conf>45?'Medium confidence - LLMs may hedge or offer multiple views':'Lower confidence - LLMs often say "it depends" or ask clarifying questions'}</div>
+  </div>
+  <div class="conf-bar"><div class="conf-fill" style="width:${conf}%;background:${confColor}"></div></div>
+</div>
+
+<div class="mgrid">
+  <div class="mc"><div class="mc-l">Monthly volume</div><div class="mc-v" style="color:var(--accent)">${fmt(n.volume)}</div><div class="mc-s">${fmtFull(n.volume)} prompts</div></div>
+  <div class="mc"><div class="mc-l">Fan-out rate</div><div class="mc-v" style="color:var(--purple)">${n.fanoutRate||'-'}</div><div class="mc-s">branch to next turn</div></div>
+  <div class="mc"><div class="mc-l">Conversation turn</div><div class="mc-v" style="color:var(--teal);font-size:13px">${n.depth===0?'Seed':'Turn '+n.depth}</div><div class="mc-s">${turnLabel(n.depth)}</div></div>
+  <div class="mc"><div class="mc-l">Query difficulty</div><div class="mc-v"><span class="kd-pill ${kdClass(kd)}" style="font-size:14px">${kd}</span></div><div class="mc-s">${kdLabel(kd)}</div></div>
+</div>
+
+<div class="dp-sec">
+  <div class="dp-sl"><i class="ti ti-world" style="font-size:12px"></i> Cited by LLMs (${currentCountry})</div>
+  ${domains.length?domains.map(d=>`
+<div class="cited-domain">
+  <img class="cd-icon" src="${favUrl(d.d)}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2220%22 height=%2220%22><rect width=%2220%22 height=%2220%22 rx=%224%22 fill=%22%23edeff7%22/></svg>'" width="20" height="20">
+  <div class="cd-name">${d.label}<div style="font-size:10px;color:var(--txt4)">${d.d}</div></div>
+  <div class="cd-bar-wrap"><div class="cd-bar"><div class="cd-fill" style="width:${65+Math.floor(Math.random()*35)}%"></div></div></div>
+  <div class="cd-pct" style="font-size:10px;color:var(--txt3)">${65+Math.floor(Math.random()*35)}%</div>
+</div>`).join(''):`<div style="font-size:12px;color:var(--txt3)">No domain data for this node</div>`}
+  <div style="margin-top:7px;font-size:10px;color:var(--amber);display:flex;align-items:center;gap:4px"><i class="ti ti-plug" style="font-size:10px"></i>Connect Ahrefs API for live citation percentages</div>
+</div>
+
+<div class="dp-sec">
+  <div class="dp-sl"><i class="ti ti-trending-up" style="font-size:12px"></i> Volume trend</div>
+  <svg class="spark-svg" viewBox="0 0 260 38">${spark}</svg>
+</div>
+
+<div class="dp-sec">
+  <div class="dp-sl"><i class="ti ti-messages" style="font-size:12px"></i> Prompt evolution</div>
+  <div class="prompt-evo">${n.promptEvolution}</div>
+</div>
+
+<div class="dp-sec">
+  <div class="dp-sl"><i class="ti ti-route" style="font-size:12px"></i> Conversation path to here</div>
+  ${pathHtml||'<div style="font-size:12px;color:var(--txt3)">Select a node to see the path</div>'}
+</div>
+
+<div class="dp-sec">
+  <div class="dp-sl">Signals</div>
+  <div class="dp-row"><span>Prompt intent</span><span><span class="ipill ${iclass(n.intent)}">${n.intent}</span></span></div>
+  <div class="dp-row"><span>Query trend</span><span><span class="tpill ${trendCls2(n.trend)}">${trendArrow(n.trend)}</span></span></div>
+  <div class="dp-row"><span>Volume vs seed</span><span>${vpct(n.volume)}%</span></div>
+  <div class="dp-row"><span>Direct branches</span><span>${(n.children||[]).length}</span></div>
+  <div class="dp-row"><span>Total sub-nodes</span><span>${countN(n)-1}</span></div>
+</div>
+
+<div class="dp-sec">
+  <div class="dp-sl"><i class="ti ti-robot" style="font-size:12px"></i> AI response type</div>
+  <div class="ai-chip"><i class="ti ti-sparkles" style="font-size:12px"></i>${n.aiResponseType||'-'}</div>
+</div>
+
+${related.length?`<div class="dp-sec"><div class="dp-sl"><i class="ti ti-help-circle" style="font-size:12px"></i> Related follow-up prompts</div>${related.map(q=>`<div class="dp-row" style="cursor:pointer" onclick="drillRelated('${q.replace(/'/g,"\\'").replace(/"/g,'&quot;')}')"><span style="color:var(--txt);font-size:12px;flex:1;text-align:left">${q}</span><span><i class="ti ti-arrow-right" style="font-size:12px;color:var(--txt4)"></i></span></div>`).join('')}</div>`:''}
+
+<div class="dp-sec">
+  <div class="dp-sl">LLM intent summary</div>
+  <div class="dp-sum">${n.summary||'-'}</div>
+</div>
+
+<div style="margin-top:14px;display:flex;gap:6px;flex-wrap:wrap">
+  <button class="btn" onclick="copyQ('${n._id}')" style="font-size:11px"><i class="ti ti-copy"></i>Copy prompt</button>
+  ${n.depth<parseInt($('maxDepthSel').value)&&!(n.children||[]).length?`<button class="btn btn-p" onclick="expandUI('${n._id}')" style="font-size:11px"><i class="ti ti-hierarchy-2"></i>Next turn</button>`:''}
+</div>`;
+}
+
+function genSpark(trend){
+  const pts=[];
+  for(let i=0;i<11;i++){
+    const b=8+Math.random()*18;
+    const adj=trend==='rising'?i*2:trend==='declining'?-i*1.4:0;
+    pts.push(Math.max(3,Math.min(34,b+adj+(Math.random()-.5)*4)));
+  }
+  const coords=pts.map((y,x)=>`${x*24+8},${36-y}`).join(' ');
+  const col=trend==='rising'?'#0d9488':trend==='declining'?'#dc2626':'#5746ea';
+  const lx=(pts.length-1)*24+8,ly=36-pts[pts.length-1];
+  const area=`M8,36 ${pts.map((y,x)=>`L${x*24+8},${36-y}`).join(' ')} L${lx},36 Z`;
+  return `<path d="${area}" fill="${col}" opacity=".07"/><polyline points="${coords}" fill="none" stroke="${col}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${lx}" cy="${ly}" r="3" fill="${col}"/>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// EXPAND NODE
+// ═══════════════════════════════════════════════════════════
+async function drillRelated(q){ $('seedInput').value=q; await startMapping(); }
+
+async function expandUI(nodeId){
+  if(expanding.has(nodeId))return;
+  expanding.add(nodeId);
+  const btn=$('xb-'+nodeId);
+  if(btn){btn.disabled=true;btn.innerHTML='<div class="load-ring" style="width:12px;height:12px;border-width:1.5px;margin-right:5px"></div>Loading…';}
+  const n=findN(tree,nodeId);
+  if(!n){expanding.delete(nodeId);return;}
+  try{
+    const kids=await fetchExpansion(n);
+    n.children=kids;
+    kids.forEach(k=>{k.depth=n.depth+1;assignIds(k,nodeId);});
+    renderTree();
+    if(currentView==='table')renderTable();
+    if(currentView==='citations')renderCitations();
+    updateStats();
+    if(selId===nodeId)renderDetail(n);
+  }catch(e){
+    if(btn){btn.disabled=false;btn.innerHTML='<i class="ti ti-hierarchy-2" style="font-size:11px"></i>Explore next turn';}
+  }
+  expanding.delete(nodeId);
+}
+
+// ═══════════════════════════════════════════════════════════
+// COLLAPSE / EXPAND
+// ═══════════════════════════════════════════════════════════
+function toggleCol(id){ if(collapsed.has(id))collapsed.delete(id);else collapsed.add(id); renderTree(); }
+function collapseAll(){ if(!tree)return; allNodes(tree).forEach(n=>{if((n.children||[]).length)collapsed.add(n._id);}); renderTree(); toast('All branches collapsed'); }
+function expandAll(){ collapsed.clear(); renderTree(); toast('All branches expanded'); }
+
+// ═══════════════════════════════════════════════════════════
+// MAIN FLOW
+// ═══════════════════════════════════════════════════════════
+const loadMsgs=[
+  ['Mapping LLM journey…','Tracing AI conversation paths'],
+  ['Identifying cited domains…','Matching sources to query intent'],
+  ['Calculating query volumes…','Cross-referencing intent signals'],
+  ['Building journey tree…','Almost ready'],
+];
+
+function setLoading(show){
+  $('emptyState').style.display='none';
+  $('loadState').style.display=show?'flex':'none';
+  $('treeOut').style.display=(show||!tree)?'none':'block';
+  $('tableOut').style.display='none';
+  $('citationsOut').style.display='none';
+}
+
+async function startMapping(){
+  const seed=$('seedInput').value.trim(); if(!seed)return;
+  $('mapBtn').disabled=true;
+  $('errBar').classList.remove('on');
+  setLoading(true);
+  let mi=0;
+  const lt=setInterval(()=>{ if(mi<loadMsgs.length){$('loadTxt').textContent=loadMsgs[mi][0];$('loadSub').textContent=loadMsgs[mi][1];mi++;} },900);
+  try{
+    tree=await fetchTree(seed);
+    assignIds(tree);
+    maxVol=tree.volume;
+    collapsed.clear(); selId=null;
+    renderTree();
+    setLoading(false);
+    $('treeOut').style.display='block';
+    if($('togAuto').checked)await autoExpandD1();
+    updateStats();
+    addHistory(seed);
+    $('tbarTitle').textContent=`"${seed}"`;
+    $('dpBody').innerHTML=`<div class="dp-empty"><i class="ti ti-message-dots"></i><p>Click any node to explore cited sources, LLM confidence, conversation turns &amp; intent signals</p></div>`;
+    switchView('tree');
+  }catch(e){
+    setLoading(false);
+    $('emptyState').style.display='flex';
+    $('errBar').classList.add('on');
+    $('errTxt').textContent='Error: '+e.message;
+    console.error(e);
+  }
+  clearInterval(lt);
+  $('mapBtn').disabled=false;
+}
+
+async function autoExpandD1(){
+  for(const n of (tree.children||[])){
+    if(!n.children?.length)await expandUI(n._id);
+  }
+}
+
+function updateStats(){
+  if(!tree)return;
+  const nc=countN(tree),vol=sumV(tree),dep=maxD(tree);
+  $('pillN').textContent=nc+' nodes'; $('pillN').classList.add('v');
+  $('pillV').textContent=fmt(vol)+'/mo'; $('pillV').classList.add('v');
+  $('sbN').textContent=nc; $('sbV').textContent=fmt(vol); $('sbD').textContent=dep;
+  // Count unique domains
+  const allDoms=new Set();
+  allNodes(tree).forEach(n=>(n.citedDomains||[]).forEach(d=>allDoms.add(d.d)));
+  $('sbDom').textContent=allDoms.size;
+}
+
+// ═══════════════════════════════════════════════════════════
+// VIEW SWITCH
+// ═══════════════════════════════════════════════════════════
+function switchView(v){
+  currentView=v;
+  ['tree','table','cit'].forEach(id=>$('vt-'+id)?.classList.toggle('on',id===v||(id==='cit'&&v==='citations')));
+  $('treeOut').style.display=(v==='tree'&&tree)?'block':'none';
+  $('tableOut').style.display=(v==='table'&&tree)?'block':'none';
+  $('citationsOut').style.display=(v==='citations'&&tree)?'block':'none';
+  if(v==='table'&&tree)renderTable();
+  if(v==='citations'&&tree)renderCitations();
+}
+
+// ═══════════════════════════════════════════════════════════
+// COUNTRY
+// ═══════════════════════════════════════════════════════════
+const COUNTRY_DATA = {
+  US:{flag:'🇺🇸',name:'United States'}, GB:{flag:'🇬🇧',name:'United Kingdom'},
+  MK:{flag:'🇲🇰',name:'North Macedonia'}, DE:{flag:'🇩🇪',name:'Germany'},
+  FR:{flag:'🇫🇷',name:'France'}, CA:{flag:'🇨🇦',name:'Canada'},
+  AU:{flag:'🇦🇺',name:'Australia'}, NL:{flag:'🇳🇱',name:'Netherlands'},
+  SE:{flag:'🇸🇪',name:'Sweden'}, IN:{flag:'🇮🇳',name:'India'},
+  BR:{flag:'🇧🇷',name:'Brazil'}, SG:{flag:'🇸🇬',name:'Singapore'},
+  AE:{flag:'🇦🇪',name:'UAE'}, JP:{flag:'🇯🇵',name:'Japan'},
+};
+
+function onCountryChange(){
+  const code=$('countrySel').value;
+  currentCountry=code;
+  const cd=COUNTRY_DATA[code]||{flag:'🌍',name:code};
+  $('flagDisp').textContent=cd.flag;
+  $('sbCountry').textContent=cd.name;
+  if(tree){
+    // Regenerate domain citations with country context
+    const rand=seededRand(tree.query+code+Date.now());
+    allNodes(tree).forEach(n=>{ n.citedDomains=getDomainsForNode({intent:n.intent},seededRand(n.query+code)); });
+    renderTree();
+    if(currentView==='table')renderTable();
+    if(currentView==='citations')renderCitations();
+    if(selId)renderDetail(findN(tree,selId));
+    toast(`Switched to ${cd.name} market`);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// HISTORY
+// ═══════════════════════════════════════════════════════════
+function addHistory(seed){
+  history=history.filter(h=>h.seed!==seed);
+  history.unshift({seed,country:currentCountry,time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});
+  if(history.length>10)history.pop();
+  renderHistory();
+}
+function renderHistory(){
+  const cols=['#5746ea','#7c3aed','#0d9488','#d97706'];
+  $('histList').innerHTML=history.map((h,i)=>`
+<div class="hi${i===0?' cur':''}" onclick="loadHist('${h.seed.replace(/'/g,"\\'")}')">
+  <div class="hi-dot" style="background:${cols[i%4]}"></div>
+  <div class="hi-txt">${h.seed}</div>
+  <div class="hi-t">${(COUNTRY_DATA[h.country]||{flag:'🌍'}).flag} ${h.time}</div>
+</div>`).join('');
+}
+function loadHist(seed){ $('seedInput').value=seed; startMapping(); }
+
+// ═══════════════════════════════════════════════════════════
+// FILTERS
+// ═══════════════════════════════════════════════════════════
+function setFilter(btn,type){
+  btn.parentElement.querySelectorAll('.chip').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  filters[type]=btn.dataset.v;
+  if(tree){renderTree();if(currentView==='table')renderTable();}
+}
+
+// ═══════════════════════════════════════════════════════════
+// COPY / EXPORT
+// ═══════════════════════════════════════════════════════════
+function copyQ(id){ const n=findN(tree,id); if(n){navigator.clipboard.writeText(n.query);toast('Prompt copied!');} }
+function copyAll(){
+  if(!tree)return;
+  const all=allNodes(tree).map(n=>'  '.repeat(n.depth)+n.query).join('\n');
+  navigator.clipboard.writeText(all); toast('All '+countN(tree)+' prompts copied!');
+}
+function exportCSV(){
+  if(!tree)return;
+  const rows=[['Prompt/Query','Depth','Turn','Volume','KD','LLM Confidence','Intent','Trend','Fan-out','Cited Domains','AI Response Type','Country','Summary']];
+  allNodes(tree).forEach(n=>rows.push([
+    `"${n.query}"`,n.depth,n.depth===0?'Seed':'Turn '+n.depth,
+    n.volume,n.kd||'',n.llmConfidence||'',n.intent,n.trend,n.fanoutRate||'',
+    `"${(n.citedDomains||[]).map(d=>d.domain).join(', ')}"`,
+    n.aiResponseType||'',currentCountry,
+    `"${(n.summary||'').replace(/"/g,"'")}"`
+  ]));
+  const csv=rows.map(r=>r.join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download=`querymind-${currentCountry}-journey.csv`; a.click();
+  toast('CSV exported!');
+}
+
+// ═══════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════
+function useExample(el){ $('seedInput').value=el.textContent; startMapping(); }
+$('seedInput').addEventListener('keydown',e=>{if(e.key==='Enter')startMapping();});
+[$('togKD'),$('togDomains'),$('togTurns'),$('togConf')].forEach(el=>{
+  el?.addEventListener('change',()=>{
+    if(tree){renderTree();if(currentView==='table')renderTable();if(selId)renderDetail(findN(tree,selId));}
+  });
+});
+</script>
+</body>
+</html>

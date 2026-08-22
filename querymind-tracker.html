@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --bg:#f4f5fb;--bg2:#eceef8;--surface:#fff;--border:#e1e4f0;--border2:#ccd0e6;
+  --accent:#5746ea;--accent-lt:#f0effe;--accent-dk:#4334d3;
+  --purple:#7c3aed;--purple-lt:#f5f0ff;
+  --teal:#0d9488;--teal-lt:#e6faf8;
+  --amber:#d97706;--amber-lt:#fef8ec;
+  --red:#dc2626;--red-lt:#fef2f2;
+  --green:#16a34a;--green-lt:#f0fdf4;
+  --txt:#0f1130;--txt2:#3d4175;--txt3:#7e84b0;--txt4:#b4b8d4;
+  --fd:'Plus Jakarta Sans',sans-serif;--fb:'Inter',sans-serif;
+  --r:8px;--r2:12px;--hh:56px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--fb);background:var(--bg);color:var(--txt);font-size:14px;line-height:1.5}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+
+/* ── HEADER ── */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:300;height:var(--hh);background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 20px;gap:0}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;font-family:var(--fd);font-weight:800;font-size:17px;color:var(--txt);letter-spacing:-.025em;flex-shrink:0}
+.logo-mark{width:30px;height:30px;background:linear-gradient(135deg,var(--accent),var(--purple));border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;box-shadow:0 2px 8px rgba(87,70,234,.3)}
+.logo em{color:var(--accent);font-style:normal}
+.logo-tag{font-size:9px;font-weight:600;background:var(--teal-lt);color:var(--teal);padding:2px 6px;border-radius:20px;margin-left:2px;letter-spacing:.03em}
+.hdr-nav{display:flex;align-items:center;gap:1px;margin-left:20px}
+.hdr-nav a{padding:5px 11px;font-size:12.5px;color:var(--txt2);text-decoration:none;border-radius:6px;transition:all .12s;font-weight:500}
+.hdr-nav a:hover{background:var(--bg2);color:var(--txt)}
+.hdr-nav a.on{background:var(--accent-lt);color:var(--accent);font-weight:600}
+.hdr-r{margin-left:auto;display:flex;align-items:center;gap:8px}
+.btn{padding:6px 14px;font-size:12px;font-weight:600;border-radius:6px;cursor:pointer;font-family:var(--fb);text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:all .12s;border:1px solid var(--border);color:var(--txt2);background:transparent}
+.btn:hover{background:var(--bg2)}
+.btn-p{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-p:hover{background:var(--accent-dk)}
+.btn-teal{background:var(--teal);color:#fff;border-color:var(--teal)}
+.btn-teal:hover{background:#0b7a70}
+
+/* ── SHELL ── */
+.shell{margin-top:var(--hh);display:flex;height:calc(100vh - var(--hh));overflow:hidden}
+
+/* ── LEFT PANEL ── */
+.lpanel{width:320px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
+.lp-s{padding:14px 16px;border-bottom:1px solid var(--border)}
+.lp-l{font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--txt3);text-transform:uppercase;margin-bottom:9px}
+.lp-sub{font-size:11px;color:var(--txt3);margin-bottom:10px;line-height:1.6}
+
+/* Inputs */
+.inp-wrap{position:relative;margin-bottom:7px}
+.inp-wrap .ti{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:var(--txt3);font-size:14px;pointer-events:none}
+.inp{width:100%;padding:8px 9px 8px 32px;background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r);color:var(--txt);font-family:var(--fb);font-size:13px;outline:none;transition:border-color .15s}
+.inp::placeholder{color:var(--txt4)}
+.inp:focus{border-color:var(--accent);background:var(--surface)}
+.inp.api-inp{letter-spacing:.05em;padding-right:36px}
+.inp.api-inp::placeholder{letter-spacing:0}
+.eye-btn{position:absolute;right:9px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--txt3);cursor:pointer;font-size:14px;padding:2px}
+.eye-btn:hover{color:var(--txt)}
+
+/* Keyword textarea */
+.kw-area{width:100%;padding:8px 10px;background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r);color:var(--txt);font-family:var(--fb);font-size:12.5px;outline:none;transition:border-color .15s;resize:none;height:110px;line-height:1.6}
+.kw-area::placeholder{color:var(--txt4)}
+.kw-area:focus{border-color:var(--accent);background:var(--surface)}
+.kw-count{font-size:10px;color:var(--txt3);margin-top:3px;text-align:right}
+
+/* Run button */
+.run-btn{width:100%;padding:10px;background:var(--accent);border:none;border-radius:var(--r);color:#fff;font-family:var(--fd);font-weight:700;font-size:13px;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:7px;margin-top:8px}
+.run-btn:hover:not(:disabled){background:var(--accent-dk);transform:translateY(-1px);box-shadow:0 4px 16px rgba(87,70,234,.3)}
+.run-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+/* Demo mode toggle */
+.demo-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--bg2);margin-top:6px}
+.demo-row span{font-size:11px;color:var(--txt2);font-weight:500}
+.tog{position:relative;width:34px;height:18px;flex-shrink:0}
+.tog input{opacity:0;width:0;height:0;position:absolute}
+.tog-t{position:absolute;inset:0;background:var(--border2);border-radius:10px;cursor:pointer;transition:background .18s}
+.tog input:checked~.tog-t{background:var(--accent)}
+.tog-k{position:absolute;top:2px;left:2px;width:14px;height:14px;background:#fff;border-radius:50%;transition:transform .18s;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tog input:checked~.tog-k{transform:translateX(16px)}
+
+/* API key hint */
+.api-hint{font-size:11px;color:var(--txt3);line-height:1.6;padding:8px 10px;background:var(--bg);border-radius:6px;border:1px solid var(--border);margin-top:6px}
+.api-hint a{color:var(--accent);text-decoration:none}
+.api-hint a:hover{text-decoration:underline}
+.api-status{display:flex;align-items:center;gap:6px;font-size:11px;padding:6px 10px;border-radius:6px;margin-top:6px}
+.api-status.ok{background:var(--green-lt);color:var(--green);border:1px solid rgba(22,163,74,.15)}
+.api-status.no{background:var(--amber-lt);color:var(--amber);border:1px solid rgba(217,119,6,.15)}
+.api-status .dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.dot-green{background:var(--green)}
+.dot-amber{background:var(--amber)}
+
+/* Snapshot history */
+.snap-list{flex:1;overflow-y:auto}
+.snap-item{padding:10px 16px;border-bottom:1px solid var(--bg2);cursor:pointer;transition:background .1s;display:flex;align-items:center;gap:8px}
+.snap-item:hover{background:var(--bg)}
+.snap-item.cur{background:var(--accent-lt);border-left:2px solid var(--accent)}
+.snap-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.snap-info{flex:1;min-width:0}
+.snap-domain{font-size:12px;font-weight:600;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.snap-meta{font-size:10px;color:var(--txt3);margin-top:1px}
+.snap-score{font-family:var(--fd);font-size:13px;font-weight:700;flex-shrink:0}
+
+/* ── MAIN PANEL ── */
+.mpanel{flex:1;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+
+/* Toolbar */
+.tbar{height:48px;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 18px;gap:8px;background:var(--surface);flex-shrink:0}
+.tbar-title{font-family:var(--fd);font-weight:700;font-size:13px;color:var(--txt);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:300px}
+.score-badge{display:flex;align-items:center;gap:6px;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700;display:none}
+.vtabs{display:flex;background:var(--bg2);border-radius:6px;padding:2px;gap:1px}
+.vt{padding:4px 10px;font-size:12px;font-weight:500;border-radius:5px;cursor:pointer;color:var(--txt2);transition:all .12s;border:none;background:transparent;font-family:var(--fb);display:flex;align-items:center;gap:4px}
+.vt:hover{color:var(--txt)}
+.vt.on{background:var(--surface);color:var(--txt);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.tbar-acts{display:flex;gap:3px;margin-left:auto}
+.ib{width:30px;height:30px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:6px;background:transparent;color:var(--txt3);cursor:pointer;font-size:15px;transition:all .12s}
+.ib:hover{background:var(--bg2);color:var(--txt)}
+
+/* Content */
+.mcontent{flex:1;overflow:auto;padding:0}
+
+/* ── EMPTY / SETUP STATE ── */
+.setup-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100%;padding:40px 20px;text-align:center;gap:20px}
+.setup-hero{width:72px;height:72px;background:linear-gradient(135deg,var(--accent-lt),var(--purple-lt));border:1.5px solid rgba(87,70,234,.15);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:30px;color:var(--accent)}
+.setup-h{font-family:var(--fd);font-size:22px;font-weight:800;color:var(--txt)}
+.setup-p{font-size:13px;color:var(--txt2);max-width:360px;line-height:1.7}
+.setup-steps{display:flex;flex-direction:column;gap:10px;width:100%;max-width:400px;text-align:left}
+.step-row{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r2)}
+.step-num{width:24px;height:24px;border-radius:50%;background:var(--accent-lt);color:var(--accent);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.step-txt{font-size:12px;color:var(--txt2);line-height:1.5}
+.step-txt strong{color:var(--txt);font-weight:600}
+
+/* ── LOADING ── */
+.load-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:16px}
+.load-ring{width:44px;height:44px;border:2.5px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.load-txt{font-size:14px;color:var(--txt);font-weight:600;font-family:var(--fd)}
+.load-sub{font-size:12px;color:var(--txt3)}
+.progress-wrap{width:240px;background:var(--border);border-radius:4px;height:4px;overflow:hidden}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--purple));border-radius:4px;transition:width .4s ease;width:0%}
+.load-kw{font-size:11px;color:var(--accent);font-style:italic}
+
+/* ── OVERVIEW VIEW ── */
+#overviewOut{display:none;padding:20px;min-height:100%}
+
+/* Score hero */
+.score-hero{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 24px;margin-bottom:16px;display:flex;align-items:center;gap:24px}
+.score-ring-wrap{position:relative;flex-shrink:0}
+.score-ring-wrap svg{transform:rotate(-90deg)}
+.score-ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.score-num{font-family:var(--fd);font-size:30px;font-weight:800;line-height:1}
+.score-label{font-size:10px;color:var(--txt3);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.score-details{flex:1;min-width:0}
+.score-domain{font-family:var(--fd);font-size:17px;font-weight:800;color:var(--txt);margin-bottom:4px}
+.score-tagline{font-size:13px;color:var(--txt2);margin-bottom:14px;line-height:1.5}
+.score-stats{display:flex;gap:16px;flex-wrap:wrap}
+.sstat{text-align:center}
+.sstat-val{font-family:var(--fd);font-size:20px;font-weight:800;color:var(--txt)}
+.sstat-lbl{font-size:10px;color:var(--txt3);font-weight:500}
+
+/* Coverage grid */
+.section-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.section-title{font-family:var(--fd);font-size:14px;font-weight:700;color:var(--txt)}
+.section-sub{font-size:12px;color:var(--txt3)}
+.legend{display:flex;gap:12px;align-items:center}
+.leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--txt3)}
+.leg-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+
+.cov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-bottom:20px}
+.cov-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r2);padding:12px 14px;cursor:pointer;transition:all .15s;position:relative;overflow:hidden}
+.cov-card:hover{border-color:var(--border2);box-shadow:0 2px 12px rgba(0,0,0,.07);transform:translateY(-1px)}
+.cov-card.sel{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-lt)}
+.cov-card.status-visible{border-left:3px solid var(--green)}
+.cov-card.status-partial{border-left:3px solid var(--amber)}
+.cov-card.status-absent{border-left:3px solid var(--red)}
+.cov-card.status-pending{border-left:3px solid var(--border2)}
+.cov-status-bar{position:absolute;top:0;left:0;right:0;height:2px}
+.cv-top{display:flex;align-items:center;gap:7px;margin-bottom:7px}
+.status-pill{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;white-space:nowrap}
+.sp-visible{background:var(--green-lt);color:var(--green)}
+.sp-partial{background:var(--amber-lt);color:var(--amber)}
+.sp-absent{background:var(--red-lt);color:var(--red)}
+.sp-pending{background:var(--bg2);color:var(--txt3)}
+.cv-query{font-size:12.5px;font-weight:600;color:var(--txt);line-height:1.4;margin-bottom:8px}
+.cv-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cv-rank{font-size:11px;color:var(--txt3)}
+.cv-rank strong{color:var(--txt2);font-weight:600}
+.cv-domains{display:flex;gap:3px;align-items:center;flex-wrap:wrap}
+.cv-fav{width:14px;height:14px;border-radius:3px;background:var(--bg2)}
+.cv-excerpt{font-size:11px;color:var(--txt3);margin-top:6px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cv-model{font-size:10px;color:var(--txt4);margin-top:4px;display:flex;align-items:center;gap:3px}
+
+/* ── DETAIL VIEW ── */
+#detailOut{display:none;padding:20px}
+.detail-back{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--accent);cursor:pointer;margin-bottom:14px;font-weight:500}
+.detail-back:hover{text-decoration:underline}
+.detail-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:14px}
+.dc-hdr{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:12px}
+.dc-status-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.dc-si-v{background:var(--green-lt);color:var(--green)}
+.dc-si-p{background:var(--amber-lt);color:var(--amber)}
+.dc-si-a{background:var(--red-lt);color:var(--red)}
+.dc-hdr-info{flex:1}
+.dc-query{font-family:var(--fd);font-size:15px;font-weight:700;color:var(--txt);margin-bottom:4px}
+.dc-meta-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dc-body{padding:16px 20px}
+
+/* Cited domains table */
+.cit-table{width:100%;border-collapse:collapse}
+.cit-table th{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--txt3);padding:7px 10px;background:var(--bg2);text-align:left;border-bottom:1px solid var(--border)}
+.cit-table td{padding:9px 10px;border-bottom:1px solid var(--bg2);font-size:12.5px;vertical-align:middle}
+.cit-table tr:last-child td{border-bottom:none}
+.cit-table tr:hover td{background:var(--bg)}
+.cit-domain-cell{display:flex;align-items:center;gap:7px}
+.cit-fav{width:18px;height:18px;border-radius:4px;background:var(--bg2);flex-shrink:0}
+.cit-domain-name{font-weight:500;color:var(--txt)}
+.cit-domain-url{font-size:10px;color:var(--txt4)}
+.yours-badge{background:var(--accent-lt);color:var(--accent);font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px}
+.pos-num{font-family:var(--fd);font-weight:700;color:var(--txt2)}
+
+/* AI response excerpt */
+.ai-response-box{background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;margin-top:14px}
+.arb-label{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--txt3);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.arb-model{padding:2px 7px;background:var(--purple-lt);border-radius:20px;color:var(--purple);font-size:10px;font-weight:600}
+.arb-text{font-size:12.5px;color:var(--txt2);line-height:1.8;font-style:italic}
+.arb-text strong{color:var(--accent);font-style:normal;font-weight:600}
+
+/* Opportunity box */
+.opp-box{background:var(--accent-lt);border:1px solid rgba(87,70,234,.15);border-radius:var(--r);padding:12px 16px;margin-top:14px}
+.opp-label{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;display:flex;align-items:center;gap:5px}
+.opp-item{font-size:12px;color:var(--txt2);padding:4px 0;display:flex;align-items:flex-start;gap:7px;line-height:1.5}
+.opp-item::before{content:'→';color:var(--accent);font-weight:700;flex-shrink:0;margin-top:1px}
+
+/* ── TRENDS VIEW ── */
+#trendsOut{display:none;padding:20px}
+.trend-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:20px}
+.trend-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:14px}
+.tc-label{font-size:11px;font-weight:600;color:var(--txt2);margin-bottom:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc-chart{height:48px;width:100%}
+.tc-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.tc-status{font-size:10px;font-weight:700}
+.tc-change{font-size:10px;font-weight:600}
+
+/* ── STATUS BAR ── */
+.sbar{height:30px;background:var(--surface);border-top:1px solid var(--border);display:flex;align-items:center;padding:0 18px;gap:14px;flex-shrink:0}
+.sb-i{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--txt3)}
+.sb-i strong{color:var(--txt2);font-weight:600}
+.sb-live{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.sb-sep{width:1px;height:12px;background:var(--border)}
+.sb-r{margin-left:auto;font-size:11px;color:var(--txt4)}
+.api-badge{display:flex;align-items:center;gap:5px;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:600}
+.ab-demo{background:var(--amber-lt);color:var(--amber);border:1px solid rgba(217,119,6,.2)}
+.ab-live{background:var(--green-lt);color:var(--green);border:1px solid rgba(22,163,74,.15)}
+
+/* TOAST */
+.toast{position:fixed;bottom:46px;left:50%;transform:translateX(-50%) translateY(10px);background:var(--txt);color:#fff;padding:8px 18px;border-radius:20px;font-size:12px;font-weight:500;opacity:0;transition:all .2s;pointer-events:none;z-index:9999;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* misc */
+.sel-ctrl{padding:5px 8px;background:var(--bg);border:1px solid var(--border);border-radius:6px;font-size:12px;color:var(--txt2);font-family:var(--fb);outline:none;cursor:pointer}
+.tag{font-size:10px;font-weight:600;padding:2px 7px;border-radius:20px}
+.tag-g{background:var(--green-lt);color:var(--green)}
+.tag-a{background:var(--amber-lt);color:var(--amber)}
+.tag-r{background:var(--red-lt);color:var(--red)}
+.tag-p{background:var(--purple-lt);color:var(--purple)}
+</style>
+<title>QueryMind Tracker - AI Visibility Tracking</title>
+<meta name="description" content="Track how often LLMs cite your site across the queries that matter.">
+<link rel="canonical" href="https://davorkarafiloski.com/querymind-tracker">
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G6Y5C70CDK"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G6Y5C70CDK');</script>
+<link rel="icon" type="image/svg+xml" href="/assets/dk-mark.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+</head>
+<body>
+
+<header class="hdr">
+  <a href="/querymind" class="logo">
+    <div class="logo-mark"><i class="ti ti-git-branch"></i></div>
+    Query<em>Mind</em>
+    <span class="logo-tag">Tracker</span>
+  </a>
+  <nav class="hdr-nav">
+    <a href="/querymind">LLM Journey Mapper</a>
+    <a href="#" class="on">AI Visibility Tracker</a>
+    <a href="#">Citation Explorer</a>
+  </nav>
+  <div class="hdr-r">
+    <a href="#" class="btn" onclick="exportCSV()"><i class="ti ti-download"></i>Export</a>
+    <a href="#" class="btn btn-p" onclick="runAudit()"><i class="ti ti-radar"></i>Run audit</a>
+  </div>
+</header>
+
+<div class="shell">
+
+  <!-- LEFT PANEL -->
+  <aside class="lpanel">
+    <div class="lp-s">
+      <div class="lp-l">Your domain</div>
+      <div class="inp-wrap">
+        <i class="ti ti-world"></i>
+        <input class="inp" id="domainInp" type="text" placeholder="yourdomain.com" value="">
+      </div>
+    </div>
+
+    <div class="lp-s">
+      <div class="lp-l">Perplexity API key</div>
+      <div class="inp-wrap">
+        <i class="ti ti-key"></i>
+        <input class="inp api-inp" id="apiKeyInp" type="password" placeholder="pplx-..." autocomplete="off" oninput="onApiKeyChange()">
+        <button class="eye-btn" onclick="toggleEye()"><i class="ti ti-eye" id="eyeIco"></i></button>
+      </div>
+      <div class="api-status no" id="apiStatus">
+        <div class="dot dot-amber"></div>
+        Demo mode - using simulated data
+      </div>
+      <div class="api-hint">
+        Get a key at <a href="https://www.perplexity.ai/settings/api" target="_blank">perplexity.ai/settings/api</a>. Costs ~$0.001 per query. Optional - demo mode works without it.
+      </div>
+      <div class="demo-row">
+        <span>Use demo data (no API key needed)</span>
+        <label class="tog"><input type="checkbox" id="togDemo" checked onchange="onDemoToggle()"><div class="tog-t"></div><div class="tog-k"></div></label>
+      </div>
+    </div>
+
+    <div class="lp-s">
+      <div class="lp-l">Keywords to track</div>
+      <div class="lp-sub">One keyword per line. Up to 20 per audit.</div>
+      <textarea class="kw-area" id="kwArea" placeholder="best project management software&#10;project management software free&#10;how to use project management tools&#10;asana vs monday&#10;project management for small teams" oninput="countKws()"></textarea>
+      <div class="kw-count"><span id="kwNum">0</span> / 20 keywords</div>
+      <div style="margin-top:6px">
+        <div style="font-size:10px;color:var(--txt3);margin-bottom:5px;font-weight:500">Model to track</div>
+        <select class="sel-ctrl" id="modelSel" style="width:100%">
+          <option value="perplexity">Perplexity (sonar-pro)</option>
+          <option value="chatgpt">ChatGPT (simulated)</option>
+          <option value="gemini">Gemini (simulated)</option>
+        </select>
+      </div>
+      <button class="run-btn" id="runBtn" onclick="runAudit()">
+        <i class="ti ti-radar"></i>Run visibility audit
+      </button>
+    </div>
+
+    <div class="lp-s" style="border-bottom:none"><div class="lp-l">Audit history</div></div>
+    <div class="snap-list" id="snapList"></div>
+  </aside>
+
+  <!-- MAIN PANEL -->
+  <main class="mpanel">
+    <div class="tbar">
+      <span class="tbar-title" id="tbarTitle">AI Visibility Tracker</span>
+      <div class="score-badge" id="scoreBadge"></div>
+      <div class="vtabs" style="margin-left:10px">
+        <button class="vt on" id="vt-ov" onclick="switchView('overview')"><i class="ti ti-layout-dashboard" style="font-size:12px"></i>Coverage</button>
+        <button class="vt" id="vt-det" onclick="switchView('detail')" style="display:none"><i class="ti ti-file-text" style="font-size:12px"></i>Detail</button>
+        <button class="vt" id="vt-tr" onclick="switchView('trends')"><i class="ti ti-trending-up" style="font-size:12px"></i>Trends</button>
+      </div>
+      <div class="tbar-acts">
+        <button class="ib" title="Refresh audit" onclick="runAudit()"><i class="ti ti-refresh"></i></button>
+        <button class="ib" title="Export CSV" onclick="exportCSV()"><i class="ti ti-download"></i></button>
+        <button class="ib" title="Copy report" onclick="copyReport()"><i class="ti ti-copy"></i></button>
+      </div>
+    </div>
+
+    <div class="mcontent" id="mcontent">
+
+      <!-- SETUP / EMPTY -->
+      <div class="setup-wrap" id="setupWrap">
+        <div class="setup-hero"><i class="ti ti-radar"></i></div>
+        <div class="setup-h">Track your AI visibility</div>
+        <div class="setup-p">Find out exactly where your domain appears - and where it's invisible - across AI-generated answers on Perplexity, ChatGPT, and Gemini.</div>
+        <div class="setup-steps">
+          <div class="step-row"><div class="step-num">1</div><div class="step-txt"><strong>Enter your domain</strong> - the site you want to track (e.g. notion.com)</div></div>
+          <div class="step-row"><div class="step-num">2</div><div class="step-txt"><strong>Add your keywords</strong> - the queries your audience types into AI tools</div></div>
+          <div class="step-row"><div class="step-num">3</div><div class="step-txt"><strong>Run the audit</strong> - we query the AI model and check if you're cited in the response</div></div>
+          <div class="step-row"><div class="step-num">4</div><div class="step-txt"><strong>Get your coverage map</strong> - see exactly where you appear, where you're absent, and what to do about it</div></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:4px">
+          <button class="btn btn-p" onclick="loadDemo()"><i class="ti ti-sparkles"></i>Load demo data</button>
+          <button class="btn" onclick="focusDomain()"><i class="ti ti-pencil"></i>Enter my domain</button>
+        </div>
+      </div>
+
+      <!-- LOADING -->
+      <div class="load-wrap" id="loadWrap" style="display:none">
+        <div class="load-ring"></div>
+        <div class="load-txt" id="loadTxt">Querying AI model…</div>
+        <div class="load-sub" id="loadSub">Checking keyword 1 of 5</div>
+        <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+        <div class="load-kw" id="loadKw"></div>
+      </div>
+
+      <!-- OVERVIEW -->
+      <div id="overviewOut"></div>
+
+      <!-- DETAIL -->
+      <div id="detailOut"></div>
+
+      <!-- TRENDS -->
+      <div id="trendsOut"></div>
+
+    </div>
+
+    <div class="sbar">
+      <div class="sb-i"><div class="sb-live"></div>Live</div>
+      <div class="sb-sep"></div>
+      <div class="sb-i" id="sbMode"><div class="api-badge ab-demo"><i class="ti ti-sparkles" style="font-size:10px"></i>Demo mode</div></div>
+      <div class="sb-sep"></div>
+      <div class="sb-i">Queries checked: <strong id="sbQ">-</strong></div>
+      <div class="sb-sep"></div>
+      <div class="sb-i">Visibility score: <strong id="sbScore">-</strong></div>
+      <div class="sb-sep"></div>
+      <div class="sb-i">Domains found: <strong id="sbDom">-</strong></div>
+      <div class="sb-r">Connect Ahrefs API for volume data · QueryMind v2.0</div>
+    </div>
+  </main>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// UTILS
+// ═══════════════════════════════════════════════════════════
+const $ = id => document.getElementById(id);
+function toast(msg,dur=2200){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),dur); }
+function favUrl(d){ return `https://www.google.com/s2/favicons?domain=${d}&sz=32`; }
+function fmt(n){ return n>=1e6?(n/1e6).toFixed(1)+'M':n>=1000?(n/1000).toFixed(0)+'K':String(n) }
+function scoreColor(s){ return s>=70?'var(--green)':s>=40?'var(--amber)':'var(--red)' }
+function scoreLabel(s){ return s>=70?'Strong visibility':s>=40?'Partial visibility':'Low visibility' }
+function statusClass(s){ return {visible:'sp-visible',partial:'sp-partial',absent:'sp-absent',pending:'sp-pending'}[s]||'sp-pending' }
+function statusLabel(s){ return {visible:'✓ Cited',partial:'~ Partial',absent:'✗ Absent',pending:'…Pending'}[s]||'Pending' }
+function cardStatusClass(s){ return 'status-'+s }
+
+// ═══════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════
+let currentResults = null;
+let selectedKw = null;
+let currentView = 'overview';
+let snapshots = [];
+let apiKey = '';
+let demoMode = true;
+
+// ═══════════════════════════════════════════════════════════
+// DEMO DATA ENGINE
+// ═══════════════════════════════════════════════════════════
+const DEMO_DOMAINS = {
+  informational: ['wikipedia.org','hubspot.com','forbes.com','techcrunch.com','medium.com','investopedia.com','wired.com','nytimes.com'],
+  comparison:    ['g2.com','capterra.com','pcmag.com','techradar.com','cnet.com','trustpilot.com','getapp.com','softwareadvice.com'],
+  action:        ['youtube.com','wikihow.com','stackoverflow.com','dev.to','digitalocean.com','docs.microsoft.com','support.google.com','zapier.com'],
+  troubleshoot:  ['reddit.com','stackoverflow.com','quora.com','community.atlassian.com','github.com','superuser.com','answers.microsoft.com','help.notion.so'],
+  creative:      ['medium.com','hbr.org','fastcompany.com','producthunt.com','nngroup.com','smashingmagazine.com','entrepreneur.com','inc.com'],
+};
+
+const QUERY_INTENTS = {
+  'best':         'comparison',
+  'vs':           'comparison',
+  'compare':      'comparison',
+  'how to':       'action',
+  'tutorial':     'action',
+  'setup':        'action',
+  'not working':  'troubleshoot',
+  'error':        'troubleshoot',
+  'fix':          'troubleshoot',
+  'ideas':        'creative',
+  'examples':     'creative',
+  'what is':      'informational',
+  'what are':     'informational',
+  'free':         'comparison',
+  'pricing':      'comparison',
+  'alternative':  'comparison',
+};
+
+function detectIntent(kw){
+  const l=kw.toLowerCase();
+  for(const [k,v] of Object.entries(QUERY_INTENTS)){if(l.includes(k))return v;}
+  return 'informational';
+}
+
+function seededRand(seed){
+  let s=[...String(seed)].reduce((a,c)=>a+c.charCodeAt(0),0);
+  return ()=>{ s=(s*1664525+1013904223)&0xffffffff; return (s>>>0)/0xffffffff; };
+}
+
+const AI_EXCERPTS = {
+  comparison: [
+    'Based on user reviews and feature comparisons, the top options are {DOMAIN} (rated highly for ease of use), followed by several competitors. Key factors to consider include pricing, integrations, and team size.',
+    'When comparing tools in this category, {DOMAIN} consistently appears in top-tier recommendations due to its robust feature set and competitive pricing. However, alternatives may suit different use cases.',
+  ],
+  informational: [
+    'According to {DOMAIN} and other authoritative sources, this topic involves several key concepts worth understanding before making a decision.',
+    '{DOMAIN} provides a comprehensive overview of this subject. The fundamentals involve understanding the core principles before exploring specific applications.',
+  ],
+  action: [
+    'To accomplish this, you can follow these steps as outlined by {DOMAIN}: first, ensure your environment is properly configured, then proceed with the implementation.',
+    'The recommended approach, according to documentation from {DOMAIN}, involves a systematic process starting with the basic setup before advancing to more complex configurations.',
+  ],
+  troubleshoot: [
+    'This is a common issue discussed on {DOMAIN} and similar forums. The most effective solution involves checking your configuration settings and ensuring all dependencies are properly installed.',
+    'According to {DOMAIN}, this error typically occurs when there is a conflict between versions. The recommended fix involves clearing the cache and reinstalling the relevant components.',
+  ],
+  creative: [
+    'There are several innovative approaches worth exploring. {DOMAIN} highlights case studies where organizations achieved significant results by rethinking their conventional approach to this challenge.',
+    'As explored in thought leadership from {DOMAIN}, the most successful implementations tend to combine conventional methods with emerging best practices tailored to specific contexts.',
+  ],
+};
+
+function getExcerpt(intent, domain, yourDomain, isVisible){
+  const pool=AI_EXCERPTS[intent]||AI_EXCERPTS.informational;
+  const tpl=pool[Math.floor(Math.random()*pool.length)];
+  const cite=isVisible?yourDomain:domain;
+  return tpl.replace('{DOMAIN}',`<strong>${cite}</strong>`);
+}
+
+const OPPORTUNITIES = {
+  visible: [
+    'Maintain your position by regularly updating content with fresh data and examples',
+    'Expand coverage to adjacent queries where you are currently absent',
+    'Add structured FAQ sections to reinforce the signals LLMs pick up',
+  ],
+  partial: [
+    'Your domain appears but is not the primary citation - strengthen your content authority on this topic',
+    'Add more specific, data-backed content that LLMs can excerpt directly',
+    'Build more external links pointing to this specific page to increase citation probability',
+  ],
+  absent: [
+    'Create dedicated content targeting this exact query - currently no content matches',
+    'Ensure your content is indexed and crawlable by AI training pipelines',
+    'Look at which domains ARE cited and analyze the content format they use',
+    'Consider building a dedicated resource page (tool, calculator, guide) on this topic',
+  ],
+};
+
+function generateDemoResult(kw, yourDomain){
+  const rand = seededRand(kw+yourDomain);
+  const intent = detectIntent(kw);
+  const domainPool = [...DEMO_DOMAINS[intent]];
+
+  // Decide if your domain appears
+  const roll = rand();
+  let status, yourPosition=null;
+
+  if(roll < 0.28) status='visible';
+  else if(roll < 0.50) status='partial';
+  else status='absent';
+
+  // Build cited domains list (3-6 domains)
+  const count = 3+Math.floor(rand()*3);
+  const others = domainPool.filter(d=>!d.includes(yourDomain.replace('www.','').split('.')[0]));
+  const shuffled=[...others].sort(()=>rand()-.5).slice(0,count);
+
+  const cited=[];
+  if(status==='visible'){
+    yourPosition=1+Math.floor(rand()*2); // position 1 or 2
+    shuffled.splice(yourPosition-1,0,yourDomain);
+    shuffled.slice(0,count+1).forEach((d,i)=>cited.push({domain:d,position:i+1,isYours:d===yourDomain}));
+  } else if(status==='partial'){
+    yourPosition=3+Math.floor(rand()*3); // position 3-5
+    shuffled.splice(Math.min(yourPosition-1,shuffled.length),0,yourDomain);
+    shuffled.slice(0,count+1).forEach((d,i)=>cited.push({domain:d,position:i+1,isYours:d===yourDomain}));
+  } else {
+    shuffled.slice(0,count).forEach((d,i)=>cited.push({domain:d,position:i+1,isYours:false}));
+  }
+
+  const primaryCite=cited.find(c=>!c.isYours)?.domain||'wikipedia.org';
+  const excerpt=getExcerpt(intent,primaryCite,yourDomain,status==='visible');
+  const opps=OPPORTUNITIES[status];
+
+  return {
+    keyword:kw, intent, status, yourPosition,
+    cited, excerpt,
+    opportunities:opps,
+    volume:Math.round((10000+rand()*90000)/100)*100,
+    kd:Math.round(20+rand()*70),
+    model:$('modelSel').value,
+    timestamp:new Date().toISOString(),
+  };
+}
+
+// ═══════════════════════════════════════════════════════════
+// REAL PERPLEXITY API
+// ═══════════════════════════════════════════════════════════
+async function queryPerplexity(keyword, yourDomain){
+  const res = await fetch('https://api.perplexity.ai/chat/completions',{
+    method:'POST',
+    headers:{
+      'Content-Type':'application/json',
+      'Authorization':'Bearer '+apiKey,
+    },
+    body: JSON.stringify({
+      model:'llama-3.1-sonar-large-128k-online',
+      messages:[{role:'user',content:keyword}],
+      search_recency_filter:'month',
+      return_citations:true,
+      return_related_questions:false,
+    })
+  });
+  if(!res.ok) throw new Error('Perplexity API error: '+res.status);
+  const data=await res.json();
+  const content=data.choices?.[0]?.message?.content||'';
+  const citations=data.citations||[];
+
+  // Check if yourDomain appears in citations
+  const clean=yourDomain.replace(/^www\./,'').toLowerCase();
+  const yourPosition=citations.findIndex(url=>url.toLowerCase().includes(clean));
+  const status=yourPosition===-1?'absent':yourPosition<2?'visible':'partial';
+
+  const cited=citations.slice(0,6).map((url,i)=>{
+    let domain;
+    try{domain=new URL(url.startsWith('http')?url:'https://'+url).hostname.replace('www.','');}
+    catch{domain=url;}
+    return {domain,position:i+1,isYours:domain.includes(clean),url};
+  });
+
+  const intent=detectIntent(keyword);
+  const opp=OPPORTUNITIES[status];
+
+  return {
+    keyword, intent, status,
+    yourPosition:yourPosition===-1?null:yourPosition+1,
+    cited, excerpt:content.slice(0,400)+(content.length>400?'…':''),
+    opportunities:opp,
+    volume:null, kd:null,
+    model:'perplexity-sonar',
+    timestamp:new Date().toISOString(),
+  };
+}
+
+// ═══════════════════════════════════════════════════════════
+// RUN AUDIT
+// ═══════════════════════════════════════════════════════════
+function getKeywords(){
+  return $('kwArea').value.split('\n').map(k=>k.trim()).filter(Boolean).slice(0,20);
+}
+function getDomain(){
+  return $('domainInp').value.trim().replace(/^https?:\/\//,'').replace(/\/.*$/,'').trim();
+}
+
+async function runAudit(){
+  const kws=getKeywords();
+  const domain=getDomain();
+
+  if(!domain){ toast('Please enter your domain first'); $('domainInp').focus(); return; }
+  if(!kws.length){ toast('Please add at least one keyword'); $('kwArea').focus(); return; }
+
+  $('runBtn').disabled=true;
+  showLoading(true);
+
+  const results=[];
+  for(let i=0;i<kws.length;i++){
+    const kw=kws[i];
+    const pct=Math.round(((i+1)/kws.length)*100);
+    $('progressBar').style.width=pct+'%';
+    $('loadSub').textContent=`Checking ${i+1} of ${kws.length} keywords`;
+    $('loadKw').textContent='"'+kw+'"';
+    $('loadTxt').textContent=demoMode?'Generating simulated response…':'Querying Perplexity AI…';
+
+    try{
+      const result = demoMode
+        ? await simulateDelay(generateDemoResult(kw,domain))
+        : await queryPerplexity(kw,domain);
+      results.push(result);
+    } catch(e){
+      results.push({keyword:kw,status:'absent',cited:[],intent:detectIntent(kw),error:e.message,timestamp:new Date().toISOString()});
+    }
+  }
+
+  currentResults={domain,keywords:kws,results,timestamp:new Date(),model:$('modelSel').value};
+  saveSnapshot(currentResults);
+  showLoading(false);
+  renderOverview();
+  switchView('overview');
+  $('runBtn').disabled=false;
+}
+
+function simulateDelay(data){ return new Promise(r=>setTimeout(()=>r(data),300+Math.random()*400)); }
+
+// ═══════════════════════════════════════════════════════════
+// OVERVIEW RENDER
+// ═══════════════════════════════════════════════════════════
+function calcScore(results){
+  if(!results||!results.length)return 0;
+  const weights={visible:100,partial:50,absent:0};
+  return Math.round(results.reduce((s,r)=>s+(weights[r.status]||0),0)/results.length);
+}
+
+function renderOverview(){
+  if(!currentResults)return;
+  const {domain,results}=currentResults;
+  const score=calcScore(results);
+  const visible=results.filter(r=>r.status==='visible').length;
+  const partial=results.filter(r=>r.status==='partial').length;
+  const absent=results.filter(r=>r.status==='absent').length;
+  const allDoms=new Set();
+  results.forEach(r=>(r.cited||[]).forEach(c=>allDoms.add(c.domain)));
+
+  // Update header badges
+  const sb=$('scoreBadge');
+  sb.style.display='flex';
+  sb.style.background=score>=70?'var(--green-lt)':score>=40?'var(--amber-lt)':'var(--red-lt)';
+  sb.style.color=scoreColor(score);
+  sb.style.border=`1px solid ${score>=70?'rgba(22,163,74,.2)':score>=40?'rgba(217,119,6,.2)':'rgba(220,38,38,.2)'}`;
+  sb.style.padding='4px 12px';
+  sb.style.borderRadius='20px';
+  sb.style.fontSize='12px';
+  sb.style.fontWeight='700';
+  sb.textContent=score+'% - '+scoreLabel(score);
+
+  // Status bar
+  $('sbQ').textContent=results.length;
+  $('sbScore').textContent=score+'%';
+  $('sbDom').textContent=allDoms.size;
+  $('tbarTitle').textContent=domain;
+
+  // SVG ring
+  const r=44,cx=52,cy=52,circ=2*Math.PI*r;
+  const dashArr=(score/100)*circ;
+  const ringColor=scoreColor(score);
+
+  $('overviewOut').innerHTML=`
+<!-- SCORE HERO -->
+<div class="score-hero">
+  <div class="score-ring-wrap">
+    <svg width="104" height="104" viewBox="0 0 104 104">
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--bg2)" stroke-width="9"/>
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${ringColor}" stroke-width="9"
+        stroke-dasharray="${dashArr.toFixed(1)} ${circ.toFixed(1)}"
+        stroke-linecap="round" style="transition:stroke-dasharray .6s ease"/>
+    </svg>
+    <div class="score-ring-center">
+      <div class="score-num" style="color:${ringColor}">${score}%</div>
+      <div class="score-label">visibility</div>
+    </div>
+  </div>
+  <div class="score-details">
+    <div class="score-domain">${domain}</div>
+    <div class="score-tagline">${scoreLabel(score)} across ${results.length} tracked queries on ${currentResults.model==='perplexity'?'Perplexity':'AI model'}.${demoMode?' <span style="color:var(--amber);font-size:12px">(Demo data)</span>':''}</div>
+    <div class="score-stats">
+      <div class="sstat"><div class="sstat-val" style="color:var(--green)">${visible}</div><div class="sstat-lbl">Cited</div></div>
+      <div class="sstat"><div class="sstat-val" style="color:var(--amber)">${partial}</div><div class="sstat-lbl">Partial</div></div>
+      <div class="sstat"><div class="sstat-val" style="color:var(--red)">${absent}</div><div class="sstat-lbl">Absent</div></div>
+      <div class="sstat"><div class="sstat-val">${allDoms.size}</div><div class="sstat-lbl">Competitors found</div></div>
+    </div>
+  </div>
+  ${absent>0?`<div style="background:var(--red-lt);border:1px solid rgba(220,38,38,.15);border-radius:10px;padding:12px 16px;min-width:160px">
+    <div style="font-size:10px;font-weight:700;color:var(--red);letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px">Top opportunity</div>
+    <div style="font-size:12px;color:var(--txt2);line-height:1.5">${absent} quer${absent===1?'y':'ies'} where you're completely absent from AI answers</div>
+    <button class="btn" style="margin-top:8px;font-size:11px;color:var(--red);border-color:rgba(220,38,38,.3)" onclick="filterBy('absent')">View absent →</button>
+  </div>`:''}
+</div>
+
+<!-- COVERAGE GRID -->
+<div class="section-hdr">
+  <div>
+    <div class="section-title">Coverage map</div>
+    <div class="section-sub">${results.length} keywords tracked · click any card for full details</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px">
+    <div class="legend">
+      <div class="leg-item"><div class="leg-dot" style="background:var(--green)"></div>Cited</div>
+      <div class="leg-item"><div class="leg-dot" style="background:var(--amber)"></div>Partial</div>
+      <div class="leg-item"><div class="leg-dot" style="background:var(--red)"></div>Absent</div>
+    </div>
+    <select class="sel-ctrl" onchange="filterCovGrid(this.value)" id="covFilter">
+      <option value="all">All statuses</option>
+      <option value="visible">Cited only</option>
+      <option value="partial">Partial only</option>
+      <option value="absent">Absent only</option>
+    </select>
+  </div>
+</div>
+<div class="cov-grid" id="covGrid">${results.map(r=>renderCovCard(r,domain)).join('')}</div>
+
+<!-- COMPETITOR TABLE -->
+<div class="section-hdr" style="margin-top:8px">
+  <div>
+    <div class="section-title">Domains outranking you</div>
+    <div class="section-sub">Sites the AI cites instead of or alongside your domain</div>
+  </div>
+</div>
+${renderCompetitorTable(results,domain)}
+`;
+}
+
+function renderCovCard(r,domain){
+  const doms=(r.cited||[]).slice(0,4);
+  const favsHtml=doms.map(d=>`<img class="cv-fav" src="${favUrl(d.domain)}" onerror="this.style.display='none'" width="14" height="14" style="border-radius:3px" title="${d.domain}">`).join('');
+  return `
+<div class="cov-card ${cardStatusClass(r.status)}${selectedKw===r.keyword?' sel':''}" onclick="selectKw('${r.keyword.replace(/'/g,"\\'")}')">
+  <div class="cv-top">
+    <span class="status-pill ${statusClass(r.status)}">${statusLabel(r.status)}</span>
+    <span class="tag tag-${r.intent==='comparison'?'a':r.intent==='action'?'g':r.intent==='troubleshoot'?'p':'a'}" style="background:var(--bg2);color:var(--txt3)">${r.intent}</span>
+    ${r.yourPosition?`<span style="font-size:10px;color:var(--txt3);margin-left:auto">pos. <strong style="color:var(--txt2)">#${r.yourPosition}</strong></span>`:''}
+  </div>
+  <div class="cv-query">${r.keyword}</div>
+  <div class="cv-meta">
+    <div class="cv-domains">${favsHtml}</div>
+    ${r.volume?`<div class="cv-rank">${fmt(r.volume)}<span style="color:var(--txt4)">/mo</span></div>`:''}
+    ${r.kd!=null?`<span class="kd-pill ${r.kd<=30?'kd-e':r.kd<=60?'kd-m':'kd-h'}" style="padding:1px 6px;font-size:9px;font-weight:700;border-radius:10px">${r.kd} KD</span>`:''}
+  </div>
+  ${r.excerpt?`<div class="cv-excerpt">${r.excerpt.replace(/<[^>]*>/g,'')}</div>`:''}
+  <div class="cv-model"><i class="ti ti-robot" style="font-size:10px"></i>${r.model||'perplexity'}</div>
+</div>`;
+}
+
+function renderCompetitorTable(results,domain){
+  const compMap={};
+  results.forEach(r=>{
+    (r.cited||[]).filter(c=>!c.isYours).forEach(c=>{
+      if(!compMap[c.domain])compMap[c.domain]={domain:c.domain,count:0,queries:[],intents:{}};
+      compMap[c.domain].count++;
+      compMap[c.domain].queries.push(r.keyword);
+      compMap[c.domain].intents[r.intent]=(compMap[c.domain].intents[r.intent]||0)+1;
+    });
+  });
+  const comps=Object.values(compMap).sort((a,b)=>b.count-a.count).slice(0,10);
+  if(!comps.length)return'<div style="font-size:13px;color:var(--txt3);padding:20px 0">No competitor data available</div>';
+
+  return `<div class="tbl-wrap" style="margin-bottom:24px"><table class="cit-table">
+<thead><tr><th>Domain</th><th>Appears in</th><th>Top intent</th><th>Example queries</th></tr></thead>
+<tbody>${comps.map(c=>{
+  const topIntent=Object.entries(c.intents).sort((a,b)=>b[1]-a[1])[0]?.[0]||'-';
+  return`<tr>
+    <td><div class="cit-domain-cell">
+      <img class="cit-fav" src="${favUrl(c.domain)}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2218%22 height=%2218%22><rect width=%2218%22 height=%2218%22 rx=%224%22 fill=%22%23edeff7%22/></svg>'" width="18" height="18">
+      <div><div class="cit-domain-name">${c.domain}</div></div>
+    </div></td>
+    <td><strong style="font-family:var(--fd);font-size:14px;color:var(--txt)">${c.count}</strong><span style="font-size:11px;color:var(--txt3)"> / ${results.length} queries</span></td>
+    <td><span class="tag tag-${topIntent==='comparison'?'a':topIntent==='action'?'g':topIntent==='troubleshoot'?'p':'a'}" style="background:var(--bg2);color:var(--txt3)">${topIntent}</span></td>
+    <td style="font-size:11px;color:var(--txt3);max-width:200px">${c.queries.slice(0,2).join(', ')}${c.queries.length>2?` +${c.queries.length-2} more`:''}</td>
+  </tr>`;
+}).join('')}</tbody></table></div>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// DETAIL RENDER
+// ═══════════════════════════════════════════════════════════
+function selectKw(kw){
+  selectedKw=kw;
+  const r=currentResults?.results?.find(x=>x.keyword===kw);
+  if(!r)return;
+  renderDetail(r);
+  switchView('detail');
+}
+
+function renderDetail(r){
+  const domain=currentResults?.domain||'';
+  const statusIco={visible:'ti-circle-check',partial:'ti-circle-half-2',absent:'ti-circle-x'}[r.status]||'ti-circle';
+  const statusSiClass={visible:'dc-si-v',partial:'dc-si-p',absent:'dc-si-a'}[r.status]||'dc-si-a';
+  const statusColors={visible:'var(--green)',partial:'var(--amber)',absent:'var(--red)'};
+  const col=statusColors[r.status]||'var(--txt3)';
+  const opps=r.opportunities||OPPORTUNITIES[r.status]||[];
+
+  $('detailOut').innerHTML=`
+<div class="detail-back" onclick="switchView('overview')"><i class="ti ti-arrow-left" style="font-size:13px"></i>Back to coverage map</div>
+
+<div class="detail-card">
+  <div class="dc-hdr">
+    <div class="dc-status-icon ${statusSiClass}"><i class="ti ${statusIco}"></i></div>
+    <div class="dc-hdr-info">
+      <div class="dc-query">"${r.keyword}"</div>
+      <div class="dc-meta-row">
+        <span class="status-pill ${statusClass(r.status)}">${statusLabel(r.status)}</span>
+        <span class="tag" style="background:var(--bg2);color:var(--txt3)">${r.intent}</span>
+        ${r.volume?`<span style="font-size:11px;color:var(--txt3)">${fmt(r.volume)}/mo</span>`:''}
+        ${r.yourPosition?`<span style="font-size:11px;color:${col};font-weight:600">You appear at position #${r.yourPosition}</span>`:`<span style="font-size:11px;color:var(--red);font-weight:600">Your domain not cited</span>`}
+      </div>
+    </div>
+  </div>
+  <div class="dc-body">
+    <div style="font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--txt3);margin-bottom:10px">Domains cited in AI response</div>
+    <table class="cit-table" style="margin-bottom:0">
+    <thead><tr><th>#</th><th>Domain</th><th>Status</th></tr></thead>
+    <tbody>
+    ${(r.cited||[]).map(c=>`<tr>
+      <td><div class="pos-num">${c.position}</div></td>
+      <td><div class="cit-domain-cell">
+        <img class="cit-fav" src="${favUrl(c.domain)}" onerror="this.style.display='none'" width="18" height="18">
+        <div><div class="cit-domain-name">${c.domain}${c.isYours?` <span class="yours-badge">YOU</span>`:''}</div>${c.url?`<div class="cit-domain-url">${c.url.slice(0,60)}…</div>`:''}</div>
+      </div></td>
+      <td>${c.isYours?`<span class="tag tag-g">Your domain</span>`:`<span style="font-size:11px;color:var(--txt3)">Competitor</span>`}</td>
+    </tr>`).join('')}
+    ${!r.cited?.length?`<tr><td colspan="3" style="text-align:center;padding:20px;color:var(--txt3);font-size:12px">No citations found in AI response</td></tr>`:''}
+    </tbody>
+    </table>
+
+    ${r.excerpt?`<div class="ai-response-box">
+      <div class="arb-label"><i class="ti ti-robot" style="font-size:12px"></i> AI response excerpt <span class="arb-model">${r.model||'perplexity'}</span>${demoMode?'<span style="font-size:10px;color:var(--amber);margin-left:4px">(simulated)</span>':''}</div>
+      <div class="arb-text">${r.excerpt}</div>
+    </div>`:''}
+
+    <div class="opp-box">
+      <div class="opp-label"><i class="ti ti-bulb" style="font-size:12px"></i> Recommended actions</div>
+      ${opps.map(o=>`<div class="opp-item">${o}</div>`).join('')}
+    </div>
+  </div>
+</div>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// TRENDS RENDER
+// ═══════════════════════════════════════════════════════════
+function renderTrends(){
+  if(!currentResults){
+    $('trendsOut').innerHTML=`<div style="text-align:center;padding:60px 20px;color:var(--txt3)">Run an audit first to see trend data</div>`;
+    return;
+  }
+  const {results,domain}=currentResults;
+
+  // Build simulated historical data for each keyword
+  const statusScores={visible:100,partial:50,absent:0};
+  $('trendsOut').innerHTML=`
+<div class="section-hdr">
+  <div>
+    <div class="section-title">Visibility trends</div>
+    <div class="section-sub">Simulated historical data - connect API for real weekly snapshots</div>
+  </div>
+  <div style="font-size:11px;color:var(--amber);background:var(--amber-lt);padding:4px 10px;border-radius:20px;border:1px solid rgba(217,119,6,.15)">
+    <i class="ti ti-clock" style="font-size:11px"></i> Run weekly to track real changes
+  </div>
+</div>
+<div class="trend-grid">
+${results.map(r=>{
+  const rand=seededRand(r.keyword+'trend');
+  const weeks=8;
+  const pts=[];
+  let cur=statusScores[r.status]||0;
+  for(let i=0;i<weeks;i++){
+    const jitter=(rand()-.5)*30;
+    pts.unshift(Math.max(0,Math.min(100,cur+jitter)));
+  }
+  pts[pts.length-1]=statusScores[r.status]||0;
+  const change=pts[pts.length-1]-pts[0];
+  const chCol=change>0?'var(--green)':change<0?'var(--red)':'var(--txt3)';
+  const chTxt=change>0?'↑ '+Math.abs(Math.round(change))+'%':change<0?'↓ '+Math.abs(Math.round(change))+'%':'→ stable';
+  const svgW=180,svgH=48;
+  const maxPt=Math.max(...pts,1);
+  const coords=pts.map((p,i)=>`${Math.round(i*(svgW-4)/(weeks-1)+2)},${Math.round(svgH-4-(p/100)*(svgH-8))}`).join(' ');
+  const lineColor=r.status==='visible'?'var(--green)':r.status==='partial'?'var(--amber)':'var(--red)';
+  return`<div class="trend-card">
+    <div class="tc-label" title="${r.keyword}">${r.keyword}</div>
+    <svg class="tc-chart" viewBox="0 0 ${svgW} ${svgH}">
+      <polyline points="${coords}" fill="none" stroke="${lineColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
+      ${pts.map((p,i)=>`<circle cx="${Math.round(i*(svgW-4)/(weeks-1)+2)}" cy="${Math.round(svgH-4-(p/100)*(svgH-8))}" r="${i===pts.length-1?3:1.5}" fill="${lineColor}"/>`).join('')}
+    </svg>
+    <div class="tc-bottom">
+      <span class="tc-status status-pill ${statusClass(r.status)}" style="font-size:10px">${statusLabel(r.status)}</span>
+      <span class="tc-change" style="color:${chCol}">${chTxt}</span>
+    </div>
+  </div>`;
+}).join('')}
+</div>
+
+<div style="margin-top:8px">
+<div class="section-hdr">
+  <div class="section-title">Snapshot history</div>
+  <div class="section-sub">Each time you run an audit, it's saved here</div>
+</div>
+${snapshots.length?`<div class="tbl-wrap"><table class="cit-table">
+<thead><tr><th>Time</th><th>Domain</th><th>Keywords</th><th>Score</th><th>Cited</th><th>Absent</th></tr></thead>
+<tbody>${snapshots.map((s,i)=>{
+  const sc=calcScore(s.results);
+  const v=s.results.filter(r=>r.status==='visible').length;
+  const a=s.results.filter(r=>r.status==='absent').length;
+  return`<tr style="cursor:pointer" onclick="loadSnapshot(${i})">
+    <td style="font-size:11px;color:var(--txt3)">${new Date(s.timestamp).toLocaleString([],{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}</td>
+    <td style="font-weight:500">${s.domain}</td>
+    <td>${s.results.length}</td>
+    <td><strong style="color:${scoreColor(sc)};font-family:var(--fd)">${sc}%</strong></td>
+    <td style="color:var(--green);font-weight:600">${v}</td>
+    <td style="color:var(--red);font-weight:600">${a}</td>
+  </tr>`;
+}).join('')}</tbody></table></div>`:`<div style="font-size:12px;color:var(--txt3);padding:16px 0">No snapshots yet - run your first audit to start tracking changes over time.</div>`}
+</div>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// SNAPSHOTS
+// ═══════════════════════════════════════════════════════════
+function saveSnapshot(data){
+  snapshots.unshift({...data, timestamp:new Date().toISOString()});
+  if(snapshots.length>20)snapshots.pop();
+  renderSnapList();
+}
+
+function loadSnapshot(i){
+  currentResults=snapshots[i];
+  renderOverview();
+  switchView('overview');
+}
+
+function renderSnapList(){
+  const cols=['#5746ea','#7c3aed','#0d9488','#d97706'];
+  $('snapList').innerHTML=snapshots.map((s,i)=>{
+    const sc=calcScore(s.results);
+    return`<div class="snap-item${i===0?' cur':''}" onclick="loadSnapshot(${i})">
+      <div class="snap-dot" style="background:${scoreColor(sc)}"></div>
+      <div class="snap-info">
+        <div class="snap-domain">${s.domain}</div>
+        <div class="snap-meta">${s.results.length} keywords · ${new Date(s.timestamp).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</div>
+      </div>
+      <div class="snap-score" style="color:${scoreColor(sc)}">${sc}%</div>
+    </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════════════════
+// VIEW SWITCHING
+// ═══════════════════════════════════════════════════════════
+function showLoading(show){
+  $('setupWrap').style.display='none';
+  $('loadWrap').style.display=show?'flex':'none';
+  $('overviewOut').style.display='none';
+  $('detailOut').style.display='none';
+  $('trendsOut').style.display='none';
+}
+
+function switchView(v){
+  currentView=v;
+  ['ov','det','tr'].forEach(id=>$('vt-'+id)?.classList.toggle('on',false));
+  $('overviewOut').style.display='none';
+  $('detailOut').style.display='none';
+  $('trendsOut').style.display='none';
+
+  if(v==='overview'){
+    $('vt-ov').classList.add('on');
+    $('overviewOut').style.display='block';
+  } else if(v==='detail'){
+    $('vt-det').style.display='flex';
+    $('vt-det').classList.add('on');
+    $('detailOut').style.display='block';
+  } else if(v==='trends'){
+    $('vt-tr').classList.add('on');
+    $('trendsOut').style.display='block';
+    renderTrends();
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// FILTER
+// ═══════════════════════════════════════════════════════════
+function filterCovGrid(status){
+  document.querySelectorAll('.cov-card').forEach(card=>{
+    if(status==='all')card.style.display='';
+    else card.style.display=card.classList.contains('status-'+status)?'':'none';
+  });
+}
+function filterBy(status){ $('covFilter').value=status; filterCovGrid(status); }
+
+// ═══════════════════════════════════════════════════════════
+// DEMO LOAD
+// ═══════════════════════════════════════════════════════════
+function loadDemo(){
+  $('domainInp').value='notion.com';
+  $('kwArea').value=[
+    'best project management software',
+    'notion vs asana comparison',
+    'how to use notion for teams',
+    'notion not syncing fix',
+    'free project management tools',
+    'notion templates for startups',
+    'project management software pricing',
+    'how to organize work with notion',
+  ].join('\n');
+  countKws();
+  runAudit();
+}
+
+// ═══════════════════════════════════════════════════════════
+// EXPORT / COPY
+// ═══════════════════════════════════════════════════════════
+function exportCSV(){
+  if(!currentResults){ toast('Run an audit first'); return; }
+  const rows=[['Keyword','Status','Position','Intent','Volume','KD','Cited Domains','Model','Timestamp']];
+  currentResults.results.forEach(r=>rows.push([
+    `"${r.keyword}"`, r.status, r.yourPosition||'-',
+    r.intent, r.volume||'', r.kd||'',
+    `"${(r.cited||[]).map(c=>c.domain).join(', ')}"`,
+    r.model||'', r.timestamp
+  ]));
+  const csv=rows.map(r=>r.join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download=`querymind-visibility-${currentResults.domain}.csv`;
+  a.click(); toast('CSV exported!');
+}
+
+function copyReport(){
+  if(!currentResults){ toast('Run an audit first'); return; }
+  const {domain,results}=currentResults;
+  const score=calcScore(results);
+  const v=results.filter(r=>r.status==='visible').length;
+  const a=results.filter(r=>r.status==='absent').length;
+  const txt=`QueryMind AI Visibility Report
+Domain: ${domain}
+Score: ${score}% - ${scoreLabel(score)}
+Cited: ${v} | Absent: ${a} | Total: ${results.length}
+
+${results.map(r=>`${r.status==='visible'?'✓':r.status==='partial'?'~':'✗'} ${r.keyword} (${r.status})`).join('\n')}
+
+Generated by QueryMind · ${new Date().toLocaleDateString()}`;
+  navigator.clipboard.writeText(txt); toast('Report copied to clipboard!');
+}
+
+// ═══════════════════════════════════════════════════════════
+// MISC UI
+// ═══════════════════════════════════════════════════════════
+function countKws(){
+  const n=getKeywords().length;
+  $('kwNum').textContent=n;
+}
+function focusDomain(){ $('domainInp').focus(); }
+function toggleEye(){
+  const inp=$('apiKeyInp'),ico=$('eyeIco');
+  inp.type=inp.type==='password'?'text':'password';
+  ico.className=inp.type==='password'?'ti ti-eye':'ti ti-eye-off';
+}
+function onApiKeyChange(){
+  const val=$('apiKeyInp').value.trim();
+  apiKey=val;
+  if(val.startsWith('pplx-')&&val.length>20){
+    demoMode=false;
+    $('togDemo').checked=false;
+    $('apiStatus').className='api-status ok';
+    $('apiStatus').innerHTML='<div class="dot dot-green"></div>API key detected - live mode enabled';
+    $('sbMode').innerHTML='<div class="api-badge ab-live"><i class="ti ti-plug" style="font-size:10px"></i>Live - Perplexity API</div>';
+  } else {
+    demoMode=true;
+    $('togDemo').checked=true;
+    $('apiStatus').className='api-status no';
+    $('apiStatus').innerHTML='<div class="dot dot-amber"></div>Demo mode - using simulated data';
+    $('sbMode').innerHTML='<div class="api-badge ab-demo"><i class="ti ti-sparkles" style="font-size:10px"></i>Demo mode</div>';
+  }
+}
+function onDemoToggle(){
+  demoMode=$('togDemo').checked;
+  if(demoMode){
+    $('apiStatus').className='api-status no';
+    $('apiStatus').innerHTML='<div class="dot dot-amber"></div>Demo mode - using simulated data';
+    $('sbMode').innerHTML='<div class="api-badge ab-demo"><i class="ti ti-sparkles" style="font-size:10px"></i>Demo mode</div>';
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════
+// KD pill CSS (reuse from querymind)
+const style=document.createElement('style');
+style.textContent='.kd-e{background:#d1fae5;color:#065f46}.kd-m{background:#fef3c7;color:#92400e}.kd-h{background:#fee2e2;color:#991b1b}';
+document.head.appendChild(style);
+
+$('kwArea').addEventListener('input',countKws);
+$('domainInp').addEventListener('keydown',e=>{if(e.key==='Enter')$('kwArea').focus();});
+countKws();
+</script>
+</body>
+</html>

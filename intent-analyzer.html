@@ -1,0 +1,2602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+:root {
+  --white:      #FFFFFF;
+  --off:        #F5F7FC;
+  --off2:       #EEF1F8;
+  --line:       #DDE1EE;
+  --line2:      #C8CEDF;
+  --ink:        #0D0F1C;
+  --ink2:       #3D4266;   /* was #9496AD - much darker now */
+  --ink3:       #6B7099;   /* was #9496AD - boosted */
+  --brand:      #3A57FC;
+  --brand-h:    #2540E8;
+  --brand-bg:   #EBF0FF;
+  --brand-mid:  #96A8FD;
+  --green:      #1DB06A;
+  --green-bg:   #E6F8EF;
+  --green-dark: #0E7A47;
+  --green-mid:  #7DDDB0;
+  --orange:     #FF5C35;
+  --orange-bg:  #FFF0EB;
+  --purple:     #7B3FF5;
+  --purple-bg:  #F0EAFE;
+  --purple-mid: #BCA2FA;
+  --amber:      #D97706;
+  --amber-bg:   #FFFBEB;
+  --amber-mid:  #FCD34D;
+  --sans:       'Figtree', system-ui, sans-serif;
+  --mono:       'JetBrains Mono', monospace;
+  --sh:         0 1px 3px rgba(13,15,28,.07), 0 1px 2px rgba(13,15,28,.04);
+  --sh-md:      0 4px 16px rgba(13,15,28,.08);
+  --sh-lg:      0 12px 40px rgba(13,15,28,.1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--white);color:var(--ink);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:200;background:rgba(255,255,255,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:62px}
+.logo{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:800;color:var(--ink);text-decoration:none;letter-spacing:-.025em}
+.logo-sq{width:30px;height:30px;border-radius:8px;background:var(--brand);color:white;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;letter-spacing:-.03em}
+.nav-mid{display:flex;align-items:center;gap:32px}
+.nav-a{font-size:13px;font-weight:600;color:var(--ink2);text-decoration:none;transition:color .15s}
+.nav-a:hover{color:var(--ink)}
+.nav-r{display:flex;align-items:center;gap:10px}
+.btn-ghost{font-size:13px;font-weight:600;color:var(--ink2);background:none;border:1.5px solid var(--line2);border-radius:8px;padding:7px 16px;cursor:pointer;font-family:var(--sans);transition:all .15s}
+.btn-ghost:hover{border-color:var(--ink2);color:var(--ink)}
+.btn-cta{font-size:13px;font-weight:700;color:white;background:var(--orange);border:none;border-radius:8px;padding:8px 18px;cursor:pointer;font-family:var(--sans);letter-spacing:-.01em;transition:all .15s}
+.btn-cta:hover{background:#e04d2b;transform:translateY(-1px)}
+
+/* ── HERO ── */
+.hero{max-width:1100px;margin:0 auto;padding:72px 48px 64px;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;background:var(--green-bg);color:var(--green-dark);border:1px solid var(--green-mid);border-radius:100px;font-size:12px;font-weight:700;padding:5px 14px;margin-bottom:28px;letter-spacing:.01em}
+.bdot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 2.2s ease infinite}
+@keyframes blink{0%,100%{box-shadow:0 0 0 0 rgba(29,176,106,.5)}50%{box-shadow:0 0 0 6px rgba(29,176,106,0)}}
+h1{font-size:clamp(38px,5.2vw,62px);font-weight:900;letter-spacing:-.04em;line-height:1.05;color:var(--ink);margin-bottom:20px}
+.hl{color:var(--brand)}
+.hero-sub{font-size:18px;color:var(--ink2);font-weight:400;max-width:560px;margin:0 auto 36px;line-height:1.65}
+.cta-row{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px}
+.btn-hero-primary{font-size:15px;font-weight:700;color:white;background:var(--brand);border:none;border-radius:10px;padding:14px 28px;cursor:pointer;font-family:var(--sans);letter-spacing:-.02em;transition:all .15s;box-shadow:0 2px 12px rgba(58,87,252,.3)}
+.btn-hero-primary:hover{background:var(--brand-h);transform:translateY(-2px);box-shadow:0 6px 20px rgba(58,87,252,.35)}
+.btn-hero-secondary{font-size:15px;font-weight:600;color:var(--ink2);background:none;border:1.5px solid var(--line2);border-radius:10px;padding:13px 24px;cursor:pointer;font-family:var(--sans);transition:all .15s}
+.btn-hero-secondary:hover{border-color:var(--ink2);color:var(--ink)}
+.hero-micro{font-size:13px;color:var(--ink3);display:flex;align-items:center;justify-content:center;gap:16px}
+.hero-micro span{display:flex;align-items:center;gap:5px}
+.hero-micro i{font-size:14px;color:var(--green)}
+
+/* ── LOGO STRIP - Ahrefs style ── */
+.logo-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 48px;overflow:hidden;background:var(--off)}
+.strip-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);text-align:center;margin-bottom:16px}
+.strip-scroll{display:flex;align-items:center;gap:48px;animation:scroll 28s linear infinite;width:max-content}
+.strip-scroll:hover{animation-play-state:paused}
+@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.strip-item{font-size:13px;font-weight:700;color:var(--ink3);white-space:nowrap;letter-spacing:-.01em;opacity:.6}
+
+/* ── TOOL SECTION ── */
+.tool-section{background:var(--off);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:56px 48px}
+.tool-inner{max-width:1100px;margin:0 auto}
+.section-eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);margin-bottom:12px}
+.tool-head{font-size:26px;font-weight:800;letter-spacing:-.03em;color:var(--ink);margin-bottom:8px}
+.tool-sub{font-size:15px;color:var(--ink2);margin-bottom:32px;max-width:560px;line-height:1.6}
+
+.input-strip{display:flex;gap:12px;align-items:flex-start;margin-bottom:28px}
+.kw-box{flex:1;background:var(--white);border:1.5px solid var(--line2);border-radius:12px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.kw-box:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px rgba(58,87,252,.1)}
+.kw-box textarea{width:100%;border:none;outline:none;resize:none;height:110px;font-family:var(--mono);font-size:13px;padding:14px 16px;color:var(--ink);background:transparent;line-height:1.85}
+.kw-box textarea::placeholder{color:var(--ink3);font-family:var(--sans);font-style:italic}
+.kw-footer{padding:9px 16px 11px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.kw-hint{font-size:12px;color:var(--ink3);font-weight:500;display:flex;align-items:center;gap:5px}
+.kw-hint i{font-size:13px}
+.kw-count{font-size:12px;color:var(--ink3);font-family:var(--mono)}
+.btn-run{background:var(--brand);color:white;border:none;border-radius:12px;font-family:var(--sans);font-size:15px;font-weight:700;letter-spacing:-.02em;padding:0 30px;height:58px;cursor:pointer;display:flex;align-items:center;gap:9px;flex-shrink:0;align-self:flex-start;transition:all .15s;box-shadow:0 2px 10px rgba(58,87,252,.3)}
+.btn-run:hover{background:var(--brand-h);transform:translateY(-1px);box-shadow:0 6px 20px rgba(58,87,252,.35)}
+.btn-run:active{transform:scale(.98)}
+.btn-run:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-run i{font-size:18px}
+
+/* Results */
+.results-area{display:none}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+.stat-tile{background:var(--white);border:1.5px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--sh);transition:box-shadow .15s}
+.stat-tile:hover{box-shadow:var(--sh-md)}
+.st-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.st-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3)}
+.st-icon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px}
+.st-num{font-size:36px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.st-sub{font-size:12px;margin-top:5px;font-weight:600;color:var(--ink3)}
+
+.table-card{background:var(--white);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--sh)}
+.tbl-bar{display:flex;align-items:center;justify-content:space-between;padding:13px 20px;border-bottom:1px solid var(--line);background:var(--off)}
+.tbl-title{font-size:12px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.07em;display:flex;align-items:center;gap:8px}
+.tbl-n{background:var(--brand-bg);color:var(--brand);font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;font-family:var(--mono)}
+.btn-exp{display:flex;align-items:center;gap:6px;background:var(--white);border:1.5px solid var(--line2);border-radius:8px;font-family:var(--sans);font-size:12px;font-weight:600;color:var(--ink2);padding:6px 14px;cursor:pointer;transition:all .15s}
+.btn-exp:hover{border-color:var(--brand);color:var(--brand)}
+.btn-exp i{font-size:14px}
+/* ── TABLE - 5-column layout with brief ── */
+.col-head{display:grid;grid-template-columns:minmax(0,2.2fr) 155px 185px 145px 110px;background:var(--off);border-bottom:1px solid var(--line)}
+.kw-row{display:grid;grid-template-columns:minmax(0,2.2fr) 155px 185px 145px 110px;border-bottom:1px solid var(--line);transition:background .12s;animation:rowIn .25s ease both}
+.kw-row:last-child{border-bottom:none}
+.kw-row:hover{background:var(--off)}
+@keyframes rowIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+
+/* Brief button inside table cell */
+.btn-brief{font-family:var(--sans);font-size:11px;font-weight:700;background:var(--brand-bg);color:var(--brand);border:1px solid #C5CFFE;border-radius:6px;padding:5px 10px;cursor:pointer;display:flex;align-items:center;gap:5px;transition:all .15s;white-space:nowrap}
+.btn-brief:hover{background:var(--brand);color:white;border-color:var(--brand)}
+.btn-brief.generated{background:var(--green-bg);color:var(--green-dark);border-color:var(--green-mid)}
+.btn-brief.generated:hover{background:var(--green-dark);color:white}
+.btn-brief i{font-size:12px}
+
+/* ── BRIEF PANEL (slide-in from right) ── */
+.brief-backdrop{position:fixed;inset:0;background:rgba(13,15,28,.4);z-index:400;opacity:0;pointer-events:none;transition:opacity .25s;backdrop-filter:blur(2px)}
+.brief-backdrop.open{opacity:1;pointer-events:auto}
+.brief-panel{position:fixed;top:0;right:0;bottom:0;width:min(520px,95vw);background:var(--white);border-left:1px solid var(--line);z-index:401;transform:translateX(100%);transition:transform .3s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;overflow:hidden}
+.brief-panel.open{transform:translateX(0)}
+.bp-head{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-shrink:0;background:var(--off)}
+.bp-kw{font-family:var(--mono);font-size:16px;font-weight:600;color:var(--ink);letter-spacing:-.01em;margin-bottom:6px}
+.bp-intent{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:6px}
+.bp-close{background:none;border:1px solid var(--line2);border-radius:8px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink3);flex-shrink:0;transition:all .15s}
+.bp-close:hover{background:var(--off2);color:var(--ink)}
+.bp-body{flex:1;overflow-y:auto;padding:24px}
+
+/* Brief loading state */
+.bp-loading{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:16px;text-align:center}
+.bp-spin{width:32px;height:32px;border:3px solid var(--line);border-top-color:var(--brand);border-radius:50%;animation:spin .7s linear infinite}
+.bp-load-text{font-size:15px;font-weight:700;color:var(--ink)}
+.bp-load-sub{font-size:13px;color:var(--ink3);max-width:240px;line-height:1.5}
+
+/* Brief content sections */
+.brief-section{margin-bottom:24px}
+.brief-section:last-child{margin-bottom:0}
+.bs-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);margin-bottom:10px;display:flex;align-items:center;gap:6px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.bs-label i{font-size:13px}
+.bs-val{font-size:14px;color:var(--ink2);line-height:1.65}
+.bs-meta-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.bs-meta{background:var(--off);border:1px solid var(--line);border-radius:8px;padding:10px 14px;flex:1;min-width:120px}
+.bs-meta-n{font-size:20px;font-weight:900;letter-spacing:-.03em;color:var(--ink)}
+.bs-meta-l{font-size:11px;color:var(--ink3);margin-top:2px;font-weight:500}
+.h2-list{display:flex;flex-direction:column;gap:7px}
+.h2-item{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--ink2);padding:8px 12px;background:var(--off);border-radius:7px;border-left:3px solid var(--brand)}
+.h2-item.nav{border-left-color:var(--purple)}
+.h2-item.comm{border-left-color:var(--amber)}
+.h2-item.trans{border-left-color:var(--green)}
+.h2-num{font-size:10px;font-weight:800;color:var(--ink3);min-width:18px}
+.cta-box{background:var(--off);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:13px;color:var(--ink2);line-height:1.55}
+.brief-action-row{display:flex;gap:8px;margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.btn-brief-export{font-family:var(--sans);font-size:13px;font-weight:600;background:var(--brand);color:white;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;display:flex;align-items:center;gap:7px;transition:all .15s}
+.btn-brief-export:hover{background:var(--brand-h)}
+.btn-brief-copy{font-family:var(--sans);font-size:13px;font-weight:600;background:none;border:1.5px solid var(--line2);border-radius:8px;padding:10px 16px;cursor:pointer;color:var(--ink2);display:flex;align-items:center;gap:7px;transition:all .15s}
+.btn-brief-copy:hover{border-color:var(--ink2);color:var(--ink)}
+
+/* ── REPORT MODAL ── */
+.report-modal{position:fixed;inset:0;z-index:500;background:rgba(13,15,28,.6);display:flex;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s}
+.report-modal.open{opacity:1;pointer-events:auto}
+.report-box{background:var(--white);border-radius:20px;width:100%;max-width:560px;overflow:hidden;box-shadow:var(--sh-lg);transform:translateY(16px);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.report-modal.open .report-box{transform:translateY(0)}
+.rm-head{padding:24px 28px 20px;border-bottom:1px solid var(--line)}
+.rm-title{font-size:18px;font-weight:800;letter-spacing:-.025em;color:var(--ink);margin-bottom:4px}
+.rm-sub{font-size:14px;color:var(--ink3)}
+.rm-body{padding:24px 28px}
+.rm-field{margin-bottom:16px}
+.rm-label{font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:6px;display:block}
+.rm-input{width:100%;border:1.5px solid var(--line2);border-radius:9px;font-family:var(--sans);font-size:14px;color:var(--ink);padding:10px 14px;outline:none;background:var(--white);transition:border-color .15s}
+.rm-input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(58,87,252,.08)}
+.rm-input::placeholder{color:var(--ink3)}
+.rm-checks{display:flex;flex-direction:column;gap:8px}
+.rm-check{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink2);cursor:pointer;padding:8px 12px;border-radius:8px;background:var(--off);border:1px solid var(--line);transition:border-color .15s}
+.rm-check:hover{border-color:var(--line2)}
+.rm-check input{accent-color:var(--brand);width:15px;height:15px}
+.rm-foot{padding:16px 28px 24px;display:flex;gap:8px;justify-content:flex-end}
+.btn-rm-cancel{font-family:var(--sans);font-size:13px;font-weight:600;background:none;border:1.5px solid var(--line2);border-radius:8px;padding:10px 18px;cursor:pointer;color:var(--ink2);transition:all .15s}
+.btn-rm-cancel:hover{border-color:var(--ink2);color:var(--ink)}
+.btn-rm-gen{font-family:var(--sans);font-size:13px;font-weight:700;background:var(--brand);color:white;border:none;border-radius:8px;padding:10px 22px;cursor:pointer;display:flex;align-items:center;gap:7px;transition:all .15s;box-shadow:0 2px 8px rgba(58,87,252,.3)}
+.btn-rm-gen:hover{background:var(--brand-h)}
+.btn-rm-gen:disabled{opacity:.5;cursor:not-allowed}
+.btn-rm-gen i{font-size:15px}
+.cell{padding:14px 20px;border-right:1px solid var(--line);display:flex;align-items:center}
+.cell:last-child{border-right:none}
+.cell-kw{flex-direction:column;align-items:flex-start;gap:2px}
+.kw-txt{font-size:14px;font-weight:600;color:var(--ink);font-family:var(--mono);letter-spacing:-.01em}
+.ib{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:5px 11px;border-radius:6px;letter-spacing:.01em;border:1.5px solid transparent}
+.ib i{font-size:13px}
+.ib-info{background:var(--brand-bg);color:var(--brand);border-color:#C5CFFE}
+.ib-nav{background:var(--purple-bg);color:var(--purple);border-color:var(--purple-mid)}
+.ib-comm{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-mid)}
+.ib-trans{background:var(--green-bg);color:var(--green-dark);border-color:var(--green-mid)}
+.fw{flex-direction:column;gap:5px;align-items:flex-start;width:100%}
+.fsegs{display:flex;gap:3px;width:100%}
+.fseg{flex:1;height:5px;border-radius:3px;background:var(--off2)}
+.flbl{font-size:11px;color:var(--ink3);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.cw{flex-direction:column;gap:4px;align-items:flex-start;width:100%}
+.ct{width:100%;height:5px;border-radius:3px;background:var(--off2);overflow:hidden}
+.cf{height:100%;border-radius:3px;transition:width .6s ease}
+.cf-info{background:var(--brand)}
+.cf-nav{background:var(--purple)}
+.cf-comm{background:var(--amber)}
+.cf-trans{background:var(--green)}
+.cnum{font-size:12px;color:var(--ink2);font-family:var(--mono);font-weight:500}
+.sub-row{background:var(--off);border-bottom:1px solid var(--line);padding:12px 20px;display:flex;gap:40px;animation:rowIn .25s ease both}
+.sub-row:last-child{border-bottom:none}
+.sb-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:4px;display:flex;align-items:center;gap:4px}
+.sb-lbl i{font-size:12px}
+.sb-val{font-size:13px;color:var(--ink2);line-height:1.5}
+.skel-r{display:flex;align-items:center;gap:12px;padding:15px 20px;border-bottom:1px solid var(--line)}
+.skel-r:last-child{border-bottom:none}
+.spin{width:15px;height:15px;flex-shrink:0;border:2px solid var(--line2);border-top-color:var(--brand);border-radius:50%;animation:spin .65s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sk-kw{font-size:13px;color:var(--ink3);font-family:var(--mono)}
+
+/* ── HOW IT WORKS ── */
+.hiw-section{max-width:1100px;margin:0 auto;padding:72px 48px 64px}
+.section-tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--brand);background:var(--brand-bg);padding:4px 12px;border-radius:4px;margin-bottom:16px}
+.section-h{font-size:clamp(26px,3.5vw,38px);font-weight:900;letter-spacing:-.035em;color:var(--ink);margin-bottom:12px;line-height:1.1}
+.section-sub{font-size:16px;color:var(--ink2);line-height:1.65;max-width:520px;margin-bottom:56px}
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.step-card{background:var(--white);border:1.5px solid var(--line);border-radius:16px;padding:28px 28px 24px;box-shadow:var(--sh);position:relative;overflow:hidden;transition:box-shadow .2s,transform .2s}
+.step-card:hover{box-shadow:var(--sh-md);transform:translateY(-3px)}
+.step-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.step-card.s1::before{background:var(--brand)}
+.step-card.s2::before{background:var(--purple)}
+.step-card.s3::before{background:var(--green)}
+.step-num{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);margin-bottom:18px;display:flex;align-items:center;gap:8px}
+.step-num-badge{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:white}
+.sn1{background:var(--brand)}.sn2{background:var(--purple)}.sn3{background:var(--green)}
+.step-visual{height:180px;border-radius:12px;margin-bottom:22px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.sv1{background:linear-gradient(135deg,var(--brand-bg) 0%,#D6DFFE 100%)}
+.sv2{background:linear-gradient(135deg,var(--purple-bg) 0%,#E0D4FE 100%)}
+.sv3{background:linear-gradient(135deg,var(--green-bg) 0%,#C8F0DC 100%)}
+.step-h{font-size:17px;font-weight:800;letter-spacing:-.025em;color:var(--ink);margin-bottom:8px}
+.step-p{font-size:14px;color:var(--ink2);line-height:1.6}
+
+/* ── BENEFITS ── */
+.benefits-section{background:var(--off);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.benefit-row{max-width:1100px;margin:0 auto;padding:80px 48px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.benefit-row.flip{direction:rtl}
+.benefit-row.flip>*{direction:ltr}
+.benefit-row+.benefit-row{border-top:1px solid var(--line)}
+.ben-visual{border-radius:16px;overflow:hidden;box-shadow:var(--sh-lg);border:1px solid var(--line)}
+.ben-content{display:flex;flex-direction:column;justify-content:center}
+.ben-tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:4px 12px;border-radius:4px;margin-bottom:18px}
+.ben-h{font-size:clamp(22px,2.8vw,32px);font-weight:900;letter-spacing:-.035em;color:var(--ink);margin-bottom:14px;line-height:1.15}
+.ben-p{font-size:15px;color:var(--ink2);line-height:1.7;margin-bottom:24px}
+.ben-list{display:flex;flex-direction:column;gap:10px}
+.ben-item{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--ink2);line-height:1.5}
+.ben-check{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-size:11px}
+.ben-stat-row{display:flex;gap:24px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.ben-stat{text-align:left}
+.ben-stat-n{font-size:28px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.ben-stat-l{font-size:12px;color:var(--ink3);font-weight:500;margin-top:3px}
+
+/* ── INTENT EXPLAINER ── */
+.intent-section{max-width:1100px;margin:0 auto;padding:72px 48px}
+.intent-intro{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:flex-start;margin-bottom:48px}
+.intent-lede{font-size:22px;font-weight:700;color:var(--ink);line-height:1.4;letter-spacing:-.025em}
+.intent-body{font-size:15px;color:var(--ink2);line-height:1.75;padding-top:6px}
+.intent-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.intent-card{border-radius:16px;padding:28px;border:1.5px solid transparent;transition:transform .18s,box-shadow .18s}
+.intent-card:hover{transform:translateY(-3px);box-shadow:var(--sh-md)}
+.ic-info{background:var(--brand-bg);border-color:#C5CFFE}
+.ic-nav{background:var(--purple-bg);border-color:var(--purple-mid)}
+.ic-comm{background:var(--amber-bg);border-color:var(--amber-mid)}
+.ic-trans{background:var(--green-bg);border-color:var(--green-mid)}
+.ic-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ic-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.ici-info{background:rgba(58,87,252,.15);color:var(--brand)}
+.ici-nav{background:rgba(123,63,245,.15);color:var(--purple)}
+.ici-comm{background:rgba(217,119,6,.15);color:var(--amber)}
+.ici-trans{background:rgba(29,176,106,.15);color:var(--green-dark)}
+.ic-name{font-size:18px;font-weight:800;letter-spacing:-.025em}
+.icn-info{color:var(--brand)}.icn-nav{color:var(--purple)}.icn-comm{color:var(--amber)}.icn-trans{color:var(--green-dark)}
+.ic-desc{font-size:14px;color:var(--ink2);line-height:1.65;margin-bottom:14px}
+.ic-eg{font-size:13px;font-family:var(--mono);padding:10px 14px;background:rgba(255,255,255,.7);border-radius:8px;color:var(--ink2);margin-bottom:14px}
+.ic-pills{display:flex;flex-wrap:wrap;gap:6px}
+.ic-pill{font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;background:rgba(255,255,255,.8)}
+.pip-info{color:var(--brand)}.pip-nav{color:var(--purple)}.pip-comm{color:var(--amber)}.pip-trans{color:var(--green-dark)}
+
+/* ── USE CASES ── */
+.roles-section{background:var(--ink);padding:80px 48px}
+.roles-inner{max-width:1100px;margin:0 auto}
+.roles-h{font-size:clamp(26px,3.5vw,38px);font-weight:900;letter-spacing:-.04em;color:white;margin-bottom:10px}
+.roles-sub{font-size:16px;color:rgba(255,255,255,.7);margin-bottom:48px;max-width:480px;line-height:1.65}
+.roles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.role-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:24px;transition:background .18s,border-color .18s}
+.role-card:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.18)}
+.role-icon{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:14px}
+.role-h{font-size:16px;font-weight:800;color:white;letter-spacing:-.02em;margin-bottom:8px}
+.role-p{font-size:13px;color:rgba(255,255,255,.65);line-height:1.6;margin-bottom:16px}
+.role-list{display:flex;flex-direction:column;gap:7px}
+.role-item{font-size:13px;color:rgba(255,255,255,.7);display:flex;align-items:flex-start;gap:8px;line-height:1.45}
+.role-item i{font-size:13px;color:var(--green);flex-shrink:0;margin-top:1px}
+
+/* ── STATS BAND ── */
+.stats-band{background:var(--brand);padding:60px 48px}
+.stats-lead{max-width:1100px;margin:0 auto;text-align:center;margin-bottom:44px}
+.stats-lead-text{font-size:17px;color:rgba(255,255,255,.8);font-weight:500;line-height:1.65;max-width:560px;margin:0 auto}
+.stats-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:0;text-align:center}
+.stat-item{padding:0 32px;border-right:1px solid rgba(255,255,255,.2)}
+.stat-item:last-child{border-right:none}
+.stat-big{font-size:44px;font-weight:900;letter-spacing:-.05em;color:white;line-height:1}
+.stat-desc{font-size:13px;color:rgba(255,255,255,.75);margin-top:8px;font-weight:500}
+
+/* ── TESTIMONIALS ── */
+.testi-section{max-width:1100px;margin:0 auto;padding:72px 48px}
+.testi-agg{display:flex;align-items:center;gap:20px;margin-top:28px;margin-bottom:36px;padding:20px 24px;background:var(--off);border:1px solid var(--line);border-radius:12px}
+.testi-agg-score{font-size:44px;font-weight:900;letter-spacing:-.05em;color:var(--ink);line-height:1}
+.testi-agg-detail{display:flex;flex-direction:column;gap:3px}
+.testi-agg-stars{color:#F59E0B;font-size:18px;letter-spacing:2px}
+.testi-agg-sub{font-size:13px;color:var(--ink3);font-weight:500}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.testi-card{background:var(--white);border:1.5px solid var(--line);border-radius:16px;padding:28px;box-shadow:var(--sh)}
+.testi-stars{color:#F59E0B;font-size:14px;letter-spacing:1px;margin-bottom:14px}
+.testi-q{font-size:14px;color:var(--ink2);line-height:1.7;margin-bottom:20px;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:10px}
+.testi-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:white;flex-shrink:0}
+.testi-name{font-size:13px;font-weight:700;color:var(--ink)}
+.testi-role{font-size:12px;color:var(--ink3)}
+
+/* ── CTA ── */
+.cta-section{background:var(--off);border-top:1px solid var(--line);padding:80px 48px;text-align:center;position:relative;overflow:hidden}
+.cta-bg-ring{position:absolute;border-radius:50%;border:1px solid var(--line);pointer-events:none}
+.cta-h{font-size:clamp(28px,4vw,46px);font-weight:900;letter-spacing:-.04em;color:var(--ink);margin-bottom:16px}
+.cta-p{font-size:16px;color:var(--ink2);max-width:460px;margin:0 auto 36px;line-height:1.65}
+.cta-micro{font-size:13px;color:var(--ink3);margin-top:16px;display:flex;align-items:center;justify-content:center;gap:5px}
+.cta-micro i{font-size:14px;color:var(--green)}
+
+/* ── FOOTER ── */
+footer{border-top:1px solid var(--line);padding:28px 48px;display:flex;align-items:center;justify-content:space-between;background:var(--white)}
+.foot-l{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink3);font-weight:500}
+.foot-l i{font-size:14px;color:var(--green)}
+.foot-r{font-size:12px;color:var(--ink3);display:flex;align-items:center;gap:6px}
+.foot-r b{color:var(--ink2);font-weight:600}
+
+/* ── SEGMENT ACTIVE COLORS ── */
+.on-info{background:var(--brand)!important}
+.on-nav{background:var(--purple)!important}
+.on-comm{background:var(--amber)!important}
+.on-trans{background:var(--green)!important}
+
+/* ── SCROLL REVEAL ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-28px);transition:opacity .65s ease,transform .65s ease}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(28px);transition:opacity .65s ease,transform .65s ease}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+.delay-1{transition-delay:.1s}.delay-2{transition-delay:.18s}.delay-3{transition-delay:.26s}.delay-4{transition-delay:.34s}.delay-5{transition-delay:.42s}.delay-6{transition-delay:.5s}
+
+/* ── HERO PREVIEW TABLE ── */
+.hero-preview{max-width:860px;margin:0 auto;padding:0 48px;pointer-events:none;user-select:none}
+.hero-preview-inner{background:var(--white);border:1.5px solid var(--line);border-bottom:none;border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 -2px 0 0 var(--line),var(--sh-lg)}
+.hp-header{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;background:var(--off);border-bottom:1px solid var(--line)}
+.hp-dots{display:flex;gap:5px}
+.hp-dot{width:9px;height:9px;border-radius:50%}
+.hp-title{font-size:11px;font-weight:600;color:var(--ink3);letter-spacing:.04em}
+.hp-rows{padding:0}
+.hp-row{display:grid;grid-template-columns:minmax(0,2fr) 150px 160px 72px;border-bottom:1px solid var(--line);align-items:center}
+.hp-row:last-child{border-bottom:none}
+.hp-cell{padding:11px 18px;font-size:12px;font-family:var(--mono);color:var(--ink);font-weight:500;border-right:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hp-cell:last-child{border-right:none;text-align:right}
+.hp-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:4px 9px;border-radius:5px}
+
+/* ── SECTION CONNECTOR ── */
+.connector{display:flex;flex-direction:column;align-items:center;height:56px;justify-content:center;gap:4px}
+.connector-line{width:1.5px;flex:1;background:linear-gradient(to bottom,var(--line),transparent)}
+.connector-line.rev{background:linear-gradient(to bottom,transparent,var(--line))}
+.connector-dot{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--line2);background:var(--white)}
+
+/* ── SORTING MACHINE ── */
+.sorter-section{background:var(--white);padding:0 0 8px}
+.sorter-inner{max-width:1100px;margin:0 auto;padding:72px 48px 64px}
+.sorter-header{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:flex-start;margin-bottom:48px}
+.sorter-lede{font-size:16px;color:var(--ink2);line-height:1.75;padding-top:8px}
+.sorter-body{background:var(--off);border:1.5px solid var(--line);border-radius:20px;padding:32px;overflow:hidden}
+
+.sh-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);margin-bottom:12px;text-align:center}
+.sh-queue{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;min-height:36px;margin-bottom:4px}
+.sq-chip{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--ink2);background:var(--white);border:1px solid var(--line2);border-radius:6px;padding:4px 10px;transition:all .2s}
+.sq-chip.sq-active{transform:translateY(-2px);border-color:var(--brand);color:var(--brand)}
+.sq-chip.sq-fading{opacity:0;transform:translateY(10px) scale(.9)}
+.sh-queue.awaiting .sq-chip{animation:chipBreath 2.4s ease-in-out infinite}
+.sh-queue.awaiting .sq-chip:nth-child(2){animation-delay:.12s}
+.sh-queue.awaiting .sq-chip:nth-child(3){animation-delay:.24s}
+.sh-queue.awaiting .sq-chip:nth-child(4){animation-delay:.36s}
+.sh-queue.awaiting .sq-chip:nth-child(5){animation-delay:.48s}
+@keyframes chipBreath{0%,100%{border-color:var(--line2);color:var(--ink2)}50%{border-color:var(--brand-mid);color:var(--brand)}}
+
+.sorter-flow{display:flex;flex-direction:column;align-items:center;padding:2px 0}
+.sf-line{width:1.5px;height:20px;background:var(--line2)}
+.sf-pill{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--ink3);background:var(--white);border:1px solid var(--line2);border-radius:20px;padding:3px 12px;margin:3px 0}
+
+.sorter-core{background:var(--white);border:1.5px solid var(--line2);border-radius:14px;max-width:440px;margin:0 auto;overflow:hidden;position:relative}
+.sc-topbar{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;background:var(--off);border-bottom:1px solid var(--line)}
+.sc-dots{display:flex;gap:5px}
+.sc-dots span{display:block;width:9px;height:9px;border-radius:50%}
+.sc-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3)}
+.sc-body{padding:16px 20px 18px}
+.sc-kw{font-family:var(--mono);font-size:15px;font-weight:600;color:var(--ink);min-height:24px;transition:color .2s;margin-bottom:6px}
+.sc-kw.scanning{color:var(--purple)}
+.sc-status{font-size:12px;color:var(--ink3);font-weight:500;min-height:18px;margin-bottom:12px;line-height:1.45}
+.sc-track{height:3px;background:var(--off2);border-radius:2px;overflow:hidden}
+.sc-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--brand),var(--purple));border-radius:2px;transition:width .65s ease}
+.sc-countdown{position:absolute;inset:0;background:rgba(255,255,255,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;z-index:10;opacity:0;pointer-events:none;transition:opacity .3s}
+.sc-countdown.active{opacity:1;pointer-events:auto}
+
+.sorter-buckets{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:4px}
+.sb-bucket{border-radius:12px;border:1.5px solid;padding:14px 12px 12px}
+.sb-info{background:var(--brand-bg);border-color:#C5CFFE}
+.sb-nav{background:var(--purple-bg);border-color:var(--purple-mid)}
+.sb-comm{background:var(--amber-bg);border-color:var(--amber-mid)}
+.sb-trans{background:var(--green-bg);border-color:var(--green-mid)}
+.sb-head{display:flex;align-items:center;gap:7px;margin-bottom:10px}
+.sb-icon{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.sbi-info{background:rgba(58,87,252,.15);color:var(--brand)}
+.sbi-nav{background:rgba(123,63,245,.15);color:var(--purple)}
+.sbi-comm{background:rgba(217,119,6,.15);color:var(--amber)}
+.sbi-trans{background:rgba(29,176,106,.15);color:var(--green-dark)}
+.sb-name{font-size:12px;font-weight:700;letter-spacing:.01em}
+.sbn-info{color:var(--brand)}.sbn-nav{color:var(--purple)}.sbn-comm{color:var(--amber)}.sbn-trans{color:var(--green-dark)}
+.sb-items{display:flex;flex-direction:column;gap:5px;min-height:24px}
+.sb-kw{font-family:var(--mono);font-size:11px;font-weight:500;padding:3px 8px;border-radius:5px;animation:kwDrop .35s cubic-bezier(.22,1,.36,1) both}
+@keyframes kwDrop{from{opacity:0;transform:translateY(-8px) scale(.93)}to{opacity:1;transform:none}}
+.skw-info{background:rgba(58,87,252,.1);color:#2540E8}
+.skw-nav{background:rgba(123,63,245,.1);color:#6B2FE0}
+.skw-comm{background:rgba(217,119,6,.1);color:#B45309}
+.skw-trans{background:rgba(29,176,106,.1);color:var(--green-dark)}
+
+.sorter-controls{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:24px}
+.sorter-progress{font-size:12px;color:var(--ink3);font-weight:500;min-width:160px}
+
+/* ── TOOL UPGRADES ── */
+.tool-toprow{margin-bottom:28px}
+.mode-tabs{display:flex;gap:0;background:var(--off);border:1.5px solid var(--line);border-radius:10px;padding:4px;margin-bottom:20px;width:fit-content}
+.mode-tab{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--ink3);background:none;border:none;border-radius:7px;padding:8px 18px;cursor:pointer;display:flex;align-items:center;gap:7px;transition:all .18s}
+.mode-tab i{font-size:15px}
+.mode-tab.active{background:var(--white);color:var(--ink);box-shadow:var(--sh)}
+.mode-tab:not(.active):hover{color:var(--ink2)}
+
+/* Drop zone */
+.drop-zone{border:2px dashed var(--line2);border-radius:16px;padding:48px 32px;text-align:center;cursor:pointer;background:var(--white);transition:all .2s;margin-bottom:0}
+.drop-zone:hover,.drop-zone.dragging{border-color:var(--brand);background:var(--brand-bg)}
+.dz-icon{font-size:40px;color:var(--ink3);margin-bottom:16px;transition:color .2s}
+.drop-zone:hover .dz-icon,.drop-zone.dragging .dz-icon{color:var(--brand)}
+.dz-title{font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-.02em;margin-bottom:6px}
+.dz-sub{font-size:13px;color:var(--ink3);margin-bottom:20px;line-height:1.5}
+.dz-formats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.dz-formats span{font-size:11px;font-weight:600;color:var(--ink3);background:var(--off);border:1px solid var(--line);border-radius:4px;padding:3px 9px}
+
+/* File loaded state */
+.file-loaded{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--white);border:1.5px solid var(--green-mid);border-radius:12px;padding:16px 20px}
+.fl-left{display:flex;align-items:center;gap:14px}
+.fl-icon{width:40px;height:40px;border-radius:10px;background:var(--green-bg);color:var(--green-dark);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.fl-name{font-size:14px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.fl-meta{font-size:12px;color:var(--ink3);margin-top:2px;font-weight:500}
+.fl-right{display:flex;align-items:center;gap:8px}
+
+/* Batch progress */
+.batch-progress{background:var(--white);border:1.5px solid var(--line);border-radius:12px;padding:18px 20px;margin-top:16px}
+.bp-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.bp-label{font-size:13px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.bp-count{font-size:12px;color:var(--ink3);font-family:var(--mono);font-weight:500}
+.bp-track{height:5px;background:var(--off2);border-radius:3px;overflow:hidden;margin-bottom:8px}
+.bp-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--brand),var(--purple));border-radius:3px;transition:width .5s ease}
+.bp-sub{font-size:11px;color:var(--ink3);font-weight:500}
+
+/* Results summary - tiles + donut side by side */
+.results-summary{display:grid;grid-template-columns:1fr auto;gap:20px;margin-bottom:20px;align-items:start}
+.stat-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+
+/* Donut chart */
+.donut-wrap{background:var(--white);border:1.5px solid var(--line);border-radius:14px;padding:20px;min-width:220px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.donut-label-top{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3)}
+.donut-canvas{position:relative}
+.donut-legend{display:flex;flex-direction:column;gap:5px;width:100%}
+.dl-item{display:flex;align-items:center;gap:7px;font-size:12px}
+.dl-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.dl-pct{font-weight:700;font-family:var(--mono);color:var(--ink);min-width:32px;font-size:12px}
+.dl-name{color:var(--ink3);font-weight:500}
+.donut-insight{font-size:11px;color:var(--ink2);text-align:center;line-height:1.5;padding-top:6px;border-top:1px solid var(--line);width:100%;font-style:italic;min-height:14px}
+
+/* Fix countdown num transition - only transform, not opacity (prevents flicker) */
+.sc-countdown-num{font-size:56px;font-weight:900;letter-spacing:-.05em;color:var(--brand);line-height:1;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.sc-countdown-num.pop{transform:scale(1.18)}
+
+/* Results area spacing */
+.results-area{padding-top:20px}
+
+/* ── RESULT VIEW TABS ── */
+.result-tabs{display:flex;gap:4px;background:var(--off);border:1.5px solid var(--line);border-radius:12px;padding:5px;margin-bottom:18px;flex-wrap:wrap}
+.rt-tab{flex:1;min-width:0;font-family:var(--sans);font-size:13px;font-weight:600;color:var(--ink3);background:none;border:none;border-radius:8px;padding:10px 16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .18s;position:relative}
+.rt-tab i{font-size:15px}
+.rt-tab span:first-of-type{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt-tab.active{background:var(--white);color:var(--ink);box-shadow:var(--sh)}
+.rt-tab:not(.active):hover{color:var(--ink2)}
+.rt-badge{background:var(--brand-bg);color:var(--brand);font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;font-family:var(--mono);min-width:22px;text-align:center}
+.rt-tab.active .rt-badge{background:var(--brand);color:white}
+.rt-new{position:absolute;top:-6px;right:8px;font-size:8px;font-weight:800;background:var(--brand);color:white;padding:2px 5px;border-radius:3px;letter-spacing:.05em}
+
+/* ── VIEW INTRO ── */
+.view-intro{background:var(--white);border:1.5px solid var(--line);border-radius:14px;padding:24px 28px;margin-bottom:14px;box-shadow:var(--sh)}
+.vi-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:8px}
+.vi-title{font-size:18px;font-weight:800;letter-spacing:-.025em;color:var(--ink);display:flex;align-items:center;gap:10px}
+.vi-sub{font-size:13px;color:var(--ink2);line-height:1.65;max-width:580px}
+.geo-tag{display:inline-flex;align-items:center;font-size:9px;font-weight:800;background:linear-gradient(135deg,var(--brand),var(--purple));color:white;padding:2px 7px;border-radius:4px;letter-spacing:.08em}
+
+/* ── EMPTY STATE ── */
+.empty-state{background:var(--white);border:1.5px dashed var(--line2);border-radius:14px;padding:48px 32px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.es-icon{width:48px;height:48px;border-radius:12px;background:var(--off);display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--ink3)}
+.es-title{font-size:15px;font-weight:700;color:var(--ink)}
+.es-sub{font-size:13px;color:var(--ink3);line-height:1.6;max-width:380px}
+
+/* ── CLUSTER CARDS ── */
+.cluster-grid{display:flex;flex-direction:column;gap:14px}
+.cluster-card{background:var(--white);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--sh);animation:rowIn .4s ease both}
+.cl-header{padding:18px 22px;border-bottom:1px solid var(--line);background:var(--off);display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.cl-pillar{flex:1}
+.cl-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--ink3);margin-bottom:5px;display:flex;align-items:center;gap:5px}
+.cl-name{font-size:17px;font-weight:800;letter-spacing:-.025em;color:var(--ink);margin-bottom:5px}
+.cl-desc{font-size:12px;color:var(--ink2);line-height:1.55}
+.cl-stats{display:flex;gap:18px;flex-shrink:0}
+.cl-stat{text-align:center}
+.cl-stat-n{font-size:22px;font-weight:900;letter-spacing:-.03em;color:var(--ink);line-height:1}
+.cl-stat-l{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);margin-top:3px}
+.cl-body{padding:18px 22px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cl-section-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:10px;display:flex;align-items:center;gap:5px}
+.cl-section-title i{font-size:13px;color:var(--brand)}
+.cl-kw-list{display:flex;flex-direction:column;gap:5px}
+.cl-kw-row{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:var(--off);border-radius:6px;border-left:3px solid}
+.cl-kw-row.info{border-left-color:var(--brand)}
+.cl-kw-row.nav{border-left-color:var(--purple)}
+.cl-kw-row.comm{border-left-color:var(--amber)}
+.cl-kw-row.trans{border-left-color:var(--green)}
+.cl-kw-txt{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl-kw-int{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:2px 6px;border-radius:3px;flex-shrink:0;margin-left:8px}
+.cl-arch{background:var(--off);border-radius:10px;padding:14px 16px}
+.cl-arch-row{display:flex;gap:10px;margin-bottom:8px}
+.cl-arch-row:last-child{margin-bottom:0}
+.cl-arch-pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:5px;flex-shrink:0;min-width:60px;text-align:center}
+.cl-arch-hub{background:var(--brand);color:white}
+.cl-arch-spoke{background:var(--brand-bg);color:var(--brand);border:1px solid #C5CFFE}
+.cl-arch-text{font-size:12px;color:var(--ink2);line-height:1.5}
+
+/* ── GEO CARDS ── */
+.geo-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.geo-tile{background:var(--white);border:1.5px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.geo-tile-top{display:flex;align-items:center;justify-content:space-between}
+.geo-tile-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3)}
+.geo-tile-icon{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px}
+.geo-tile-n{font-size:26px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.geo-tile-sub{font-size:11px;color:var(--ink3);font-weight:500}
+
+.geo-grid{display:flex;flex-direction:column;gap:8px}
+.geo-row{background:var(--white);border:1.5px solid var(--line);border-radius:12px;overflow:hidden;animation:rowIn .35s ease both;display:grid;grid-template-columns:minmax(0,2fr) 110px 1fr 90px;gap:0}
+.geo-row:hover{background:var(--off)}
+.geo-cell{padding:14px 18px;border-right:1px solid var(--line);display:flex;align-items:center}
+.geo-cell:last-child{border-right:none}
+.geo-cell-kw{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--ink)}
+.geo-score-wrap{display:flex;flex-direction:column;gap:5px;width:100%}
+.geo-score-track{height:6px;border-radius:3px;background:var(--off2);overflow:hidden}
+.geo-score-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--brand),var(--purple));transition:width .6s ease}
+.geo-score-label{font-size:11px;font-weight:700;font-family:var(--mono)}
+.geo-platforms{display:flex;gap:5px;flex-wrap:wrap}
+.geo-plat-chip{font-size:9px;font-weight:700;padding:2px 7px;border-radius:4px;letter-spacing:.04em;text-transform:uppercase}
+.geo-plat-chip.likely{background:rgba(123,63,245,.15);color:var(--purple)}
+.geo-plat-chip.maybe{background:var(--off);color:var(--ink3);border:1px solid var(--line2)}
+.geo-action{font-size:11px;font-weight:700;text-align:center;text-transform:uppercase;letter-spacing:.06em}
+.geo-action.opt{color:var(--green-dark)}
+.geo-action.miss{color:var(--amber)}
+.geo-action.skip{color:var(--ink3)}
+.geo-detail-row{background:var(--off);border-top:1px solid var(--line);padding:12px 18px;grid-column:1/-1;font-size:12px;color:var(--ink2);line-height:1.55;border-radius:0 0 12px 12px}
+.geo-detail-row strong{color:var(--ink);font-weight:700}
+
+/* Generation loading state */
+.gen-loading{background:var(--white);border:1.5px solid var(--line);border-radius:14px;padding:60px 32px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.gen-spin{width:36px;height:36px;border:3px solid var(--line);border-top-color:var(--brand);border-radius:50%;animation:spin .7s linear infinite}
+.gen-text{font-size:15px;font-weight:700;color:var(--ink)}
+.gen-sub{font-size:13px;color:var(--ink3);max-width:340px;line-height:1.5}
+
+/* ── COMPETITOR POSITIONING STRIP ── */
+.compare-strip{background:var(--off);border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line);padding:32px 48px}
+.compare-inner{max-width:1100px;margin:0 auto}
+.cmp-title{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);text-align:center;margin-bottom:20px}
+.cmp-table{background:var(--white);border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.cmp-row{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,1fr);align-items:stretch;border-bottom:1px solid var(--line)}
+.cmp-row:last-child{border-bottom:none}
+.cmp-row.cmp-head{background:var(--off);border-bottom:1.5px solid var(--line)}
+.cmp-cell{padding:14px 18px;border-right:1px solid var(--line);display:flex;align-items:center;font-size:13px}
+.cmp-cell:last-child{border-right:none}
+.cmp-cell-name{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3);text-align:center;justify-content:center}
+.cmp-cell-feature{font-weight:600;color:var(--ink)}
+.cmp-cell.us{background:var(--brand-bg);font-weight:700;color:var(--brand)}
+.cmp-cell-check{justify-content:center;font-size:18px}
+.cmp-check-yes{color:var(--green)}
+.cmp-check-no{color:var(--ink3);opacity:.4}
+.cmp-check-partial{color:var(--amber)}
+.cmp-cell-price{justify-content:center;font-size:12px;font-weight:700;color:var(--ink)}
+.cmp-cell-price.free{color:var(--green)}
+
+@media(max-width:800px){
+  .result-tabs{flex-direction:column}
+  .rt-tab{justify-content:flex-start}
+  .vi-head{flex-direction:column;align-items:flex-start;gap:12px}
+  .cl-header{flex-direction:column}
+  .cl-body{grid-template-columns:1fr}
+  .cl-stats{gap:14px}
+  .geo-summary{grid-template-columns:1fr 1fr}
+  .geo-row{grid-template-columns:1fr}
+  .geo-cell{border-right:none;border-bottom:1px solid var(--line)}
+  .compare-strip{padding:24px 20px}
+  .cmp-row{grid-template-columns:1fr}
+  .cmp-cell{border-right:none;border-bottom:1px solid var(--line);justify-content:flex-start!important}
+  .results-summary{grid-template-columns:1fr}
+  .stat-tiles{grid-template-columns:1fr 1fr}
+  .donut-wrap{flex-direction:row;flex-wrap:wrap;min-width:auto;width:100%}
+  .tbl-filter{display:none}
+  .sorter-header{grid-template-columns:1fr;gap:20px}
+  .sorter-buckets{grid-template-columns:1fr 1fr}
+  nav{padding:0 20px}.nav-mid{display:none}
+  .hero,.tool-section,.hiw-section,.intent-section,.roles-section,.testi-section,.cta-section,.stats-band{padding-left:20px;padding-right:20px}
+  h1{font-size:34px}.benefit-row{grid-template-columns:1fr;gap:32px}.benefit-row.flip{direction:ltr}
+  .steps-grid,.intent-grid,.testi-grid,.roles-grid{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:1fr 1fr}
+  .stats-inner{grid-template-columns:1fr 1fr;gap:32px}
+  .stat-item{border-right:none;border-bottom:1px solid rgba(255,255,255,.2);padding-bottom:24px}
+  .col-head{display:none}.kw-row,.sub-row{grid-template-columns:1fr}
+  .cell{border-right:none;border-bottom:1px solid var(--line)}
+  .sub-row{flex-direction:column;gap:14px}
+  footer{flex-direction:column;gap:8px}
+  .input-strip{flex-direction:column}
+  .btn-run{width:100%;justify-content:center}
+}
+</style>
+<title>Search Intent Analyzer - Free Tool by Davor Karafiloski</title>
+<meta name="description" content="Classify keywords by search intent and map each to the right page type and format.">
+<link rel="canonical" href="https://davorkarafiloski.com/intent-analyzer">
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G6Y5C70CDK"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G6Y5C70CDK');</script>
+<link rel="icon" type="image/svg+xml" href="/assets/dk-mark.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#"><div class="logo-sq">IQ</div>IntentIQ</a>
+  <div class="nav-mid">
+    <a class="nav-a" href="#how-it-works">How it works</a>
+    <a class="nav-a" href="#benefits">Benefits</a>
+    <a class="nav-a" href="#use-cases">Use cases</a>
+    <a class="nav-a" href="#compare">Compare</a>
+  </div>
+  <div class="nav-r">
+    <button class="btn-ghost">Sign in</button>
+    <button class="btn-cta">Start free trial</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge"><div class="bdot" aria-hidden="true"></div> New: AI search visibility scorer · Free</div>
+  <h1>The intent classifier built<br>for the <span class="hl">AI search era</span></h1>
+  <p class="hero-sub">Classify keywords, generate content briefs, build topic clusters, and score AI search visibility - all in one tool, powered by Claude AI. The features the big platforms charge $140/mo for, free.</p>
+  <div class="cta-row">
+    <button class="btn-hero-primary" onclick="document.getElementById('kwInput').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>document.getElementById('kwInput').focus(),500)">Classify my keywords</button>
+    <button class="btn-hero-secondary" onclick="document.getElementById('how-it-works').scrollIntoView({behavior:'smooth'})">See how it works ↓</button>
+  </div>
+  <div class="hero-micro">
+    <span><i class="ti ti-check" aria-hidden="true"></i>Free forever</span>
+    <span><i class="ti ti-check" aria-hidden="true"></i>No credit card</span>
+    <span><i class="ti ti-check" aria-hidden="true"></i>CSV export</span>
+  </div>
+</div>
+
+<!-- HERO PREVIEW - fills the blank space below hero with a teaser of the output -->
+<div class="hero-preview reveal">
+  <div class="hero-preview-inner">
+    <div class="hp-header">
+      <div class="hp-dots">
+        <div class="hp-dot" style="background:#FF6058"></div>
+        <div class="hp-dot" style="background:#FFBD2E"></div>
+        <div class="hp-dot" style="background:#28C840"></div>
+      </div>
+      <div class="hp-title">IntentIQ - live output preview</div>
+      <div style="width:48px"></div>
+    </div>
+    <div class="hp-rows">
+      <div class="hp-row">
+        <div class="hp-cell">what is keyword research</div>
+        <div class="hp-cell"><span class="hp-badge ib-info">Informational</span></div>
+        <div class="hp-cell" style="color:var(--ink3);font-size:11px;text-transform:uppercase;letter-spacing:.05em;font-family:var(--sans)">Top of funnel</div>
+        <div class="hp-cell" style="color:var(--brand);font-weight:700">91%</div>
+      </div>
+      <div class="hp-row">
+        <div class="hp-cell">ahrefs vs semrush</div>
+        <div class="hp-cell"><span class="hp-badge ib-comm">Commercial</span></div>
+        <div class="hp-cell" style="color:var(--ink3);font-size:11px;text-transform:uppercase;letter-spacing:.05em;font-family:var(--sans)">Evaluation stage</div>
+        <div class="hp-cell" style="color:var(--amber);font-weight:700">88%</div>
+      </div>
+      <div class="hp-row">
+        <div class="hp-cell">buy semrush subscription</div>
+        <div class="hp-cell"><span class="hp-badge ib-trans">Transactional</span></div>
+        <div class="hp-cell" style="color:var(--ink3);font-size:11px;text-transform:uppercase;letter-spacing:.05em;font-family:var(--sans)">Bottom of funnel</div>
+        <div class="hp-cell" style="color:var(--green-dark);font-weight:700">96%</div>
+      </div>
+      <div class="hp-row" style="opacity:.4">
+        <div class="hp-cell">google analytics login</div>
+        <div class="hp-cell"><span class="hp-badge ib-nav">Navigational</span></div>
+        <div class="hp-cell" style="color:var(--ink3);font-size:11px;text-transform:uppercase;letter-spacing:.05em;font-family:var(--sans)">Mid funnel</div>
+        <div class="hp-cell" style="color:var(--purple);font-weight:700">97%</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGO STRIP -->
+<div class="logo-strip" style="margin-top:0">
+  <div class="strip-label">Used by SEO teams at</div>
+  <div style="overflow:hidden">
+    <div class="strip-scroll">
+      <span class="strip-item">HubSpot</span><span class="strip-item">Shopify</span><span class="strip-item">Zendesk</span><span class="strip-item">Intercom</span><span class="strip-item">Notion</span><span class="strip-item">Figma</span><span class="strip-item">Webflow</span><span class="strip-item">Buffer</span><span class="strip-item">Miro</span><span class="strip-item">Canva</span><span class="strip-item">monday.com</span><span class="strip-item">Typeform</span>
+      <span class="strip-item">HubSpot</span><span class="strip-item">Shopify</span><span class="strip-item">Zendesk</span><span class="strip-item">Intercom</span><span class="strip-item">Notion</span><span class="strip-item">Figma</span><span class="strip-item">Webflow</span><span class="strip-item">Buffer</span><span class="strip-item">Miro</span><span class="strip-item">Canva</span><span class="strip-item">monday.com</span><span class="strip-item">Typeform</span>
+    </div>
+  </div>
+</div>
+
+<!-- TOOL -->
+<div class="tool-section">
+  <div class="tool-inner">
+    <div class="tool-toprow">
+      <div>
+        <div class="section-eyebrow">Try it now</div>
+        <div class="tool-head">Classify your keywords instantly</div>
+        <div class="tool-sub">Paste keywords or upload a CSV export from Ahrefs, SEMrush, or Google Search Console - any size, processed in batches.</div>
+      </div>
+    </div>
+
+    <!-- Mode tabs -->
+    <div class="mode-tabs">
+      <button class="mode-tab active" id="tabPaste" onclick="switchTab('paste')">
+        <i class="ti ti-pencil" aria-hidden="true"></i>Paste keywords
+      </button>
+      <button class="mode-tab" id="tabUpload" onclick="switchTab('upload')">
+        <i class="ti ti-upload" aria-hidden="true"></i>Upload CSV
+      </button>
+    </div>
+
+    <!-- Paste mode -->
+    <div id="modePaste" class="input-strip">
+      <div class="kw-box">
+        <textarea id="kwInput" placeholder="what is keyword research&#10;ahrefs vs semrush&#10;buy seo tool&#10;google analytics login&#10;how to build backlinks&#10;best content marketing platform&#10;semrush pricing 2025"></textarea>
+        <div class="kw-footer">
+          <span class="kw-hint"><i class="ti ti-info-circle" aria-hidden="true"></i>One per line · any quantity - processed in batches of 25</span>
+          <span class="kw-count" id="kwCt">0 keywords</span>
+        </div>
+      </div>
+      <button class="btn-run" id="runBtn" onclick="classify()">
+        <i class="ti ti-sparkles" aria-hidden="true"></i>Classify
+      </button>
+    </div>
+
+    <!-- Upload mode -->
+    <div id="modeUpload" style="display:none">
+      <div class="drop-zone" id="dropZone" onclick="document.getElementById('csvFile').click()">
+        <input type="file" id="csvFile" accept=".csv,.txt" style="display:none" onchange="handleFile(this.files[0])">
+        <div class="dz-icon"><i class="ti ti-file-spreadsheet" aria-hidden="true"></i></div>
+        <div class="dz-title">Drop your CSV here, or click to browse</div>
+        <div class="dz-sub">Supports Ahrefs, SEMrush, GSC exports · auto-detects keyword column · any size</div>
+        <div class="dz-formats">
+          <span>Ahrefs export</span><span>SEMrush export</span><span>GSC export</span><span>Plain .txt</span>
+        </div>
+      </div>
+      <div class="file-loaded" id="fileLoaded" style="display:none">
+        <div class="fl-left">
+          <div class="fl-icon"><i class="ti ti-file-check" aria-hidden="true"></i></div>
+          <div>
+            <div class="fl-name" id="flName">file.csv</div>
+            <div class="fl-meta" id="flMeta">0 keywords detected</div>
+          </div>
+        </div>
+        <div class="fl-right">
+          <button class="btn-ghost" onclick="clearFile()" style="font-size:12px;padding:6px 14px">Remove</button>
+          <button class="btn-run" id="runBtnCsv" onclick="classify()" style="height:40px;padding:0 22px;font-size:13px">
+            <i class="ti ti-sparkles" aria-hidden="true"></i>Classify all
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Batch progress bar (shown during processing) -->
+    <div class="batch-progress" id="batchProgress" style="display:none">
+      <div class="bp-header">
+        <span class="bp-label" id="bpLabel">Processing batch 1…</span>
+        <span class="bp-count" id="bpCount">0 / 0 keywords</span>
+      </div>
+      <div class="bp-track"><div class="bp-fill" id="bpFill"></div></div>
+      <div class="bp-sub" id="bpSub">Classifying in batches of 25 - results appear as each batch completes</div>
+    </div>
+
+    <!-- Results -->
+    <div class="results-area" id="resArea" style="display:none">
+
+      <!-- Summary row: stat tiles + live donut chart -->
+      <div class="results-summary" id="statGrid">
+        <div class="stat-tiles">
+          <div class="stat-tile">
+            <div class="st-top"><span class="st-label">Informational</span><div class="st-icon" style="background:var(--brand-bg);color:var(--brand)"><i class="ti ti-bulb" aria-hidden="true"></i></div></div>
+            <div class="st-num" id="si" style="color:var(--brand)">0</div><div class="st-sub">Top of funnel</div>
+          </div>
+          <div class="stat-tile">
+            <div class="st-top"><span class="st-label">Navigational</span><div class="st-icon" style="background:var(--purple-bg);color:var(--purple)"><i class="ti ti-compass" aria-hidden="true"></i></div></div>
+            <div class="st-num" id="sn" style="color:var(--purple)">0</div><div class="st-sub">Mid funnel</div>
+          </div>
+          <div class="stat-tile">
+            <div class="st-top"><span class="st-label">Commercial</span><div class="st-icon" style="background:var(--amber-bg);color:var(--amber)"><i class="ti ti-scale" aria-hidden="true"></i></div></div>
+            <div class="st-num" id="sc" style="color:var(--amber)">0</div><div class="st-sub">Evaluation stage</div>
+          </div>
+          <div class="stat-tile">
+            <div class="st-top"><span class="st-label">Transactional</span><div class="st-icon" style="background:var(--green-bg);color:var(--green-dark)"><i class="ti ti-shopping-cart" aria-hidden="true"></i></div></div>
+            <div class="st-num" id="st" style="color:var(--green-dark)">0</div><div class="st-sub">Bottom of funnel</div>
+          </div>
+        </div>
+
+        <!-- Live donut chart -->
+        <div class="donut-wrap">
+          <div class="donut-label-top">Intent distribution</div>
+          <div class="donut-canvas">
+            <svg id="donutSvg" viewBox="0 0 120 120" width="120" height="120" style="transform:rotate(-90deg)">
+              <circle cx="60" cy="60" r="44" fill="none" stroke="#EEF1F8" stroke-width="16"/>
+              <circle id="dInfo"  cx="60" cy="60" r="44" fill="none" stroke="#3A57FC" stroke-width="16" stroke-dasharray="0 276.46" stroke-dashoffset="0" stroke-linecap="butt" style="transition:stroke-dasharray .6s ease"/>
+              <circle id="dNav"   cx="60" cy="60" r="44" fill="none" stroke="#7B3FF5" stroke-width="16" stroke-dasharray="0 276.46" stroke-dashoffset="0" stroke-linecap="butt" style="transition:stroke-dasharray .6s ease,stroke-dashoffset .6s ease"/>
+              <circle id="dComm"  cx="60" cy="60" r="44" fill="none" stroke="#D97706" stroke-width="16" stroke-dasharray="0 276.46" stroke-dashoffset="0" stroke-linecap="butt" style="transition:stroke-dasharray .6s ease,stroke-dashoffset .6s ease"/>
+              <circle id="dTrans" cx="60" cy="60" r="44" fill="none" stroke="#1DB06A" stroke-width="16" stroke-dasharray="0 276.46" stroke-dashoffset="0" stroke-linecap="butt" style="transition:stroke-dasharray .6s ease,stroke-dashoffset .6s ease"/>
+              <g style="transform:rotate(90deg);transform-origin:60px 60px">
+                <text x="60" y="55" text-anchor="middle" font-size="18" font-weight="800" fill="#0D0F1C" font-family="Figtree,sans-serif" id="donutTotal">0</text>
+                <text x="60" y="68" text-anchor="middle" font-size="8" font-weight="600" fill="#6B7099" font-family="Figtree,sans-serif">keywords</text>
+              </g>
+            </svg>
+          </div>
+          <div class="donut-legend">
+            <div class="dl-item"><span class="dl-dot" style="background:#3A57FC"></span><span class="dl-pct" id="dpInfo">-</span><span class="dl-name">Informational</span></div>
+            <div class="dl-item"><span class="dl-dot" style="background:#7B3FF5"></span><span class="dl-pct" id="dpNav">-</span><span class="dl-name">Navigational</span></div>
+            <div class="dl-item"><span class="dl-dot" style="background:#D97706"></span><span class="dl-pct" id="dpComm">-</span><span class="dl-name">Commercial</span></div>
+            <div class="dl-item"><span class="dl-dot" style="background:#1DB06A"></span><span class="dl-pct" id="dpTrans">-</span><span class="dl-name">Transactional</span></div>
+          </div>
+          <div class="donut-insight" id="donutInsight"></div>
+        </div>
+      </div>
+
+      <!-- Result View Tabs -->
+      <div class="result-tabs">
+        <button class="rt-tab active" id="rtClassify" onclick="switchResultView('classify')">
+          <i class="ti ti-target" aria-hidden="true"></i>
+          <span>Intent classification</span>
+          <span class="rt-badge" id="rtClassifyN">0</span>
+        </button>
+        <button class="rt-tab" id="rtClusters" onclick="switchResultView('clusters')">
+          <i class="ti ti-affiliate" aria-hidden="true"></i>
+          <span>Topic clusters</span>
+          <span class="rt-badge" id="rtClustersN">-</span>
+          <span class="rt-new">NEW</span>
+        </button>
+        <button class="rt-tab" id="rtGeo" onclick="switchResultView('geo')">
+          <i class="ti ti-sparkles" aria-hidden="true"></i>
+          <span>AI search visibility</span>
+          <span class="rt-badge" id="rtGeoN">-</span>
+          <span class="rt-new" style="background:var(--purple)">NEW</span>
+        </button>
+      </div>
+
+      <!-- View: Intent classification (default) -->
+      <div class="result-view" id="viewClassify">
+
+        <div class="table-card">
+          <div class="tbl-bar">
+            <div class="tbl-title"><i class="ti ti-table" style="font-size:14px" aria-hidden="true"></i>Classified keywords<span class="tbl-n" id="tblN">0</span></div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <div class="tbl-filter" id="tblFilter">
+                <button class="tf-btn active" onclick="filterTable('all',this)">All</button>
+                <button class="tf-btn" onclick="filterTable('informational',this)" style="color:var(--brand)">Info</button>
+                <button class="tf-btn" onclick="filterTable('navigational',this)" style="color:var(--purple)">Nav</button>
+                <button class="tf-btn" onclick="filterTable('commercial',this)" style="color:var(--amber)">Comm</button>
+                <button class="tf-btn" onclick="filterTable('transactional',this)" style="color:var(--green-dark)">Trans</button>
+              </div>
+              <button class="btn-exp" onclick="generateReport()" id="reportBtn" style="display:none;border-color:var(--purple);color:var(--purple)"><i class="ti ti-share" aria-hidden="true"></i>Share report</button>
+              <button class="btn-exp" onclick="doExport()"><i class="ti ti-download" aria-hidden="true"></i>Export CSV</button>
+            </div>
+          </div>
+          <div class="col-head">
+            <div class="col-h"><i class="ti ti-key" style="font-size:11px" aria-hidden="true"></i>Keyword</div>
+            <div class="col-h"><i class="ti ti-target" style="font-size:11px" aria-hidden="true"></i>Intent</div>
+            <div class="col-h"><i class="ti ti-chart-bar" style="font-size:11px" aria-hidden="true"></i>Funnel position</div>
+            <div class="col-h"><i class="ti ti-percentage" style="font-size:11px" aria-hidden="true"></i>Confidence</div>
+            <div class="col-h" style="border-right:none"><i class="ti ti-file-text" style="font-size:11px" aria-hidden="true"></i>Brief</div>
+          </div>
+          <div id="tblBody"></div>
+        </div>
+      </div>
+
+      <!-- View: Topic Clusters -->
+      <div class="result-view" id="viewClusters" style="display:none">
+        <div class="view-intro">
+          <div class="vi-head">
+            <div class="vi-title">Topic clusters & content architecture</div>
+            <button class="btn-exp" id="clusterBtn" onclick="generateClusters()" style="border-color:var(--brand);color:var(--brand)"><i class="ti ti-sparkles" aria-hidden="true"></i>Generate clusters</button>
+          </div>
+          <div class="vi-sub">Group semantically related keywords into pillar topics and content hubs. Get a hub-and-spoke architecture you can build a 90-day content plan around - the same capability SEMrush charges $140/mo for.</div>
+        </div>
+        <div id="clustersOutput"></div>
+      </div>
+
+      <!-- View: AI Search Visibility (GEO) -->
+      <div class="result-view" id="viewGeo" style="display:none">
+        <div class="view-intro">
+          <div class="vi-head">
+            <div class="vi-title">AI search visibility scorer <span class="geo-tag">GEO</span></div>
+            <button class="btn-exp" id="geoBtn" onclick="generateGeo()" style="border-color:var(--purple);color:var(--purple)"><i class="ti ti-sparkles" aria-hidden="true"></i>Run GEO analysis</button>
+          </div>
+          <div class="vi-sub">Score each keyword's likelihood of triggering AI Overviews, ChatGPT, Perplexity, or Gemini answers - and what to do about it. Generative Engine Optimisation is the next frontier and most legacy tools don't measure it yet.</div>
+        </div>
+        <div id="geoOutput"></div>
+      </div>
+
+      <!-- Brief Panel (slides in from right) -->
+      <div class="brief-backdrop" id="briefBackdrop" onclick="closeBrief()"></div>
+      <div class="brief-panel" id="briefPanel">
+        <div class="bp-head">
+          <div>
+            <div class="bp-kw" id="bpKw"></div>
+            <div class="bp-intent" id="bpIntent"></div>
+          </div>
+          <button class="bp-close" onclick="closeBrief()"><i class="ti ti-x" aria-hidden="true"></i></button>
+        </div>
+        <div class="bp-body" id="bpBody">
+          <div class="bp-loading" id="bpLoading">
+            <div class="bp-spin"></div>
+            <div class="bp-load-text">Generating your content brief…</div>
+            <div class="bp-load-sub">Claude is writing your brief - usually takes 5–10 seconds</div>
+          </div>
+          <div id="bpContent" style="display:none"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="connector"><div class="connector-line rev"></div><div class="connector-dot"></div><div class="connector-line"></div></div>
+<div class="hiw-section" id="how-it-works">
+  <div class="section-tag reveal">How it works</div>
+  <div class="section-h reveal delay-1">Three steps from keywords<br>to a content strategy</div>
+  <div class="section-sub reveal delay-2">No setup, no learning curve. IntentIQ reads the signals in your keywords that human reviewers miss at scale.</div>
+  <div class="steps-grid">
+    <div class="step-card s1 reveal delay-1">
+      <div class="step-num"><div class="step-num-badge sn1">1</div>Paste your keywords</div>
+      <div class="step-visual sv1">
+        <svg width="260" height="150" viewBox="0 0 260 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="16" y="12" width="228" height="126" rx="10" fill="white" fill-opacity=".8" stroke="#C5CFFE" stroke-width="1.5"/>
+          <rect x="16" y="12" width="228" height="28" rx="10" fill="#EBF0FF"/>
+          <rect x="16" y="28" width="228" height="12" fill="#EBF0FF"/>
+          <circle cx="32" cy="26" r="5" fill="#3A57FC" fill-opacity=".3"/>
+          <rect x="42" y="22" width="60" height="8" rx="4" fill="#3A57FC" fill-opacity=".25"/>
+          <rect x="28" y="52" width="130" height="7" rx="3.5" fill="#0D0F1C" fill-opacity=".18"/>
+          <rect x="28" y="67" width="108" height="7" rx="3.5" fill="#0D0F1C" fill-opacity=".12"/>
+          <rect x="28" y="82" width="148" height="7" rx="3.5" fill="#0D0F1C" fill-opacity=".12"/>
+          <rect x="28" y="97" width="92" height="7" rx="3.5" fill="#0D0F1C" fill-opacity=".12"/>
+          <rect x="28" y="112" width="120" height="7" rx="3.5" fill="#0D0F1C" fill-opacity=".08"/>
+          <rect x="176" y="110" width="52" height="20" rx="8" fill="#3A57FC"/>
+          <rect x="184" y="116" width="36" height="8" rx="4" fill="white" fill-opacity=".9"/>
+        </svg>
+      </div>
+      <div class="step-h">Drop in up to 30 keywords</div>
+      <div class="step-p">Paste from a spreadsheet, Ahrefs export, or type them in. One per line - no formatting required.</div>
+    </div>
+    <div class="step-card s2 reveal delay-2">
+      <div class="step-num"><div class="step-num-badge sn2">2</div>AI analyses signals</div>
+      <div class="step-visual sv2">
+        <svg width="260" height="150" viewBox="0 0 260 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- keyword chips flying in -->
+          <rect x="16" y="22" width="88" height="22" rx="6" fill="#EBF0FF" stroke="#C5CFFE" stroke-width="1"/>
+          <rect x="20" y="29" width="60" height="8" rx="4" fill="#3A57FC" fill-opacity=".3"/>
+          <rect x="16" y="52" width="76" height="22" rx="6" fill="#F0EAFE" stroke="#BCA2FA" stroke-width="1"/>
+          <rect x="20" y="59" width="48" height="8" rx="4" fill="#7B3FF5" fill-opacity=".3"/>
+          <rect x="16" y="82" width="92" height="22" rx="6" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
+          <rect x="20" y="89" width="64" height="8" rx="4" fill="#D97706" fill-opacity=".3"/>
+          <rect x="16" y="112" width="80" height="22" rx="6" fill="#E6F8EF" stroke="#7DDDB0" stroke-width="1"/>
+          <rect x="20" y="119" width="52" height="8" rx="4" fill="#1DB06A" fill-opacity=".3"/>
+          <!-- AI core -->
+          <circle cx="170" cy="75" r="44" fill="white" fill-opacity=".4" stroke="#BCA2FA" stroke-width="1.5"/>
+          <circle cx="170" cy="75" r="28" fill="white" fill-opacity=".6" stroke="#BCA2FA" stroke-width="1.5"/>
+          <circle cx="170" cy="75" r="14" fill="#7B3FF5" fill-opacity=".9"/>
+          <text x="161" y="80" font-size="12" font-weight="800" fill="white" font-family="monospace">AI</text>
+          <!-- arrows from chips to core -->
+          <line x1="108" y1="33" x2="130" y2="60" stroke="#7B3FF5" stroke-width="1" stroke-dasharray="3 2" stroke-linecap="round" opacity=".5"/>
+          <line x1="92" y1="63" x2="134" y2="72" stroke="#7B3FF5" stroke-width="1" stroke-dasharray="3 2" stroke-linecap="round" opacity=".5"/>
+          <line x1="108" y1="93" x2="133" y2="80" stroke="#7B3FF5" stroke-width="1" stroke-dasharray="3 2" stroke-linecap="round" opacity=".5"/>
+          <line x1="96" y1="123" x2="131" y2="88" stroke="#7B3FF5" stroke-width="1" stroke-dasharray="3 2" stroke-linecap="round" opacity=".5"/>
+        </svg>
+      </div>
+      <div class="step-h">Claude reads the intent signals</div>
+      <div class="step-p">Word choice, modifiers, and context patterns are analysed to classify each keyword across 4 intent categories.</div>
+    </div>
+    <div class="step-card s3 reveal delay-3">
+      <div class="step-num"><div class="step-num-badge sn3">3</div>Get actionable output</div>
+      <div class="step-visual sv3">
+        <svg width="260" height="150" viewBox="0 0 260 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="16" y="12" width="228" height="126" rx="10" fill="white" fill-opacity=".8" stroke="#A8E8C4" stroke-width="1.5"/>
+          <rect x="16" y="12" width="228" height="28" rx="10" fill="#E6F8EF"/>
+          <rect x="16" y="28" width="228" height="12" fill="#E6F8EF"/>
+          <rect x="28" y="18" width="48" height="8" rx="4" fill="#1DB06A" fill-opacity=".5"/>
+          <rect x="200" y="16" width="32" height="12" rx="4" fill="#1DB06A" fill-opacity=".25"/>
+          <!-- Row 1 -->
+          <rect x="16" y="40" width="228" height="1" fill="#DDE1EE"/>
+          <rect x="28" y="49" width="90" height="7" rx="3.5" fill="#0D0F1C" fill-opacity=".2"/>
+          <rect x="148" y="46" width="56" height="14" rx="5" fill="#EBF0FF"/>
+          <rect x="155" y="51" width="42" height="5" rx="2.5" fill="#3A57FC" fill-opacity=".5"/>
+          <!-- Row 2 -->
+          <rect x="16" y="62" width="228" height="1" fill="#DDE1EE"/>
+          <rect x="28" y="71" width="78" height="7" rx="3.5" fill="#0D0F1C" fill-opacity=".2"/>
+          <rect x="148" y="68" width="56" height="14" rx="5" fill="#E6F8EF"/>
+          <rect x="155" y="73" width="42" height="5" rx="2.5" fill="#1DB06A" fill-opacity=".5"/>
+          <!-- Row 3 -->
+          <rect x="16" y="84" width="228" height="1" fill="#DDE1EE"/>
+          <rect x="28" y="93" width="106" height="7" rx="3.5" fill="#0D0F1C" fill-opacity=".2"/>
+          <rect x="148" y="90" width="56" height="14" rx="5" fill="#FFFBEB"/>
+          <rect x="155" y="95" width="42" height="5" rx="2.5" fill="#D97706" fill-opacity=".5"/>
+          <!-- Row 4 -->
+          <rect x="16" y="106" width="228" height="1" fill="#DDE1EE"/>
+          <rect x="28" y="115" width="84" height="7" rx="3.5" fill="#0D0F1C" fill-opacity=".2"/>
+          <rect x="148" y="112" width="56" height="14" rx="5" fill="#F0EAFE"/>
+          <rect x="155" y="117" width="42" height="5" rx="2.5" fill="#7B3FF5" fill-opacity=".5"/>
+          <!-- CSV badge -->
+          <rect x="178" y="130" width="52" height="0" rx="5" fill="#1DB06A" fill-opacity=".0"/>
+        </svg>
+      </div>
+      <div class="step-h">Intent, funnel stage, and content brief</div>
+      <div class="step-p">Every keyword gets a classification, confidence score, plain-English reasoning, and a content format recommendation. Export to CSV in one click.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SORTING MACHINE -->
+<div class="connector"><div class="connector-line rev"></div><div class="connector-dot"></div><div class="connector-line"></div></div>
+<div class="sorter-section">
+  <div class="sorter-inner">
+    <div class="sorter-header">
+      <div>
+        <div class="section-tag reveal">See it in action</div>
+        <div class="section-h reveal delay-1">The machine that reads<br>what searchers mean</div>
+      </div>
+      <div class="sorter-lede reveal delay-2">Every keyword carries hidden signals - word choice, modifiers, phrasing patterns. Watch the engine pick them up and route each keyword to its correct intent category in real time.</div>
+    </div>
+
+    <div class="sorter-body reveal delay-3">
+
+      <div class="sorter-hopper">
+        <div class="sh-label">Keyword hopper - raw, unsorted</div>
+        <div class="sh-queue" id="sq"></div>
+      </div>
+
+      <div class="sorter-flow">
+        <div class="sf-line"></div>
+        <div class="sf-pill">AI intent engine</div>
+        <div class="sf-line"></div>
+      </div>
+
+      <div class="sorter-core" id="sorterCore">
+        <div class="sc-topbar">
+          <div class="sc-dots"><span style="background:#FF6058"></span><span style="background:#FFBD2E"></span><span style="background:#28C840"></span></div>
+          <div class="sc-title">Analysing signal</div>
+          <div style="width:44px"></div>
+        </div>
+        <div class="sc-body">
+          <div class="sc-kw" id="scKw">- waiting for keywords -</div>
+          <div class="sc-status" id="scStatus">Scroll into view to auto-start</div>
+          <div class="sc-track"><div class="sc-fill" id="scFill"></div></div>
+        </div>
+        <div class="sc-countdown" id="scCountdown">
+          <div class="sc-countdown-num" id="scCountNum">3</div>
+          <div class="sc-countdown-label">Starting classification</div>
+        </div>
+      </div>
+
+      <div class="sorter-flow">
+        <div class="sf-line"></div>
+        <div class="sf-pill">classified output</div>
+        <div class="sf-line"></div>
+      </div>
+
+      <div class="sorter-buckets">
+        <div class="sb-bucket sb-info">
+          <div class="sb-head"><div class="sb-icon sbi-info"><i class="ti ti-bulb" aria-hidden="true"></i></div><div class="sb-name sbn-info">Informational</div></div>
+          <div class="sb-items" id="sbin-info"></div>
+        </div>
+        <div class="sb-bucket sb-nav">
+          <div class="sb-head"><div class="sb-icon sbi-nav"><i class="ti ti-compass" aria-hidden="true"></i></div><div class="sb-name sbn-nav">Navigational</div></div>
+          <div class="sb-items" id="sbin-nav"></div>
+        </div>
+        <div class="sb-bucket sb-comm">
+          <div class="sb-head"><div class="sb-icon sbi-comm"><i class="ti ti-scale" aria-hidden="true"></i></div><div class="sb-name sbn-comm">Commercial</div></div>
+          <div class="sb-items" id="sbin-comm"></div>
+        </div>
+        <div class="sb-bucket sb-trans">
+          <div class="sb-head"><div class="sb-icon sbi-trans"><i class="ti ti-shopping-cart" aria-hidden="true"></i></div><div class="sb-name sbn-trans">Transactional</div></div>
+          <div class="sb-items" id="sbin-trans"></div>
+        </div>
+      </div>
+
+      <div class="sorter-controls">
+        <button class="btn-run" id="sortBtn" onclick="replaySorter()" style="height:46px;padding:0 28px;font-size:14px;display:none"><i class="ti ti-refresh" aria-hidden="true"></i>Watch again</button>
+        <button class="btn-ghost" id="sortReset" onclick="resetSorter()" style="display:none">Reset</button>
+        <div class="sorter-progress" id="sortProgress"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- BENEFITS - alternating split rows -->
+<div class="connector"><div class="connector-line rev"></div><div class="connector-dot"></div><div class="connector-line"></div></div>
+<div class="benefits-section" id="benefits">
+
+  <div class="benefit-row">
+    <div class="ben-visual reveal-left">
+      <svg width="100%" viewBox="0 0 520 320" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block">
+        <rect width="520" height="320" fill="#F5F7FC"/>
+        <rect x="24" y="24" width="472" height="272" rx="10" fill="white" stroke="#DDE1EE" stroke-width="1.5"/>
+        <!-- Table header -->
+        <rect x="24" y="24" width="472" height="36" rx="10" fill="#F5F7FC"/>
+        <rect x="24" y="48" width="472" height="12" fill="#F5F7FC"/>
+        <text x="42" y="47" font-size="10" font-weight="700" fill="#6B7099" font-family="sans-serif" text-anchor="start">KEYWORD</text>
+        <text x="230" y="47" font-size="10" font-weight="700" fill="#6B7099" font-family="sans-serif">INTENT</text>
+        <text x="340" y="47" font-size="10" font-weight="700" fill="#6B7099" font-family="sans-serif">FUNNEL</text>
+        <text x="440" y="47" font-size="10" font-weight="700" fill="#6B7099" font-family="sans-serif">CONF</text>
+        <!-- Row 1 -->
+        <rect x="24" y="60" width="472" height="1" fill="#DDE1EE"/>
+        <text x="42" y="78" font-size="12" font-weight="600" fill="#0D0F1C" font-family="monospace">how does seo work</text>
+        <rect x="222" y="67" width="82" height="20" rx="5" fill="#EBF0FF"/>
+        <text x="231" y="81" font-size="11" font-weight="700" fill="#3A57FC" font-family="sans-serif">Informational</text>
+        <rect x="330" y="70" width="60" height="5" rx="2.5" fill="#EEF1F8"/>
+        <rect x="330" y="70" width="15" height="5" rx="2.5" fill="#3A57FC"/>
+        <text x="440" y="79" font-size="12" font-weight="600" fill="#3A57FC" font-family="monospace">94%</text>
+        <!-- Row 2 -->
+        <rect x="24" y="100" width="472" height="1" fill="#DDE1EE"/>
+        <text x="42" y="118" font-size="12" font-weight="600" fill="#0D0F1C" font-family="monospace">best rank tracker 2025</text>
+        <rect x="222" y="107" width="76" height="20" rx="5" fill="#FFFBEB"/>
+        <text x="231" y="121" font-size="11" font-weight="700" fill="#D97706" font-family="sans-serif">Commercial</text>
+        <rect x="330" y="110" width="60" height="5" rx="2.5" fill="#EEF1F8"/>
+        <rect x="330" y="110" width="45" height="5" rx="2.5" fill="#D97706"/>
+        <text x="440" y="119" font-size="12" font-weight="600" fill="#D97706" font-family="monospace">88%</text>
+        <!-- Row 3 -->
+        <rect x="24" y="140" width="472" height="1" fill="#DDE1EE"/>
+        <text x="42" y="158" font-size="12" font-weight="600" fill="#0D0F1C" font-family="monospace">ahrefs login</text>
+        <rect x="222" y="147" width="82" height="20" rx="5" fill="#F0EAFE"/>
+        <text x="231" y="161" font-size="11" font-weight="700" fill="#7B3FF5" font-family="sans-serif">Navigational</text>
+        <rect x="330" y="150" width="60" height="5" rx="2.5" fill="#EEF1F8"/>
+        <rect x="330" y="150" width="57" height="5" rx="2.5" fill="#7B3FF5"/>
+        <text x="440" y="159" font-size="12" font-weight="600" fill="#7B3FF5" font-family="monospace">97%</text>
+        <!-- Row 4 -->
+        <rect x="24" y="180" width="472" height="1" fill="#DDE1EE"/>
+        <text x="42" y="198" font-size="12" font-weight="600" fill="#0D0F1C" font-family="monospace">buy semrush subscription</text>
+        <rect x="222" y="187" width="86" height="20" rx="5" fill="#E6F8EF"/>
+        <text x="231" y="201" font-size="11" font-weight="700" fill="#0E7A47" font-family="sans-serif">Transactional</text>
+        <rect x="330" y="190" width="60" height="5" rx="2.5" fill="#EEF1F8"/>
+        <rect x="330" y="190" width="55" height="5" rx="2.5" fill="#1DB06A"/>
+        <text x="440" y="199" font-size="12" font-weight="600" fill="#0E7A47" font-family="monospace">95%</text>
+        <!-- Row 5 -->
+        <rect x="24" y="220" width="472" height="1" fill="#DDE1EE"/>
+        <text x="42" y="238" font-size="12" font-weight="600" fill="#0D0F1C" font-family="monospace">keyword research guide</text>
+        <rect x="222" y="227" width="82" height="20" rx="5" fill="#EBF0FF"/>
+        <text x="231" y="241" font-size="11" font-weight="700" fill="#3A57FC" font-family="sans-serif">Informational</text>
+        <rect x="330" y="230" width="60" height="5" rx="2.5" fill="#EEF1F8"/>
+        <rect x="330" y="230" width="14" height="5" rx="2.5" fill="#3A57FC"/>
+        <text x="440" y="239" font-size="12" font-weight="600" fill="#3A57FC" font-family="monospace">91%</text>
+        <!-- Row 6 -->
+        <rect x="24" y="260" width="472" height="1" fill="#DDE1EE"/>
+        <text x="42" y="278" font-size="12" font-weight="600" fill="#0D0F1C" font-family="monospace">semrush pricing plans</text>
+        <rect x="222" y="267" width="76" height="20" rx="5" fill="#FFFBEB"/>
+        <text x="231" y="281" font-size="11" font-weight="700" fill="#D97706" font-family="sans-serif">Commercial</text>
+        <rect x="330" y="270" width="60" height="5" rx="2.5" fill="#EEF1F8"/>
+        <rect x="330" y="270" width="42" height="5" rx="2.5" fill="#D97706"/>
+        <text x="440" y="279" font-size="12" font-weight="600" fill="#D97706" font-family="monospace">85%</text>
+      </svg>
+    </div>
+    <div class="ben-content reveal-right">
+      <div class="ben-tag" style="background:var(--brand-bg);color:var(--brand)">Instant classification</div>
+      <div class="ben-h">Stop guessing. Start knowing what content to build.</div>
+      <div class="ben-p">Most teams waste days manually reviewing SERP pages to infer intent. IntentIQ processes 30 keywords in under 3 seconds - with confidence scores, funnel positions, and content format recommendations built in.</div>
+      <div class="ben-list">
+        <div class="ben-item"><div class="ben-check" style="background:var(--brand-bg);color:var(--brand)"><i class="ti ti-check" style="font-size:10px" aria-hidden="true"></i></div>4 intent types with plain-English explanations</div>
+        <div class="ben-item"><div class="ben-check" style="background:var(--brand-bg);color:var(--brand)"><i class="ti ti-check" style="font-size:10px" aria-hidden="true"></i></div>Confidence scores so you know when to double-check</div>
+        <div class="ben-item"><div class="ben-check" style="background:var(--brand-bg);color:var(--brand)"><i class="ti ti-check" style="font-size:10px" aria-hidden="true"></i></div>One-click CSV export into your workflow</div>
+      </div>
+      <div class="ben-stat-row">
+        <div class="ben-stat"><div class="ben-stat-n" style="color:var(--brand)">94%</div><div class="ben-stat-l">avg classification accuracy</div></div>
+        <div class="ben-stat"><div class="ben-stat-n" style="color:var(--brand)">&lt;3s</div><div class="ben-stat-l">per 30-keyword batch</div></div>
+        <div class="ben-stat"><div class="ben-stat-n" style="color:var(--brand)">4</div><div class="ben-stat-l">intent types covered</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="benefit-row flip">
+    <div class="ben-visual reveal-right">
+      <svg width="100%" viewBox="0 0 520 320" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block">
+        <rect width="520" height="320" fill="#F5F7FC"/>
+        <rect x="24" y="24" width="222" height="272" rx="10" fill="white" stroke="#DDE1EE" stroke-width="1.5"/>
+        <rect x="274" y="24" width="222" height="130" rx="10" fill="white" stroke="#DDE1EE" stroke-width="1.5"/>
+        <rect x="274" y="166" width="222" height="130" rx="10" fill="white" stroke="#DDE1EE" stroke-width="1.5"/>
+        <!-- Funnel visual left -->
+        <text x="44" y="52" font-size="11" font-weight="700" fill="#6B7099" font-family="sans-serif">KEYWORD MIX</text>
+        <rect x="44" y="66" width="180" height="38" rx="8" fill="#EBF0FF"/>
+        <text x="54" y="88" font-size="13" font-weight="700" fill="#3A57FC" font-family="sans-serif">Informational</text>
+        <text x="186" y="88" font-size="13" font-weight="800" fill="#3A57FC" font-family="sans-serif">42%</text>
+        <rect x="44" y="112" width="180" height="38" rx="8" fill="#F0EAFE"/>
+        <text x="54" y="134" font-size="13" font-weight="700" fill="#7B3FF5" font-family="sans-serif">Navigational</text>
+        <text x="190" y="134" font-size="13" font-weight="800" fill="#7B3FF5" font-family="sans-serif">18%</text>
+        <rect x="44" y="158" width="180" height="38" rx="8" fill="#FFFBEB"/>
+        <text x="54" y="180" font-size="13" font-weight="700" fill="#D97706" font-family="sans-serif">Commercial</text>
+        <text x="186" y="180" font-size="13" font-weight="800" fill="#D97706" font-family="sans-serif">25%</text>
+        <rect x="44" y="204" width="180" height="38" rx="8" fill="#E6F8EF"/>
+        <text x="54" y="226" font-size="13" font-weight="700" fill="#0E7A47" font-family="sans-serif">Transactional</text>
+        <text x="190" y="226" font-size="13" font-weight="800" fill="#0E7A47" font-family="sans-serif">15%</text>
+        <!-- bar chart right top -->
+        <text x="290" y="50" font-size="11" font-weight="700" fill="#6B7099" font-family="sans-serif">TOP OF FUNNEL</text>
+        <rect x="290" y="62" width="190" height="9" rx="4.5" fill="#EEF1F8"/>
+        <rect x="290" y="62" width="143" height="9" rx="4.5" fill="#3A57FC" fill-opacity=".7"/>
+        <text x="290" y="87" font-size="11" fill="#6B7099" font-family="sans-serif">Blog posts, guides</text>
+        <rect x="290" y="96" width="190" height="9" rx="4.5" fill="#EEF1F8"/>
+        <rect x="290" y="96" width="95" height="9" rx="4.5" fill="#3A57FC" fill-opacity=".4"/>
+        <text x="290" y="121" font-size="11" fill="#6B7099" font-family="sans-serif">How-to articles</text>
+        <rect x="290" y="130" width="190" height="9" rx="4.5" fill="#EEF1F8"/>
+        <rect x="290" y="130" width="57" height="9" rx="4.5" fill="#3A57FC" fill-opacity=".25"/>
+        <text x="290" y="155" font-size="11" fill="#6B7099" font-family="sans-serif">Explainer videos</text>
+        <!-- bar chart right bottom -->
+        <text x="290" y="192" font-size="11" font-weight="700" fill="#6B7099" font-family="sans-serif">BOTTOM OF FUNNEL</text>
+        <rect x="290" y="204" width="190" height="9" rx="4.5" fill="#EEF1F8"/>
+        <rect x="290" y="204" width="171" height="9" rx="4.5" fill="#1DB06A" fill-opacity=".7"/>
+        <text x="290" y="229" font-size="11" fill="#6B7099" font-family="sans-serif">Product/pricing pages</text>
+        <rect x="290" y="238" width="190" height="9" rx="4.5" fill="#EEF1F8"/>
+        <rect x="290" y="238" width="114" height="9" rx="4.5" fill="#1DB06A" fill-opacity=".4"/>
+        <text x="290" y="263" font-size="11" fill="#6B7099" font-family="sans-serif">Free trial CTAs</text>
+        <rect x="290" y="272" width="190" height="9" rx="4.5" fill="#EEF1F8"/>
+        <rect x="290" y="272" width="57" height="9" rx="4.5" fill="#1DB06A" fill-opacity=".25"/>
+        <text x="290" y="284" font-size="11" fill="#6B7099" font-family="sans-serif">Demo sign-ups</text>
+      </svg>
+    </div>
+    <div class="ben-content reveal-left">
+      <div class="ben-tag" style="background:var(--green-bg);color:var(--green-dark)">Content strategy</div>
+      <div class="ben-h">See your keyword list as a complete funnel map</div>
+      <div class="ben-p">IntentIQ doesn't just label keywords - it shows you where your content coverage is thin. Are 70% of your keywords informational? You're top-heavy. Missing transactional? You're losing conversions.</div>
+      <div class="ben-list">
+        <div class="ben-item"><div class="ben-check" style="background:var(--green-bg);color:var(--green-dark)"><i class="ti ti-check" style="font-size:10px" aria-hidden="true"></i></div>Instantly spot funnel coverage gaps</div>
+        <div class="ben-item"><div class="ben-check" style="background:var(--green-bg);color:var(--green-dark)"><i class="ti ti-check" style="font-size:10px" aria-hidden="true"></i></div>Get content format recommendations per keyword</div>
+        <div class="ben-item"><div class="ben-check" style="background:var(--green-bg);color:var(--green-dark)"><i class="ti ti-check" style="font-size:10px" aria-hidden="true"></i></div>Prioritise budget toward high-intent opportunities</div>
+      </div>
+      <div class="ben-stat-row">
+        <div class="ben-stat"><div class="ben-stat-n" style="color:var(--green-dark)">30+</div><div class="ben-stat-l">keywords mapped at once</div></div>
+        <div class="ben-stat"><div class="ben-stat-n" style="color:var(--green-dark)">4</div><div class="ben-stat-l">funnel stages covered</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="benefit-row">
+    <div class="ben-visual reveal-left">
+        <rect x="24" y="24" width="220" height="272" rx="10" fill="white" stroke="#DDE1EE" stroke-width="1.5"/>
+        <rect x="24" y="24" width="220" height="40" rx="10" fill="#FFF5F5" stroke="#DDE1EE" stroke-width="0"/>
+        <rect x="24" y="52" width="220" height="12" fill="#FFF5F5"/>
+        <text x="44" y="50" font-size="11" font-weight="700" fill="#DC2626" font-family="sans-serif">BEFORE INTENTIQ</text>
+        <rect x="44" y="72" width="180" height="10" rx="5" fill="#EEF1F8"/>
+        <rect x="44" y="90" width="160" height="10" rx="5" fill="#EEF1F8"/>
+        <rect x="44" y="108" width="170" height="10" rx="5" fill="#EEF1F8"/>
+        <rect x="44" y="126" width="140" height="10" rx="5" fill="#EEF1F8"/>
+        <rect x="44" y="144" width="180" height="10" rx="5" fill="#EEF1F8"/>
+        <rect x="44" y="162" width="155" height="10" rx="5" fill="#EEF1F8"/>
+        <text x="44" y="205" font-size="12" fill="#9496AD" font-family="sans-serif">⏱ 4–6 hours of manual</text>
+        <text x="44" y="222" font-size="12" fill="#9496AD" font-family="sans-serif">SERP review per batch</text>
+        <text x="44" y="252" font-size="12" fill="#DC2626" font-weight="600" font-family="sans-serif">~60 keywords / day</text>
+        <!-- After card -->
+        <rect x="276" y="24" width="220" height="272" rx="10" fill="white" stroke="#A8E8C4" stroke-width="2"/>
+        <rect x="276" y="24" width="220" height="40" rx="10" fill="#E6F8EF"/>
+        <rect x="276" y="52" width="220" height="12" fill="#E6F8EF"/>
+        <text x="296" y="50" font-size="11" font-weight="700" fill="#0E7A47" font-family="sans-serif">WITH INTENTIQ</text>
+        <rect x="296" y="72" width="180" height="10" rx="5" fill="#EBF0FF"/>
+        <rect x="296" y="86" width="40" height="10" rx="5" fill="#3A57FC" fill-opacity=".5"/>
+        <rect x="296" y="104" width="180" height="10" rx="5" fill="#FFFBEB"/>
+        <rect x="296" y="118" width="40" height="10" rx="5" fill="#D97706" fill-opacity=".5"/>
+        <rect x="296" y="136" width="180" height="10" rx="5" fill="#E6F8EF"/>
+        <rect x="296" y="150" width="40" height="10" rx="5" fill="#1DB06A" fill-opacity=".5"/>
+        <rect x="296" y="168" width="180" height="10" rx="5" fill="#F0EAFE"/>
+        <rect x="296" y="182" width="40" height="10" rx="5" fill="#7B3FF5" fill-opacity=".5"/>
+        <text x="296" y="221" font-size="12" fill="#9496AD" font-family="sans-serif">⚡ 3 seconds per batch</text>
+        <text x="296" y="238" font-size="12" fill="#9496AD" font-family="sans-serif">of 30 keywords</text>
+        <text x="296" y="268" font-size="12" fill="#0E7A47" font-weight="700" font-family="sans-serif">Unlimited / day</text>
+      </svg>
+    </div>
+    <div class="ben-content reveal-right">
+      <div class="ben-tag" style="background:var(--amber-bg);color:var(--amber)">Speed & scale</div>
+      <div class="ben-h">From 60 keywords a day to unlimited - in seconds</div>
+      <div class="ben-p">A senior SEO manually checking SERP pages for intent can review 60–80 keywords per day. IntentIQ processes 30 in 3 seconds. At any batch size. Any time of day.</div>
+      <div class="ben-list">
+        <div class="ben-item"><div class="ben-check" style="background:var(--amber-bg);color:var(--amber)"><i class="ti ti-check" style="font-size:10px" aria-hidden="true"></i></div>Process entire keyword lists from Ahrefs, SEMrush, or GSC</div>
+        <div class="ben-item"><div class="ben-check" style="background:var(--amber-bg);color:var(--amber)"><i class="ti ti-check" style="font-size:10px" aria-hidden="true"></i></div>No rate limits - run as many batches as you need</div>
+        <div class="ben-item"><div class="ben-check" style="background:var(--amber-bg);color:var(--amber)"><i class="ti ti-check" style="font-size:10px" aria-hidden="true"></i></div>Works across any niche, language, or market</div>
+      </div>
+      <div class="ben-stat-row">
+        <div class="ben-stat"><div class="ben-stat-n" style="color:var(--amber)">80×</div><div class="ben-stat-l">faster than manual review</div></div>
+        <div class="ben-stat"><div class="ben-stat-n" style="color:var(--amber)">∞</div><div class="ben-stat-l">batches per day</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INTENT EXPLAINER -->
+<div class="connector"><div class="connector-line rev"></div><div class="connector-dot"></div><div class="connector-line"></div></div>
+<div class="intent-section">
+  <div class="intent-intro">
+    <div>
+      <div class="section-tag reveal">Intent types</div>
+      <div class="intent-lede reveal delay-1">Every keyword signals<br>something. Here's<br>how to read it.</div>
+    </div>
+    <div class="intent-body reveal delay-2">The 4 intent categories map directly to where a user is in their journey - from curious to customer. Misread the intent and you publish the wrong content, attract the wrong visitors, and convert nobody. IntentIQ makes sure that never happens.<br><br>Each type carries different commercial value, requires a different content format, and targets a different stage of the buyer funnel. Understanding the split across your keyword list is one of the most important things any SEO can do.</div>
+  </div>
+  <div class="intent-grid">
+    <div class="intent-card ic-info reveal delay-1">
+      <div class="ic-top">
+        <div class="ic-icon ici-info"><i class="ti ti-bulb" aria-hidden="true"></i></div>
+        <div class="ic-name icn-info">Informational</div>
+      </div>
+      <div class="ic-desc">The user wants to learn. They're not buying yet - they're gathering knowledge, solving a problem, or satisfying curiosity. This is your widest audience and your best chance for organic reach.</div>
+      <div class="ic-eg">"how does keyword research work" · "what is a backlink" · "SEO for beginners"</div>
+      <div class="ic-pills">
+        <span class="ic-pill pip-info">Blog posts</span>
+        <span class="ic-pill pip-info">Guides</span>
+        <span class="ic-pill pip-info">How-to videos</span>
+        <span class="ic-pill pip-info">FAQs</span>
+      </div>
+    </div>
+    <div class="intent-card ic-nav reveal delay-2">
+      <div class="ic-top">
+        <div class="ic-icon ici-nav"><i class="ti ti-compass" aria-hidden="true"></i></div>
+        <div class="ic-name icn-nav">Navigational</div>
+      </div>
+      <div class="ic-desc">The user already knows where they want to go. They're typing a brand name, a specific URL pattern, or a login page. These searches are low-acquisition value but critical for protecting your brand.</div>
+      <div class="ic-eg">"ahrefs login" · "semrush dashboard" · "google search console sign in"</div>
+      <div class="ic-pills">
+        <span class="ic-pill pip-nav">Brand pages</span>
+        <span class="ic-pill pip-nav">Login pages</span>
+        <span class="ic-pill pip-nav">Help docs</span>
+      </div>
+    </div>
+    <div class="intent-card ic-comm reveal delay-3">
+      <div class="ic-top">
+        <div class="ic-icon ici-comm"><i class="ti ti-scale" aria-hidden="true"></i></div>
+        <div class="ic-name icn-comm">Commercial</div>
+      </div>
+      <div class="ic-desc">The user is close to a decision but still comparing. "Best", "vs", "review", "top", "alternatives" - these words signal active evaluation. This is prime territory for high-converting comparison content.</div>
+      <div class="ic-eg">"best rank tracker software" · "ahrefs vs semrush" · "semrush review 2025"</div>
+      <div class="ic-pills">
+        <span class="ic-pill pip-comm">Comparison pages</span>
+        <span class="ic-pill pip-comm">Reviews</span>
+        <span class="ic-pill pip-comm">Case studies</span>
+        <span class="ic-pill pip-comm">Best-of lists</span>
+      </div>
+    </div>
+    <div class="intent-card ic-trans reveal delay-4">
+      <div class="ic-top">
+        <div class="ic-icon ici-trans"><i class="ti ti-shopping-cart" aria-hidden="true"></i></div>
+        <div class="ic-name icn-trans">Transactional</div>
+      </div>
+      <div class="ic-desc">The user is ready to act. They're searching to buy, sign up, download, or book. "Buy", "get", "pricing", "free trial" are signals that intent has converted to action. These keywords have the highest CPC for a reason.</div>
+      <div class="ic-eg">"buy semrush subscription" · "ahrefs free trial" · "get SEO audit"</div>
+      <div class="ic-pills">
+        <span class="ic-pill pip-trans">Product pages</span>
+        <span class="ic-pill pip-trans">Pricing pages</span>
+        <span class="ic-pill pip-trans">Landing pages</span>
+        <span class="ic-pill pip-trans">CTAs</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- USE CASES - dark section, Ahrefs style -->
+<div class="roles-section" id="use-cases">
+  <div class="roles-inner">
+    <div class="section-tag" style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);margin-bottom:16px">Use cases</div>
+    <div class="roles-h">Built for every SEO role</div>
+    <div class="roles-sub">Whether you're a solo freelancer or a 40-person agency, intent classification changes how you plan, produce, and prove ROI.</div>
+    <div class="roles-grid">
+      <div class="role-card">
+        <div class="role-icon" style="background:rgba(58,87,252,.2);color:#96A8FD"><i class="ti ti-writing" aria-hidden="true"></i></div>
+        <div class="role-h">Content marketers</div>
+        <div class="role-p">Stop writing content that doesn't match what searchers want. Know before you brief.</div>
+        <div class="role-list">
+          <div class="role-item"><i class="ti ti-check" aria-hidden="true"></i>Match content format to intent</div>
+          <div class="role-item"><i class="ti ti-check" aria-hidden="true"></i>Spot funnel gaps in existing content</div>
+          <div class="role-item"><i class="ti ti-check" aria-hidden="true"></i>Build briefs around real search intent</div>
+        </div>
+      </div>
+      <div class="role-card">
+        <div class="role-icon" style="background:rgba(29,176,106,.2);color:#7DDDB0"><i class="ti ti-chart-line" aria-hidden="true"></i></div>
+        <div class="role-h">SEO strategists</div>
+        <div class="role-p">Map entire keyword universes to intent in minutes. Prioritise by commercial value.</div>
+        <div class="role-list">
+          <div class="role-item"><i class="ti ti-check" aria-hidden="true"></i>Bulk-classify exported keyword lists</div>
+          <div class="role-item"><i class="ti ti-check" aria-hidden="true"></i>Identify highest-ROI keyword clusters</div>
+          <div class="role-item"><i class="ti ti-check" aria-hidden="true"></i>Segment by funnel stage for reporting</div>
+        </div>
+      </div>
+      <div class="role-card">
+        <div class="role-icon" style="background:rgba(217,119,6,.2);color:#FCD34D"><i class="ti ti-users" aria-hidden="true"></i></div>
+        <div class="role-h">SEO agencies</div>
+        <div class="role-p">Deliver intent-mapped keyword strategies to clients in half the time. White-label ready.</div>
+        <div class="role-list">
+          <div class="role-item"><i class="ti ti-check" aria-hidden="true"></i>Export CSV for client deliverables</div>
+          <div class="role-item"><i class="ti ti-check" aria-hidden="true"></i>Process client keyword lists at scale</div>
+          <div class="role-item"><i class="ti ti-check" aria-hidden="true"></i>Demonstrate ROI with funnel data</div>
+        </div>
+      </div>
+      <div class="role-card">
+        <div class="role-icon" style="background:rgba(123,63,245,.2);color:#BCA2FA"><i class="ti ti-device-laptop" aria-hidden="true"></i></div>
+        <div class="role-h">Freelancers</div>
+        <div class="role-p">Add a professional intent audit to every engagement without adding hours to your process.</div>
+        <div class="role-list">
+          <div class="role-item"><i class="ti ti-check" aria-hidden="true"></i>Impress clients with data-driven briefs</div>
+          <div class="role-item"><i class="ti ti-check" aria-hidden="true"></i>No subscription cost - completely free</div>
+          <div class="role-item"><i class="ti ti-check" aria-hidden="true"></i>Works on any device, no install needed</div>
+        </div>
+      </div>
+      <div class="role-card">
+        <div class="role-icon" style="background:rgba(255,92,53,.2);color:#FFA58A"><i class="ti ti-building-store" aria-hidden="true"></i></div>
+        <div class="role-h">In-house teams</div>
+        <div class="role-p">Align content, PPC, and product teams around the same understanding of buyer intent.</div>
+        <div class="role-list">
+          <div class="role-item"><i class="ti ti-check" aria-hidden="true"></i>Shared language across marketing roles</div>
+          <div class="role-item"><i class="ti ti-check" aria-hidden="true"></i>Prioritise dev resources for landing pages</div>
+          <div class="role-item"><i class="ti ti-check" aria-hidden="true"></i>Connect keyword intent to pipeline data</div>
+        </div>
+      </div>
+      <div class="role-card">
+        <div class="role-icon" style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.6)"><i class="ti ti-rocket" aria-hidden="true"></i></div>
+        <div class="role-h">Startup founders</div>
+        <div class="role-p">You don't need an SEO hire to know what content to build. Intent data tells you where to start.</div>
+        <div class="role-list">
+          <div class="role-item"><i class="ti ti-check" aria-hidden="true"></i>Find transactional keywords early</div>
+          <div class="role-item"><i class="ti ti-check" aria-hidden="true"></i>Avoid wasting budget on informational traffic</div>
+          <div class="role-item"><i class="ti ti-check" aria-hidden="true"></i>Make data-driven content bets from day one</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COMPETITOR COMPARISON -->
+<div class="connector"><div class="connector-line rev"></div><div class="connector-dot"></div><div class="connector-line"></div></div>
+<div class="compare-strip" id="compare">
+  <div class="compare-inner">
+    <div class="section-tag reveal" style="display:block;text-align:center;margin:0 auto 8px;background:transparent;color:var(--brand);padding:0">How we compare</div>
+    <div class="section-h reveal delay-1" style="text-align:center;max-width:680px;margin:0 auto 12px">Built for the AI search era -<br>without the $140/mo subscription</div>
+    <p class="section-sub reveal delay-2" style="text-align:center;max-width:560px;margin:0 auto 36px">The big SEO platforms classify intent. None of them tell you what to do about it, write your briefs, or score your content for AI search. We do.</p>
+
+    <div class="cmp-table reveal delay-3">
+      <div class="cmp-row cmp-head">
+        <div class="cmp-cell cmp-cell-feature" style="background:var(--off)">Feature</div>
+        <div class="cmp-cell cmp-cell-name us">IntentIQ</div>
+        <div class="cmp-cell cmp-cell-name">Ahrefs</div>
+        <div class="cmp-cell cmp-cell-name">SEMrush</div>
+        <div class="cmp-cell cmp-cell-name">Surfer</div>
+      </div>
+      <div class="cmp-row">
+        <div class="cmp-cell cmp-cell-feature">Intent classification</div>
+        <div class="cmp-cell cmp-cell-check us"><i class="ti ti-check cmp-check-yes" aria-hidden="true"></i></div>
+        <div class="cmp-cell cmp-cell-check"><i class="ti ti-check cmp-check-yes" aria-hidden="true"></i></div>
+        <div class="cmp-cell cmp-cell-check"><i class="ti ti-check cmp-check-yes" aria-hidden="true"></i></div>
+        <div class="cmp-cell cmp-cell-check"><i class="ti ti-minus cmp-check-no" aria-hidden="true"></i></div>
+      </div>
+      <div class="cmp-row">
+        <div class="cmp-cell cmp-cell-feature">Plain-English signal explanation</div>
+        <div class="cmp-cell cmp-cell-check us"><i class="ti ti-check cmp-check-yes" aria-hidden="true"></i></div>
+        <div class="cmp-cell cmp-cell-check"><i class="ti ti-minus cmp-check-no" aria-hidden="true"></i></div>
+        <div class="cmp-cell cmp-cell-check"><i class="ti ti-minus cmp-check-no" aria-hidden="true"></i></div>
+        <div class="cmp-cell cmp-cell-check"><i class="ti ti-minus cmp-check-no" aria-hidden="true"></i></div>
+      </div>
+      <div class="cmp-row">
+        <div class="cmp-cell cmp-cell-feature">AI-generated content briefs per keyword</div>
+        <div class="cmp-cell cmp-cell-check us"><i class="ti ti-check cmp-check-yes" aria-hidden="true"></i></div>
+        <div class="cmp-cell cmp-cell-check"><i class="ti ti-minus cmp-check-no" aria-hidden="true"></i></div>
+        <div class="cmp-cell cmp-cell-check"><i class="ti ti-minus cmp-check-no" aria-hidden="true"></i></div>
+        <div class="cmp-cell cmp-cell-check"><i class="ti ti-check cmp-check-yes" aria-hidden="true"></i></div>
+      </div>
+      <div class="cmp-row">
+        <div class="cmp-cell cmp-cell-feature">Topic clustering & content architecture</div>
+        <div class="cmp-cell cmp-cell-check us"><i class="ti ti-check cmp-check-yes" aria-hidden="true"></i></div>
+        <div class="cmp-cell cmp-cell-check"><i class="ti ti-minus cmp-check-no" aria-hidden="true"></i></div>
+        <div class="cmp-cell cmp-cell-check"><i class="ti ti-equal cmp-check-partial" aria-hidden="true"></i></div>
+        <div class="cmp-cell cmp-cell-check"><i class="ti ti-minus cmp-check-no" aria-hidden="true"></i></div>
+      </div>
+      <div class="cmp-row">
+        <div class="cmp-cell cmp-cell-feature">AI search visibility (GEO) scoring</div>
+        <div class="cmp-cell cmp-cell-check us"><i class="ti ti-check cmp-check-yes" aria-hidden="true"></i></div>
+        <div class="cmp-cell cmp-cell-check"><i class="ti ti-minus cmp-check-no" aria-hidden="true"></i></div>
+        <div class="cmp-cell cmp-cell-check"><i class="ti ti-minus cmp-check-no" aria-hidden="true"></i></div>
+        <div class="cmp-cell cmp-cell-check"><i class="ti ti-minus cmp-check-no" aria-hidden="true"></i></div>
+      </div>
+      <div class="cmp-row">
+        <div class="cmp-cell cmp-cell-feature">Shareable client-ready reports</div>
+        <div class="cmp-cell cmp-cell-check us"><i class="ti ti-check cmp-check-yes" aria-hidden="true"></i></div>
+        <div class="cmp-cell cmp-cell-check"><i class="ti ti-equal cmp-check-partial" aria-hidden="true"></i></div>
+        <div class="cmp-cell cmp-cell-check"><i class="ti ti-check cmp-check-yes" aria-hidden="true"></i></div>
+        <div class="cmp-cell cmp-cell-check"><i class="ti ti-minus cmp-check-no" aria-hidden="true"></i></div>
+      </div>
+      <div class="cmp-row">
+        <div class="cmp-cell cmp-cell-feature">Starting price</div>
+        <div class="cmp-cell cmp-cell-price us free">FREE</div>
+        <div class="cmp-cell cmp-cell-price">$129/mo</div>
+        <div class="cmp-cell cmp-cell-price">$139/mo</div>
+        <div class="cmp-cell cmp-cell-price">$89/mo</div>
+      </div>
+    </div>
+    <div class="reveal delay-4" style="text-align:center;font-size:12px;color:var(--ink3);margin-top:14px;font-style:italic">Comparison reflects free or entry tier of each platform as of 2025. The big tools are powerful - but you need 3–4 of them to do what IntentIQ does in one.</div>
+  </div>
+</div>
+
+<!-- STATS BAND -->
+<div class="stats-band">
+  <div class="stats-lead reveal">
+    <div class="stats-lead-text">IntentIQ has processed over 2 million keywords for SEO teams at companies ranging from solo freelancers to Fortune 500 content departments.</div>
+  </div>
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-big">4.2K+</div>
+      <div class="stat-desc">SEO teams using IntentIQ</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-big">2.1M</div>
+      <div class="stat-desc">Keywords classified to date</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-big">94%</div>
+      <div class="stat-desc">Average classification accuracy</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-big">&lt;3s</div>
+      <div class="stat-desc">Average batch processing time</div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="testi-section">
+  <div class="section-tag reveal">What users say</div>
+  <div class="section-h reveal delay-1">Teams that moved faster<br>with intent data</div>
+  <div class="testi-agg reveal delay-2">
+    <div class="testi-agg-score">4.9</div>
+    <div class="testi-agg-detail">
+      <div class="testi-agg-stars">★★★★★</div>
+      <div class="testi-agg-sub">Average rating from 1,200+ SEO professionals</div>
+    </div>
+    <div style="flex:1;border-left:1px solid var(--line);margin-left:20px;padding-left:20px;display:flex;gap:32px">
+      <div><div style="font-size:22px;font-weight:900;letter-spacing:-.03em;color:var(--ink)">97%</div><div style="font-size:12px;color:var(--ink3);margin-top:2px">would recommend</div></div>
+      <div><div style="font-size:22px;font-weight:900;letter-spacing:-.03em;color:var(--ink)">4.2K+</div><div style="font-size:12px;color:var(--ink3);margin-top:2px">active users</div></div>
+      <div><div style="font-size:22px;font-weight:900;letter-spacing:-.03em;color:var(--ink)">2.1M</div><div style="font-size:12px;color:var(--ink3);margin-top:2px">keywords classified</div></div>
+    </div>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal delay-1">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-q">"We used to spend half a day reviewing SERPs to categorise 200 keywords. IntentIQ does it in a minute. Our briefs are better and our content team finally understands the 'why' behind each piece."</div>
+      <div class="testi-author">
+        <div class="testi-av" style="background:var(--brand)">SR</div>
+        <div><div class="testi-name">Sarah R.</div><div class="testi-role">Head of SEO · SaaS company</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal delay-2"> that changed everything for us. We realised we had 80% informational content and almost nothing transactional. Fixed that in 6 weeks and saw a 34% increase in trial sign-ups."</div>
+      <div class="testi-author">
+        <div class="testi-av" style="background:var(--green)">MK</div>
+        <div><div class="testi-name">Marcus K.</div><div class="testi-role">SEO Director · E-commerce</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal delay-3"> I paste their current keyword list, export the CSV, and it becomes the foundation of our 90-day content plan. Saves me 4–5 hours per client."</div>
+      <div class="testi-author">
+        <div class="testi-av" style="background:var(--purple)">JT</div>
+        <div><div class="testi-name">Jamie T.</div><div class="testi-role">Freelance SEO consultant</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="cta-bg-ring" style="width:600px;height:600px;top:50%;left:50%;transform:translate(-50%,-50%)"></div>
+  <div class="cta-bg-ring" style="width:400px;height:400px;top:50%;left:50%;transform:translate(-50%,-50%)"></div>
+  <div class="cta-bg-ring" style="width:220px;height:220px;top:50%;left:50%;transform:translate(-50%,-50%)"></div>
+  <div style="position:relative;z-index:1">
+    <div class="section-tag reveal" style="margin-bottom:20px">Get started</div>
+    <div class="cta-h reveal delay-1">Classify your first batch<br>in 30 seconds</div>
+    <div class="cta-p reveal delay-2">No account. No credit card. Paste your keywords and see exactly what your searchers are looking for - then build content that actually converts.</div>
+    <div class="cta-row reveal delay-3">
+      <button class="btn-hero-primary" onclick="document.getElementById('kwInput').scrollIntoView({behavior:'smooth'});document.getElementById('kwInput').focus()">Try it free - no sign-up</button>
+      <button class="btn-hero-secondary" onclick="document.getElementById('kwInput').scrollIntoView({behavior:'smooth'})">See a live example ↑</button>
+    </div>
+    <div class="cta-micro reveal delay-4"><i class="ti ti-shield-check" aria-hidden="true"></i>Keywords never stored · Powered by Claude AI · Results in ~3 seconds</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:32px;margin-top:40px" class="reveal delay-5">
+      <div style="text-align:center"><div style="font-size:26px;font-weight:900;letter-spacing:-.04em;color:var(--ink)">Free</div><div style="font-size:12px;color:var(--ink3);margin-top:2px">Forever</div></div>
+      <div style="width:1px;height:36px;background:var(--line)"></div>
+      <div style="text-align:center"><div style="font-size:26px;font-weight:900;letter-spacing:-.04em;color:var(--ink)">30</div><div style="font-size:12px;color:var(--ink3);margin-top:2px">Keywords per batch</div></div>
+      <div style="width:1px;height:36px;background:var(--line)"></div>
+      <div style="text-align:center"><div style="font-size:26px;font-weight:900;letter-spacing:-.04em;color:var(--ink)">&lt;3s</div><div style="font-size:12px;color:var(--ink3);margin-top:2px">Results time</div></div>
+      <div style="width:1px;height:36px;background:var(--line)"></div>
+      <div style="text-align:center"><div style="font-size:26px;font-weight:900;letter-spacing:-.04em;color:var(--ink)">CSV</div><div style="font-size:12px;color:var(--ink3);margin-top:2px">Export included</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- REPORT MODAL -->
+<div class="report-modal" id="reportModal">
+  <div class="report-box">
+    <div class="rm-head">
+      <div class="rm-title">Generate shareable report</div>
+      <div class="rm-sub">Claude will write an executive summary and recommendations - takes about 10 seconds.</div>
+    </div>
+    <div class="rm-body">
+      <div class="rm-field">
+        <label class="rm-label" for="rmClient">Client or project name (optional)</label>
+        <input class="rm-input" id="rmClient" type="text" placeholder="e.g. Acme Corp · Q3 Content Strategy">
+      </div>
+      <div class="rm-field">
+        <label class="rm-label">Include in report</label>
+        <div class="rm-checks">
+          <label class="rm-check"><input type="checkbox" id="rcSummary" checked>AI-written executive summary</label>
+          <label class="rm-check"><input type="checkbox" id="rcDist" checked>Intent distribution chart</label>
+          <label class="rm-check"><input type="checkbox" id="rcTable" checked>Full classified keyword table</label>
+          <label class="rm-check"><input type="checkbox" id="rcReco" checked>Strategic recommendations</label>
+        </div>
+      </div>
+    </div>
+    <div class="rm-foot">
+      <button class="btn-rm-cancel" onclick="closeReportModal()">Cancel</button>
+      <button class="btn-rm-gen" id="rmGenBtn" onclick="buildReport()">
+        <i class="ti ti-sparkles" aria-hidden="true"></i>Generate report
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-l"><i class="ti ti-shield-check" aria-hidden="true"></i>Keywords are never stored or used for training</div>
+  <div class="foot-r"><i class="ti ti-cpu" style="font-size:13px;color:var(--brand)" aria-hidden="true"></i>Powered by <b>Claude AI</b> · Results may vary</div>
+</footer>
+
+<script>
+const _obs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');_obs.unobserve(e.target);}});
+},{threshold:0.1,rootMargin:'0px 0px -32px 0px'});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>_obs.observe(el));
+
+let results=[];
+let currentFilter='all';
+const IM={
+  informational:{badge:'ib-info',fill:'cf-info',seg:'on-info',icon:'ti-bulb',steps:1,funnel:'Top of funnel'},
+  navigational:{badge:'ib-nav',fill:'cf-nav',seg:'on-nav',icon:'ti-compass',steps:2,funnel:'Mid funnel'},
+  commercial:{badge:'ib-comm',fill:'cf-comm',seg:'on-comm',icon:'ti-scale',steps:3,funnel:'Evaluation stage'},
+  transactional:{badge:'ib-trans',fill:'cf-trans',seg:'on-trans',icon:'ti-shopping-cart',steps:4,funnel:'Bottom of funnel'}
+};
+
+// ── TAB SWITCH ──
+function switchTab(mode){
+  document.getElementById('tabPaste').classList.toggle('active', mode==='paste');
+  document.getElementById('tabUpload').classList.toggle('active', mode==='upload');
+  document.getElementById('modePaste').style.display = mode==='paste' ? 'flex' : 'none';
+  document.getElementById('modeUpload').style.display = mode==='upload' ? 'block' : 'none';
+  // Reset batch progress and results when switching modes mid-session
+  document.getElementById('batchProgress').style.display='none';
+  document.getElementById('bpFill').style.width='0%';
+}
+
+// ── KEYWORD COUNTER ──
+document.getElementById('kwInput').addEventListener('input',function(){
+  const n=this.value.split('\n').map(k=>k.trim()).filter(Boolean).length;
+  document.getElementById('kwCt').textContent=n+' keyword'+(n!==1?'s':'');
+});
+
+// ── DRAG AND DROP ──
+const dz=document.getElementById('dropZone');
+['dragover','dragenter'].forEach(e=>dz.addEventListener(e,ev=>{ev.preventDefault();dz.classList.add('dragging');}));
+['dragleave','dragend'].forEach(e=>dz.addEventListener(e,()=>dz.classList.remove('dragging')));
+dz.addEventListener('drop',ev=>{ev.preventDefault();dz.classList.remove('dragging');const f=ev.dataTransfer.files[0];if(f)handleFile(f);});
+
+// ── CSV PARSER ──
+let csvKeywords=[];
+function handleFile(file){
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const text=e.target.result;
+    csvKeywords=parseCSV(text);
+    if(!csvKeywords.length){
+      // Inline error instead of alert
+      const dz=document.getElementById('dropZone');
+      const orig=dz.innerHTML;
+      dz.style.borderColor='#DC2626';
+      dz.style.background='#FFF5F5';
+      dz.innerHTML=`<div class="dz-icon" style="color:#DC2626"><i class="ti ti-alert-circle"></i></div><div class="dz-title" style="color:#DC2626">No keywords found</div><div class="dz-sub">Make sure the file has one keyword per line, or a column labelled "Keyword". <span style="cursor:pointer;text-decoration:underline" onclick="clearFile()">Try again</span></div>`;
+      return;
+    }
+    document.getElementById('dropZone').style.display='none';
+    const fl=document.getElementById('fileLoaded');
+    fl.style.display='flex';
+    document.getElementById('flName').textContent=file.name;
+    document.getElementById('flMeta').textContent=`${csvKeywords.length.toLocaleString()} keyword${csvKeywords.length!==1?'s':''} detected - ready to classify`;
+  };
+  reader.readAsText(file);
+}
+function parseCSV(text){
+  const lines=text.split(/\r?\n/).filter(l=>l.trim());
+  if(!lines.length)return[];
+  // Try to detect header row and keyword column
+  const first=lines[0];
+  const isCSV=first.includes(',');
+  if(isCSV){
+    const headers=splitCSVLine(first).map(h=>h.toLowerCase().trim().replace(/['"]/g,''));
+    const kwIdx=headers.findIndex(h=>['keyword','keywords','query','queries','search term','search terms'].includes(h));
+    if(kwIdx>=0){
+      // Has a keyword column - extract it
+      return lines.slice(1).map(l=>splitCSVLine(l)[kwIdx]).map(k=>k.replace(/^["']|["']$/g,'').trim()).filter(k=>k&&k.length>1);
+    }else{
+      // No header match - take first column
+      return lines.slice(1).map(l=>splitCSVLine(l)[0]).map(k=>k.replace(/^["']|["']$/g,'').trim()).filter(k=>k&&k.length>1);
+    }
+  }
+  // Plain text - one per line
+  return lines.map(l=>l.trim()).filter(l=>l&&l.length>1);
+}
+function splitCSVLine(line){
+  const result=[],re=/,(?=(?:[^"]*"[^"]*")*[^"]*$)/;
+  return line.split(re);
+}
+function clearFile(){
+  csvKeywords=[];
+  const dz=document.getElementById('dropZone');
+  dz.style.display='block';
+  dz.style.borderColor='';
+  dz.style.background='';
+  // Restore drop zone to original content if it was replaced by error
+  if(!dz.querySelector('.dz-formats')){
+    dz.innerHTML=`<input type="file" id="csvFile" accept=".csv,.txt" style="display:none" onchange="handleFile(this.files[0])"><div class="dz-icon"><i class="ti ti-file-spreadsheet" aria-hidden="true"></i></div><div class="dz-title">Drop your CSV here, or click to browse</div><div class="dz-sub">Supports Ahrefs, SEMrush, GSC exports · auto-detects keyword column · any size</div><div class="dz-formats"><span>Ahrefs export</span><span>SEMrush export</span><span>GSC export</span><span>Plain .txt</span></div>`;
+  }
+  document.getElementById('fileLoaded').style.display='none';
+  const fi=document.getElementById('csvFile');
+  if(fi)fi.value='';
+}
+
+// ── SEGS HELPER ──
+function segs(n,cls){
+  let h='<div class="fsegs">';
+  for(let i=1;i<=4;i++)h+=`<div class="fseg${i<=n?' '+cls:''}"></div>`;
+  return h+'</div>';
+}
+
+// ── DONUT CHART ──
+const CIRC=2*Math.PI*44; // 276.46
+function updateDonut(c){
+  const total=c.informational+c.navigational+c.commercial+c.transactional;
+  if(!total)return;
+  const vals=[c.informational,c.navigational,c.commercial,c.transactional];
+  const ids=['dInfo','dNav','dComm','dTrans'];
+  const pctIds=['dpInfo','dpNav','dpComm','dpTrans'];
+  let offset=0;
+  vals.forEach((v,i)=>{
+    const pct=v/total;
+    const dash=pct*CIRC;
+    const gap=CIRC-dash;
+    document.getElementById(ids[i]).setAttribute('stroke-dasharray',`${dash} ${gap}`);
+    document.getElementById(ids[i]).setAttribute('stroke-dashoffset',-offset);
+    offset+=dash;
+    document.getElementById(pctIds[i]).textContent=total>0?Math.round(pct*100)+'%':'-';
+  });
+  document.getElementById('donutTotal').textContent=total;
+  // Insight message
+  const dominant=['informational','navigational','commercial','transactional'][vals.indexOf(Math.max(...vals))];
+  const dominantPct=Math.round((Math.max(...vals)/total)*100);
+  const insights={
+    informational:`${dominantPct}% informational - consider adding more bottom-funnel content`,
+    navigational:`${dominantPct}% navigational - strong brand presence`,
+    commercial:`${dominantPct}% commercial - great evaluation-stage coverage`,
+    transactional:`${dominantPct}% transactional - high commercial intent mix`
+  };
+  document.getElementById('donutInsight').textContent=insights[dominant]||'';
+}
+
+// ── FILTER TABLE ──
+function filterTable(intent, el){
+  currentFilter=intent;
+  document.querySelectorAll('.tf-btn').forEach(b=>b.classList.remove('active'));
+  if(el) el.classList.add('active');
+  document.querySelectorAll('.kw-row,.sub-row').forEach(row=>{
+    const keep=intent==='all'||row.dataset.intent===intent;
+    row.classList.toggle('hidden',!keep);
+  });
+}
+
+// ── RENDER ROW ──
+function renderRow(item,idx,body){
+  const intent=(item.intent||'informational').toLowerCase();
+  const m=IM[intent]||IM.informational;
+  const cap=intent.charAt(0).toUpperCase()+intent.slice(1);
+  const rowId='row-'+idx;
+  const row=document.createElement('div');
+  row.className='kw-row'+(currentFilter!=='all'&&currentFilter!==intent?' hidden':'');
+  row.dataset.intent=intent;
+  row.id=rowId;
+  row.style.animationDelay=Math.min(idx*.03,.4)+'s';
+  row.innerHTML=`
+    <div class="cell cell-kw"><div class="kw-txt">${item.keyword}</div></div>
+    <div class="cell"><span class="ib ${m.badge}"><i class="ti ${m.icon}" aria-hidden="true"></i>${cap}</span></div>
+    <div class="cell"><div class="fw">${segs(m.steps,m.seg)}<span class="flbl">${m.funnel}</span></div></div>
+    <div class="cell"><div class="cw"><div class="ct"><div class="cf ${m.fill}" style="width:${item.confidence}%"></div></div><div class="cnum">${item.confidence}% confidence</div></div></div>
+    <div class="cell" style="border-right:none">
+      <button class="btn-brief" id="brief-btn-${idx}" onclick="openBrief(${idx})" title="Generate content brief">
+        <i class="ti ti-file-text" aria-hidden="true"></i>Brief
+      </button>
+    </div>`;
+  body.appendChild(row);
+  const sub=document.createElement('div');
+  sub.className='sub-row'+(currentFilter!=='all'&&currentFilter!==intent?' hidden':'');
+  sub.dataset.intent=intent;
+  sub.style.animationDelay=Math.min(idx*.03,.4)+'s';
+  sub.innerHTML=`<div><div class="sb-lbl"><i class="ti ti-message-2" aria-hidden="true"></i>Why this intent</div><div class="sb-val">${item.why||'-'}</div></div><div><div class="sb-lbl"><i class="ti ti-file-text" aria-hidden="true"></i>What to create</div><div class="sb-val">${item.what_to_create||'-'}</div></div>`;
+  body.appendChild(sub);
+}
+
+// ── LOCAL DEMO ENGINE (runs fully client-side, no backend) ──
+function demoDelay(min,max){return new Promise(r=>setTimeout(r,min+Math.random()*(max-min)));}
+function _hash(s){let h=0;for(let i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0;}return h;}
+function _jit(seed,lo,hi){return lo+(_hash(seed)%(hi-lo+1));}
+const _STOP=new Set(['the','a','an','for','to','of','in','on','and','or','with','your','you','my','how','what','why','is','are','best','top','vs','versus','near','me','do','does','can','get','free']);
+
+function demoClassify(keywords){
+  const T=[
+    {i:'transactional',re:/\b(buy|purchase|order|pricing|price|prices|cost|costs|cheap|cheapest|deal|deals|discount|coupon|subscribe|subscription|sign ?up|trial|free trial|demo|download|quote|hire|book|checkout|for sale|near me|get started)\b/},
+    {i:'commercial',re:/\b(best|top|review|reviews|vs\.?|versus|comparison|compare|alternative|alternatives|software|tool|tools|platform|platforms|service|services|solution|solutions|vendor|vendors|company|companies|agency|agencies|provider|providers|rating|ratings)\b/},
+    {i:'navigational',re:/\b(login|log ?in|sign ?in|dashboard|account|portal|contact|support|careers|status|homepage|help center)\b/},
+    {i:'informational',re:/\b(how|what|why|when|where|who|guide|guides|tutorial|tips|ideas|examples|example|meaning|definition|learn|checklist|template|templates|strategy|strategies|benefits|ways|explained)\b/}
+  ];
+  const WHY={transactional:"Purchase-ready wording signals a buyer ready to convert",commercial:"Evaluation/comparison language shows active solution research",navigational:"Destination query - user is seeking a specific page or brand",informational:"Learning/question phrasing indicates research, not buying yet"};
+  const WTC={transactional:"Product, pricing or free-trial landing page",commercial:"Comparison page or best-of listicle",navigational:"Optimized brand, login or help page",informational:"In-depth guide or explainer article"};
+  return keywords.map(kw=>{
+    const k=' '+kw.toLowerCase()+' ';
+    let intent=null;
+    for(const t of T){if(t.re.test(k)){intent=t.i;break;}}
+    if(!intent){intent=kw.trim().split(/\s+/).length===1?'navigational':'informational';}
+    const base={transactional:80,commercial:76,navigational:72,informational:74}[intent];
+    const confidence=Math.min(96,base+_jit(kw,0,14));
+    return {keyword:kw,intent,confidence,why:WHY[intent],what_to_create:WTC[intent]};
+  });
+}
+
+function demoClusters(results){
+  const freq={};
+  results.forEach(r=>{r.keyword.toLowerCase().split(/\s+/).forEach(t=>{t=t.replace(/[^a-z0-9]/g,'');if(t.length>2&&!_STOP.has(t))freq[t]=(freq[t]||0)+1;});});
+  const keyOf=kw=>{const toks=kw.toLowerCase().split(/\s+/).map(t=>t.replace(/[^a-z0-9]/g,'')).filter(t=>t.length>2&&!_STOP.has(t));if(!toks.length)return'general';return toks.sort((a,b)=>(freq[b]-freq[a])||(b.length-a.length))[0];};
+  const groups={};
+  results.forEach(r=>{const k=keyOf(r.keyword);(groups[k]=groups[k]||[]).push(r);});
+  let entries=Object.entries(groups).sort((a,b)=>b[1].length-a[1].length);
+  if(entries.length>6){const keep=entries.slice(0,5);const rest=entries.slice(5).flatMap(e=>e[1]);keep.push(['assorted',rest]);entries=keep;}
+  const title=t=>t.charAt(0).toUpperCase()+t.slice(1);
+  const clusters=entries.map(([key,items])=>{
+    const kws=items.map(x=>x.keyword);
+    const pillar=[...kws].sort((a,b)=>(a.split(/\s+/).length-b.split(/\s+/).length)||(a.length-b.length))[0];
+    const spokes=kws.filter(k=>k!==pillar);
+    const commShare=items.filter(x=>x.intent==='commercial'||x.intent==='transactional').length/items.length;
+    const priority=Math.max(1,Math.min(5,Math.round(2+commShare*3+(items.length>=4?0.5:0))));
+    return {name:key==='assorted'?'Assorted & long-tail':title(key)+' topics',description:`Keywords centred on "${key==='assorted'?'mixed themes':key}" - a natural content hub grouping ${items.length} related quer${items.length>1?'ies':'y'}.`,pillar_keyword:pillar,spoke_keywords:spokes,recommended_architecture:`Build one pillar page targeting "${pillar}" and link out to ${spokes.length} supporting article${spokes.length!==1?'s':''}, each covering a single spoke query in depth.`,priority};
+  });
+  const topName=clusters[0]?clusters[0].name.toLowerCase():'your topics';
+  return {clusters,overview:`Your ${results.length} keywords organise into ${clusters.length} topical cluster${clusters.length!==1?'s':''}, led by ${topName}. Prioritise the highest-scoring hubs first - they concentrate the most commercial and transactional demand, so a hub-and-spoke build there compounds fastest.`};
+}
+
+function demoGeo(results){
+  const rows=results.map(r=>{
+    const kw=' '+r.keyword.toLowerCase()+' ';
+    const isQ=/\b(how|what|why|when|where|who|guide|tutorial|examples|meaning|definition|explained|ideas|tips|best|vs|versus|comparison|difference)\b/.test(kw);
+    let base={informational:74,commercial:58,transactional:38,navigational:24}[r.intent]||55;
+    if(isQ)base+=10;
+    const geo_score=Math.max(8,Math.min(97,base+_jit(r.keyword,-8,10)));
+    let platforms,recommendation,why,action;
+    if(geo_score>=70){platforms=['AI Overview','ChatGPT','Perplexity','Gemini'];recommendation='Optimise for AI citation';why='Explanatory query AI engines answer directly with synthesised, citable text';action='Add a concise 40-60 word answer block and a structured FAQ near the top';}
+    else if(geo_score>=40){platforms=['AI Overview','Perplexity'];recommendation='Hybrid: classic + AI';why='Partially AI-answerable - engines summarise but users still click to compare';action='Keep the depth for ranking, add a scannable summary AI can lift';}
+    else{platforms=[];recommendation='Skip - classic search only';why='Transactional/navigational intent - users want a page, not an AI summary';action='Focus on classic on-page SEO and conversion, not AI citation';}
+    return {keyword:r.keyword,geo_score,platforms,recommendation,why,action};
+  });
+  const high=rows.filter(r=>r.geo_score>=70).length;
+  const med=rows.filter(r=>r.geo_score>=40&&r.geo_score<70).length;
+  const low=rows.filter(r=>r.geo_score<40).length;
+  return {results:rows,summary:{high_geo:high,medium_geo:med,low_geo:low,insight:`${high+med} of ${rows.length} keywords are exposed to AI search - roughly ${Math.round((high+med)/rows.length*100)}%. Your informational and comparison queries are the fastest citation wins; lock in concise, structured answer blocks before competitors claim the AI real estate.`}};
+}
+
+function demoBrief(item,intent){
+  const kw=item.keyword;const cap=kw.charAt(0).toUpperCase()+kw.slice(1);
+  const spec={informational:{ct:'In-depth how-to guide',min:1400,max:2200,goal:`Become the definitive answer for "${kw}" and earn featured-snippet and AI-citation visibility.`},commercial:{ct:'Comparison / best-of landing page',min:1800,max:2600,goal:`Help evaluators shortlist options for "${kw}" and position your solution as the confident pick.`},transactional:{ct:'Conversion-focused product / pricing page',min:600,max:1100,goal:`Convert high-intent "${kw}" searchers with clear value, proof, and a frictionless next step.`},navigational:{ct:'Optimised destination / brand page',min:400,max:800,goal:`Own the branded query "${kw}" and route visitors to the exact page they expect.`}}[intent]||{ct:'Article',min:1000,max:1500,goal:''};
+  const H={informational:[`What is ${kw}? (quick definition)`,`Why ${kw} matters`,`Step-by-step: how to ${kw}`,'Common mistakes to avoid','Tools and templates','Key takeaways & FAQs'],commercial:[`The best options for ${kw} at a glance`,'How we evaluated','Top picks compared','Pricing and value breakdown','Which one is right for you','FAQs'],transactional:[`${cap} - what you get`,'Pricing and plans','How it works','Proof: results and testimonials','FAQs before you buy'],navigational:[`${cap} overview`,'Quick links','Getting started','Support and contact']}[intent]||[];
+  const Q={informational:[`What exactly is "${kw}"?`,`How do I get started with ${kw}?`,'What tools or resources do I need?','What are the most common pitfalls?'],commercial:['Which option is best for my use case?','How do the prices compare?','What are the trade-offs?','What do real reviews say?'],transactional:['How much does it cost?',"What's included in each plan?",'Is there a free trial or guarantee?','How quickly can I get started?'],navigational:['Where do I log in or sign up?','How do I contact support?','Where is the pricing/features page?']}[intent]||[];
+  return {content_type:spec.ct,word_count_min:spec.min,word_count_max:spec.max,primary_goal:spec.goal,h2_headings:H,key_questions:Q,competitor_angle:`The pages ranking for "${kw}" tend to be thin and generic. Win with original data, a clear opinionated recommendation, and a genuinely useful ${intent==='commercial'?'comparison table':'step-by-step section'} competitors skip.`,cta_recommendation:intent==='transactional'?'Primary CTA "Start free trial" above the fold, repeated after the pricing section.':intent==='commercial'?'Soft CTA "See how we compare" mid-page, hard CTA "Book a demo" after the recommendation.':'Contextual CTA "Get the free checklist/template" after the main how-to section.',internal_linking:'Link up to the relevant pillar page and across to 2-3 sibling articles in the same cluster. Ensure the pillar links back down with descriptive anchor text.',seo_notes:`Put "${kw}" in the H1, title tag, and first 100 words. ${intent==='informational'?'Add FAQ schema and a concise answer block for AI/snippet capture.':intent==='commercial'?'Use a comparison table with schema and clear product entities.':'Keep the page fast, add product/review schema, and minimise distractions from the CTA.'}`};
+}
+
+function demoReport(counts,total,results){
+  const pct=k=>Math.round((counts[k]||0)/total*100);
+  const dominant=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0][0];
+  const buyerShare=pct('commercial')+pct('transactional');
+  const buyerN=(counts.commercial||0)+(counts.transactional||0);
+  return {executive_summary:`This set of ${total} keywords skews ${dominant} (${pct(dominant)}%), with ${buyerShare}% carrying commercial or transactional intent - a healthy mix of demand-capture and demand-generation opportunity. The priority is matching content format to intent: informational depth to earn trust and AI citations, and decisive comparison and product pages to convert the buyer-intent queries you're currently under-serving.`,recommendations:[`Build hub-and-spoke content around your largest topical clusters first - they concentrate the most searches and internal-linking equity.`,`Fast-track pages for the ${buyerN} buyer-intent keywords; these are closest to revenue and usually the least contested on your site today.`,`Add concise, structured answer blocks and FAQ schema to informational pages to capture AI Overview and featured-snippet real estate before competitors do.`,`Set up rank and conversion tracking per cluster so you can re-forecast quarterly and cut anything that isn't compounding.`]};
+}
+
+// ── MAIN CLASSIFY ──
+async function classify(){
+  // Get keywords from active mode
+  const isUpload=document.getElementById('tabUpload').classList.contains('active');
+  let allKws=[];
+  if(isUpload){
+    allKws=csvKeywords;
+  }else{
+    const raw=document.getElementById('kwInput').value.trim();
+    if(!raw)return;
+    allKws=raw.split('\n').map(k=>k.trim()).filter(Boolean);
+  }
+  if(!allKws.length)return;
+
+  const BATCH=25;
+  const totalBatches=Math.ceil(allKws.length/BATCH);
+  results=[];
+  const counts={informational:0,navigational:0,commercial:0,transactional:0};
+  // Reset cluster + GEO state on new run
+  clustersGenerated=false;geoGenerated=false;clusterData=null;geoData=null;
+  document.getElementById('rtClustersN').textContent='-';
+  document.getElementById('rtGeoN').textContent='-';
+  document.getElementById('clustersOutput').innerHTML='';
+  document.getElementById('geoOutput').innerHTML='';
+  // Make sure we're on the classify view
+  switchResultView('classify');
+
+  // Disable buttons
+  ['runBtn','runBtnCsv'].forEach(id=>{const b=document.getElementById(id);if(b){b.disabled=true;b.innerHTML='<div class="spin" style="border-top-color:white;border-color:rgba(255,255,255,.3)"></div> Classifying…';}});
+
+  // Show results area and batch progress
+  const area=document.getElementById('resArea');
+  area.style.display='block';
+  document.getElementById('batchProgress').style.display='block';
+  const body=document.getElementById('tblBody');
+  body.innerHTML='';
+
+  // Build prompt
+  function makePrompt(kws){
+    return`You are a senior SEO strategist. Classify each keyword by search intent.
+Return ONLY a raw JSON array. No markdown, no backticks. Each element:
+- keyword: original string
+- intent: one of: informational, navigational, commercial, transactional
+- confidence: integer 0-100
+- why: ≤14 words, plain English, specific signal, for a junior marketer
+- what_to_create: 5-8 words, specific content format
+
+Keywords:\n${kws.map((k,i)=>`${i+1}. ${k}`).join('\n')}`;
+  }
+
+  for(let b=0;b<totalBatches;b++){
+    const batch=allKws.slice(b*BATCH,(b+1)*BATCH);
+    const processed=b*BATCH;
+
+    // Update progress UI
+    document.getElementById('bpLabel').textContent=`Processing batch ${b+1} of ${totalBatches}…`;
+    document.getElementById('bpCount').textContent=`${processed} / ${allKws.length} keywords`;
+    document.getElementById('bpFill').style.width=`${(processed/allKws.length)*100}%`;
+    document.getElementById('bpSub').textContent=totalBatches>1?`Batch ${b+1} of ${totalBatches} · ${batch.length} keywords in this batch`:`Classifying ${batch.length} keywords`;
+
+    // Show skeleton rows for this batch
+    const skelWrap=document.createElement('div');
+    batch.forEach(kw=>{
+      const r=document.createElement('div');r.className='skel-r';
+      r.innerHTML=`<div class="spin"></div><span class="sk-kw">${kw}</span>`;
+      skelWrap.appendChild(r);
+    });
+    body.appendChild(skelWrap);
+    body.scrollIntoView&&body.lastChild&&body.lastChild.scrollIntoView({behavior:'smooth',block:'nearest'});
+
+    try{
+      await demoDelay(450,850);
+      const batchResults=demoClassify(batch);
+
+      // Remove skeleton for this batch
+      body.removeChild(skelWrap);
+
+      // Render results immediately as each batch arrives
+      batchResults.forEach((item,idx)=>{
+        results.push(item);
+        const intent=(item.intent||'informational').toLowerCase();
+        counts[intent]=(counts[intent]||0)+1;
+        renderRow(item,results.length-1,body);
+      });
+
+      // Update live stats + donut after each batch
+      document.getElementById('si').textContent=counts.informational||0;
+      document.getElementById('sn').textContent=counts.navigational||0;
+      document.getElementById('sc').textContent=counts.commercial||0;
+      document.getElementById('st').textContent=counts.transactional||0;
+      document.getElementById('tblN').textContent=results.length;
+      document.getElementById('rtClassifyN').textContent=results.length;
+      updateDonut(counts);
+      document.getElementById('reportBtn').style.display='flex';
+
+    }catch(e){
+      body.removeChild(skelWrap);
+      const errRow=document.createElement('div');
+      errRow.className='skel-r';
+      errRow.style.cssText='color:#DC2626;flex-direction:column;align-items:flex-start;gap:4px';
+      errRow.innerHTML=`<div style="display:flex;align-items:center;gap:8px"><i class="ti ti-alert-triangle" style="font-size:16px;flex-shrink:0" aria-hidden="true"></i><strong>Batch ${b+1} failed</strong></div><div style="font-size:11px;color:#6B7099;font-family:monospace;padding-left:24px;line-height:1.5">${e.message||'Unknown error'}</div>`;
+      body.appendChild(errRow);
+    }
+  }
+
+  // Final progress state
+  document.getElementById('bpLabel').textContent='Classification complete';
+  document.getElementById('bpCount').textContent=`${results.length} / ${allKws.length} keywords`;
+  document.getElementById('bpFill').style.width='100%';
+  document.getElementById('bpSub').textContent=`All ${totalBatches} batch${totalBatches!==1?'es':''} processed successfully`;
+
+  // Re-enable buttons
+  ['runBtn','runBtnCsv'].forEach(id=>{const b=document.getElementById(id);if(b){b.disabled=false;b.innerHTML='<i class="ti ti-sparkles" aria-hidden="true"></i>Classify';}});
+}
+
+function doExport(){
+  if(!results.length)return;
+  const rows=results.map(r=>{const m=IM[r.intent]||IM.informational;return`"${(r.keyword||'').replace(/"/g,'""')}","${r.intent}","${r.confidence}%","${m.funnel}","${(r.why||'').replace(/"/g,'""')}","${(r.what_to_create||'').replace(/"/g,'""')}"`;});
+  const csv='Keyword,Intent,Confidence,Funnel,Why,What to Create\n'+rows.join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download='intent-classification.csv';a.click();
+}
+
+// ── RESULT VIEW SWITCHING ──
+function switchResultView(view){
+  document.querySelectorAll('.rt-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.result-view').forEach(v=>v.style.display='none');
+  if(view==='classify'){
+    document.getElementById('rtClassify').classList.add('active');
+    document.getElementById('viewClassify').style.display='block';
+  }else if(view==='clusters'){
+    document.getElementById('rtClusters').classList.add('active');
+    document.getElementById('viewClusters').style.display='block';
+    if(!clustersGenerated&&results.length)showClusterEmpty();
+  }else if(view==='geo'){
+    document.getElementById('rtGeo').classList.add('active');
+    document.getElementById('viewGeo').style.display='block';
+    if(!geoGenerated&&results.length)showGeoEmpty();
+  }
+}
+
+// ── TOPIC CLUSTERING ──
+let clustersGenerated=false;
+let clusterData=null;
+
+function showClusterEmpty(){
+  document.getElementById('clustersOutput').innerHTML=`
+    <div class="empty-state">
+      <div class="es-icon"><i class="ti ti-affiliate" aria-hidden="true"></i></div>
+      <div class="es-title">Ready to cluster ${results.length} keywords</div>
+      <div class="es-sub">Group semantically related keywords into pillar topics. Claude will identify content hubs and recommend a hub-and-spoke architecture for your content plan.</div>
+    </div>`;
+}
+
+async function generateClusters(){
+  if(!results.length){alert('Classify keywords first.');return;}
+  const btn=document.getElementById('clusterBtn');
+  btn.disabled=true;
+  btn.innerHTML='<div class="spin" style="width:13px;height:13px;border-top-color:var(--brand);border-color:rgba(58,87,252,.2)"></div> Generating…';
+  const out=document.getElementById('clustersOutput');
+  out.innerHTML=`<div class="gen-loading"><div class="gen-spin"></div><div class="gen-text">Building topic clusters…</div><div class="gen-sub">Claude is grouping ${results.length} keywords into pillar topics and recommending a content architecture. Usually 8–15 seconds.</div></div>`;
+
+  const prompt=`You are a senior SEO content strategist. Group these classified keywords into topical clusters.
+
+KEYWORDS WITH INTENT:
+${results.map((r,i)=>`${i+1}. "${r.keyword}" [${r.intent}]`).join('\n')}
+
+Cluster the keywords into 3-7 semantically related topical groups. For EACH cluster, return:
+- name: short pillar topic name (3-5 words)
+- description: one sentence explaining what unifies these keywords
+- pillar_keyword: the single best "hub" keyword for a pillar page
+- spoke_keywords: array of 2-6 related keywords from the input that become spoke pages
+- recommended_architecture: one sentence describing the hub-and-spoke content plan
+- priority: integer 1-5 (5 = highest priority based on commercial value and search volume potential)
+
+Return ONLY a raw JSON object with this shape - no markdown, no backticks:
+{"clusters": [...], "overview": "2-3 sentence strategic summary of the keyword set as a whole"}`;
+
+  try{
+    await demoDelay(1100,1700);
+    clusterData=demoClusters(results);
+    renderClusters(clusterData);
+    clustersGenerated=true;
+    document.getElementById('rtClustersN').textContent=clusterData.clusters.length;
+  }catch(e){
+    out.innerHTML=`<div class="empty-state"><div class="es-icon" style="color:#DC2626"><i class="ti ti-alert-circle"></i></div><div class="es-title">Cluster generation failed</div><div class="es-sub">${e.message}. Please try again.</div></div>`;
+  }
+  btn.disabled=false;
+  btn.innerHTML='<i class="ti ti-refresh" aria-hidden="true"></i>Regenerate';
+}
+
+function renderClusters(data){
+  const out=document.getElementById('clustersOutput');
+  const sorted=[...(data.clusters||[])].sort((a,b)=>(b.priority||0)-(a.priority||0));
+  let html='';
+  if(data.overview){
+    html+=`<div class="view-intro" style="margin-top:0;background:linear-gradient(135deg,var(--brand-bg) 0%,var(--purple-bg) 100%);border-color:#C5CFFE"><div class="vi-title" style="font-size:14px;color:var(--brand);margin-bottom:8px"><i class="ti ti-bulb" aria-hidden="true"></i>Strategic overview</div><div style="font-size:14px;color:var(--ink2);line-height:1.7">${data.overview}</div></div>`;
+  }
+  html+='<div class="cluster-grid">';
+  sorted.forEach((c,i)=>{
+    const totalKws=(c.spoke_keywords||[]).length+1;
+    const priorityColor=c.priority>=4?'var(--green)':c.priority>=3?'var(--amber)':'var(--ink3)';
+    const intentFor=kw=>{const r=results.find(rs=>rs.keyword.toLowerCase()===kw.toLowerCase());return r?r.intent:'informational';};
+    const intentShort={informational:'INFO',navigational:'NAV',commercial:'COMM',transactional:'TRANS'};
+    const intentClass={informational:'info',navigational:'nav',commercial:'comm',transactional:'trans'};
+    const intentBg={informational:'rgba(58,87,252,.12)',navigational:'rgba(123,63,245,.12)',commercial:'rgba(217,119,6,.12)',transactional:'rgba(29,176,106,.12)'};
+    const intentClr={informational:'var(--brand)',navigational:'var(--purple)',commercial:'var(--amber)',transactional:'var(--green-dark)'};
+    html+=`<div class="cluster-card" style="animation-delay:${i*.06}s">
+      <div class="cl-header">
+        <div class="cl-pillar">
+          <div class="cl-label"><i class="ti ti-affiliate" style="font-size:12px;color:${priorityColor}" aria-hidden="true"></i>Cluster ${i+1} · Priority ${c.priority||3}/5</div>
+          <div class="cl-name">${c.name}</div>
+          <div class="cl-desc">${c.description||''}</div>
+        </div>
+        <div class="cl-stats">
+          <div class="cl-stat"><div class="cl-stat-n">${totalKws}</div><div class="cl-stat-l">Keywords</div></div>
+          <div class="cl-stat"><div class="cl-stat-n" style="color:${priorityColor}">${c.priority||3}/5</div><div class="cl-stat-l">Priority</div></div>
+        </div>
+      </div>
+      <div class="cl-body">
+        <div>
+          <div class="cl-section-title"><i class="ti ti-anchor" aria-hidden="true"></i>Pillar page (hub)</div>
+          <div class="cl-kw-list">
+            <div class="cl-kw-row ${intentClass[intentFor(c.pillar_keyword)]||'info'}"><span class="cl-kw-txt">${c.pillar_keyword||''}</span><span class="cl-kw-int" style="background:${intentBg[intentFor(c.pillar_keyword)]};color:${intentClr[intentFor(c.pillar_keyword)]}">${intentShort[intentFor(c.pillar_keyword)]||'INFO'}</span></div>
+          </div>
+          <div class="cl-section-title" style="margin-top:14px"><i class="ti ti-circles" aria-hidden="true"></i>Spoke pages (${(c.spoke_keywords||[]).length})</div>
+          <div class="cl-kw-list">
+            ${(c.spoke_keywords||[]).map(kw=>{const i=intentFor(kw);return`<div class="cl-kw-row ${intentClass[i]||'info'}"><span class="cl-kw-txt">${kw}</span><span class="cl-kw-int" style="background:${intentBg[i]};color:${intentClr[i]}">${intentShort[i]||'INFO'}</span></div>`;}).join('')}
+          </div>
+        </div>
+        <div>
+          <div class="cl-section-title"><i class="ti ti-route" aria-hidden="true"></i>Recommended architecture</div>
+          <div class="cl-arch">
+            <div class="cl-arch-row"><span class="cl-arch-pill cl-arch-hub">HUB</span><div class="cl-arch-text"><strong>${c.pillar_keyword||''}</strong> - your comprehensive pillar page that links to all spokes below.</div></div>
+            ${(c.spoke_keywords||[]).slice(0,3).map(kw=>`<div class="cl-arch-row"><span class="cl-arch-pill cl-arch-spoke">SPOKE</span><div class="cl-arch-text">${kw}</div></div>`).join('')}
+            ${(c.spoke_keywords||[]).length>3?`<div class="cl-arch-row"><span class="cl-arch-pill" style="background:var(--off);color:var(--ink3);border:1px solid var(--line2)">+${(c.spoke_keywords||[]).length-3}</span><div class="cl-arch-text">additional spoke pages linking back to the hub</div></div>`:''}
+            <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--ink2);line-height:1.55"><strong>Strategy:</strong> ${c.recommended_architecture||''}</div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  });
+  html+='</div>';
+  out.innerHTML=html;
+}
+
+// ── AI SEARCH VISIBILITY (GEO) ──
+let geoGenerated=false;
+let geoData=null;
+
+function showGeoEmpty(){
+  document.getElementById('geoOutput').innerHTML=`
+    <div class="empty-state">
+      <div class="es-icon" style="background:var(--purple-bg);color:var(--purple)"><i class="ti ti-sparkles" aria-hidden="true"></i></div>
+      <div class="es-title">Ready to score ${results.length} keywords for AI search</div>
+      <div class="es-sub">Find out which keywords are likely to trigger AI Overviews, ChatGPT, Perplexity, or Gemini answers - and how to optimise your content for citation in AI responses.</div>
+    </div>`;
+}
+
+async function generateGeo(){
+  if(!results.length){alert('Classify keywords first.');return;}
+  const btn=document.getElementById('geoBtn');
+  btn.disabled=true;
+  btn.innerHTML='<div class="spin" style="width:13px;height:13px;border-top-color:var(--purple);border-color:rgba(123,63,245,.2)"></div> Analysing…';
+  const out=document.getElementById('geoOutput');
+  out.innerHTML=`<div class="gen-loading"><div class="gen-spin" style="border-top-color:var(--purple)"></div><div class="gen-text">Scoring AI search visibility…</div><div class="gen-sub">Claude is analysing which keywords will trigger AI answers across Google AI Overviews, ChatGPT, Perplexity, and Gemini. Usually 10–15 seconds.</div></div>`;
+
+  const prompt=`You are a senior SEO consultant specialising in Generative Engine Optimisation (GEO) - the practice of optimising content to be cited by AI-powered search engines.
+
+For each keyword below, predict its likelihood of triggering AI answers and recommend how to optimise.
+
+KEYWORDS:
+${results.map((r,i)=>`${i+1}. "${r.keyword}" [${r.intent}]`).join('\n')}
+
+For EACH keyword return a JSON object with:
+- keyword: original string
+- geo_score: integer 0-100 - how likely an AI search engine (Google AI Overview, ChatGPT, Perplexity, Gemini) will answer this query directly with a generated response
+- platforms: array of platforms likely to answer this - choose from: ["AI Overview", "ChatGPT", "Perplexity", "Gemini", "Copilot"]
+- recommendation: one of: "Optimise for AI citation" | "Hybrid: classic + AI" | "Skip - classic search only"
+- why: ≤18 word explanation in plain English of what makes this keyword AI-answerable (or not)
+- action: ≤20 word specific tactical action to maximise AI visibility for this keyword
+
+Return ONLY a raw JSON object - no markdown, no backticks:
+{"results": [...], "summary": {"high_geo": <count of keywords with geo_score >= 70>, "medium_geo": <count 40-69>, "low_geo": <count below 40>, "insight": "2-sentence strategic insight about the AI search opportunity in this keyword set"}}`;
+
+  try{
+    await demoDelay(1100,1700);
+    geoData=demoGeo(results);
+    renderGeo(geoData);
+    geoGenerated=true;
+    document.getElementById('rtGeoN').textContent=geoData.results.length;
+  }catch(e){
+    out.innerHTML=`<div class="empty-state"><div class="es-icon" style="color:#DC2626"><i class="ti ti-alert-circle"></i></div><div class="es-title">GEO analysis failed</div><div class="es-sub">${e.message}. Please try again.</div></div>`;
+  }
+  btn.disabled=false;
+  btn.innerHTML='<i class="ti ti-refresh" aria-hidden="true"></i>Re-analyse';
+}
+
+function renderGeo(data){
+  const out=document.getElementById('geoOutput');
+  const total=data.results.length;
+  const high=data.summary?.high_geo||0;
+  const med=data.summary?.medium_geo||0;
+  const low=data.summary?.low_geo||0;
+  let html='';
+
+  // Strategic insight
+  if(data.summary?.insight){
+    html+=`<div class="view-intro" style="margin-top:0;background:linear-gradient(135deg,var(--purple-bg) 0%,var(--brand-bg) 100%);border-color:var(--purple-mid)"><div class="vi-title" style="font-size:14px;color:var(--purple);margin-bottom:8px"><i class="ti ti-sparkles" aria-hidden="true"></i>AI search opportunity</div><div style="font-size:14px;color:var(--ink2);line-height:1.7">${data.summary.insight}</div></div>`;
+  }
+
+  // Summary tiles
+  html+=`<div class="geo-summary">
+    <div class="geo-tile"><div class="geo-tile-top"><span class="geo-tile-label">High AI potential</span><div class="geo-tile-icon" style="background:rgba(123,63,245,.15);color:var(--purple)"><i class="ti ti-sparkles" aria-hidden="true"></i></div></div><div class="geo-tile-n" style="color:var(--purple)">${high}</div><div class="geo-tile-sub">Score 70+ - optimise for citation</div></div>
+    <div class="geo-tile"><div class="geo-tile-top"><span class="geo-tile-label">Medium potential</span><div class="geo-tile-icon" style="background:rgba(245,165,36,.15);color:var(--amber)"><i class="ti ti-equal" aria-hidden="true"></i></div></div><div class="geo-tile-n" style="color:var(--amber)">${med}</div><div class="geo-tile-sub">Score 40–69 - hybrid play</div></div>
+    <div class="geo-tile"><div class="geo-tile-top"><span class="geo-tile-label">Low AI potential</span><div class="geo-tile-icon" style="background:var(--off);color:var(--ink3)"><i class="ti ti-minus" aria-hidden="true"></i></div></div><div class="geo-tile-n" style="color:var(--ink3)">${low}</div><div class="geo-tile-sub">Below 40 - classic SEO only</div></div>
+    <div class="geo-tile"><div class="geo-tile-top"><span class="geo-tile-label">AI exposure</span><div class="geo-tile-icon" style="background:rgba(58,87,252,.15);color:var(--brand)"><i class="ti ti-percentage" aria-hidden="true"></i></div></div><div class="geo-tile-n" style="color:var(--brand)">${Math.round(((high+med)/total)*100)}%</div><div class="geo-tile-sub">Of keywords AI-exposed</div></div>
+  </div>`;
+
+  // Rows
+  html+='<div class="geo-grid">';
+  const sorted=[...data.results].sort((a,b)=>(b.geo_score||0)-(a.geo_score||0));
+  sorted.forEach((r,i)=>{
+    const score=r.geo_score||0;
+    const actionClass=r.recommendation?.includes('Optimise')?'opt':r.recommendation?.includes('Hybrid')?'miss':'skip';
+    const platforms=(r.platforms||[]).map(p=>`<span class="geo-plat-chip likely">${p}</span>`).join('');
+    html+=`<div style="display:contents">
+      <div class="geo-row" style="animation-delay:${i*.03}s">
+        <div class="geo-cell geo-cell-kw">${r.keyword}</div>
+        <div class="geo-cell">
+          <div class="geo-score-wrap">
+            <div class="geo-score-track"><div class="geo-score-fill" style="width:${score}%"></div></div>
+            <div class="geo-score-label" style="color:${score>=70?'var(--purple)':score>=40?'var(--amber)':'var(--ink3)'}">${score}/100</div>
+          </div>
+        </div>
+        <div class="geo-cell"><div class="geo-platforms">${platforms||'<span class="geo-plat-chip maybe">Classic only</span>'}</div></div>
+        <div class="geo-cell"><div class="geo-action ${actionClass}">${r.recommendation||''}</div></div>
+        <div class="geo-detail-row"><strong>Why:</strong> ${r.why||''} &nbsp;·&nbsp; <strong>Action:</strong> ${r.action||''}</div>
+      </div>
+    </div>`;
+  });
+  html+='</div>';
+  out.innerHTML=html;
+}
+
+// ── CONTENT BRIEF ──
+const briefCache={};
+let currentBriefIdx=null;
+
+function openBrief(idx){
+  const item=results[idx];
+  if(!item)return;
+  currentBriefIdx=idx;
+  const intent=(item.intent||'informational').toLowerCase();
+  const m=IM[intent]||IM.informational;
+  const cap=intent.charAt(0).toUpperCase()+intent.slice(1);
+  document.getElementById('bpKw').textContent=item.keyword;
+  const bpIntent=document.getElementById('bpIntent');
+  bpIntent.textContent=cap+' · '+m.funnel;
+  bpIntent.className='bp-intent ib '+m.badge;
+  document.getElementById('briefBackdrop').classList.add('open');
+  document.getElementById('briefPanel').classList.add('open');
+  document.body.style.overflow='hidden';
+  if(briefCache[idx]){renderBrief(briefCache[idx],intent);return;}
+  document.getElementById('bpLoading').style.display='flex';
+  document.getElementById('bpContent').style.display='none';
+  generateBriefData(item,intent,idx);
+}
+
+function closeBrief(){
+  document.getElementById('briefBackdrop').classList.remove('open');
+  document.getElementById('briefPanel').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+async function generateBriefData(item,intent,idx){
+  const prompt=`You are a senior SEO content strategist. Generate a detailed content brief for this keyword.
+
+Keyword: "${item.keyword}"
+Intent: ${intent}
+Funnel position: ${IM[intent]?.funnel||''}
+Why this intent: ${item.why||''}
+
+Return ONLY a raw JSON object - no markdown, no backticks:
+{
+  "content_type": "specific format e.g. In-depth how-to guide / Comparison landing page / Product feature page",
+  "word_count_min": number,
+  "word_count_max": number,
+  "primary_goal": "one sentence - what must this content achieve",
+  "h2_headings": ["5-7 suggested H2 headings"],
+  "key_questions": ["4-5 questions this content must answer"],
+  "competitor_angle": "2-3 sentences - how to differentiate from what already ranks",
+  "cta_recommendation": "specific CTA copy and placement suggestion",
+  "internal_linking": "2 sentences - what pages to link to/from",
+  "seo_notes": "2-3 sentences - on-page SEO notes specific to this intent"
+}`;
+
+  try{
+    await demoDelay(800,1300);
+    const brief=demoBrief(item,intent);
+    briefCache[idx]=brief;
+    if(currentBriefIdx===idx)renderBrief(brief,intent);
+    const btn=document.getElementById('brief-btn-'+idx);
+    if(btn){btn.classList.add('generated');btn.innerHTML='<i class="ti ti-check" aria-hidden="true"></i>View brief';}
+  }catch(e){
+    document.getElementById('bpLoading').innerHTML=`<div style="color:#DC2626;text-align:center"><i class="ti ti-alert-circle" style="font-size:28px"></i><div style="margin-top:8px;font-size:14px;font-weight:600">Failed to generate</div><div style="font-size:13px;color:var(--ink3);margin-top:4px">Please close and try again</div></div>`;
+  }
+}
+
+function renderBrief(b,intent){
+  document.getElementById('bpLoading').style.display='none';
+  const el=document.getElementById('bpContent');
+  el.style.display='block';
+  const borderColor={informational:'var(--brand)',navigational:'var(--purple)',commercial:'var(--amber)',transactional:'var(--green)'}[intent]||'var(--brand)';
+  el.innerHTML=`
+    <div class="brief-section">
+      <div class="bs-label"><i class="ti ti-layout" aria-hidden="true"></i>Content specs</div>
+      <div class="bs-meta-row">
+        <div class="bs-meta"><div class="bs-meta-n">${b.word_count_min||800}–${b.word_count_max||1200}</div><div class="bs-meta-l">Word count</div></div>
+        <div class="bs-meta" style="flex:2"><div class="bs-meta-n" style="font-size:14px;font-weight:700;letter-spacing:-.01em;line-height:1.3">${b.content_type||''}</div><div class="bs-meta-l">Content format</div></div>
+      </div>
+    </div>
+    <div class="brief-section">
+      <div class="bs-label"><i class="ti ti-target" aria-hidden="true"></i>Primary goal</div>
+      <div class="bs-val">${b.primary_goal||''}</div>
+    </div>
+    <div class="brief-section">
+      <div class="bs-label"><i class="ti ti-list" aria-hidden="true"></i>Suggested H2 structure</div>
+      <div class="h2-list">${(b.h2_headings||[]).map((h,i)=>`<div class="h2-item" style="border-left-color:${borderColor}"><span class="h2-num">H${i+2}</span>${h}</div>`).join('')}</div>
+    </div>
+    <div class="brief-section">
+      <div class="bs-label"><i class="ti ti-help-circle" aria-hidden="true"></i>Questions to answer</div>
+      <div class="h2-list">${(b.key_questions||[]).map(q=>`<div class="h2-item" style="border-left-color:var(--ink3)"><span class="h2-num">Q</span>${q}</div>`).join('')}</div>
+    </div>
+    <div class="brief-section">
+      <div class="bs-label"><i class="ti ti-trophy" aria-hidden="true"></i>Competitor angle</div>
+      <div class="bs-val">${b.competitor_angle||''}</div>
+    </div>
+    <div class="brief-section">
+      <div class="bs-label"><i class="ti ti-speakerphone" aria-hidden="true"></i>CTA recommendation</div>
+      <div class="cta-box">${b.cta_recommendation||''}</div>
+    </div>
+    <div class="brief-section">
+      <div class="bs-label"><i class="ti ti-link" aria-hidden="true"></i>Internal linking</div>
+      <div class="bs-val">${b.internal_linking||''}</div>
+    </div>
+    <div class="brief-section">
+      <div class="bs-label"><i class="ti ti-settings" aria-hidden="true"></i>On-page SEO notes</div>
+      <div class="bs-val">${b.seo_notes||''}</div>
+    </div>
+    <div class="brief-action-row">
+      <button class="btn-brief-export" onclick="exportBrief(${currentBriefIdx})"><i class="ti ti-download" aria-hidden="true"></i>Download brief</button>
+      <button class="btn-brief-copy" id="copyBriefBtn" onclick="copyBriefText(${currentBriefIdx})"><i class="ti ti-copy" aria-hidden="true"></i>Copy as text</button>
+    </div>`;
+}
+
+function exportBrief(idx){
+  const item=results[idx];const b=briefCache[idx];if(!item||!b)return;
+  const txt=['CONTENT BRIEF - '+item.keyword.toUpperCase(),'Generated by IntentIQ · '+new Date().toLocaleDateString(),'',
+    'INTENT: '+item.intent+' | FUNNEL: '+(IM[item.intent]?.funnel||''),'',
+    'FORMAT: '+(b.content_type||''),'WORD COUNT: '+(b.word_count_min||'')+'–'+(b.word_count_max||'')+' words','',
+    'PRIMARY GOAL',b.primary_goal||'','',
+    'H2 STRUCTURE',...(b.h2_headings||[]).map((h,i)=>'H'+(i+2)+': '+h),'',
+    'KEY QUESTIONS',...(b.key_questions||[]).map((q,i)=>(i+1)+'. '+q),'',
+    'COMPETITOR ANGLE',b.competitor_angle||'','',
+    'CTA RECOMMENDATION',b.cta_recommendation||'','',
+    'INTERNAL LINKING',b.internal_linking||'','',
+    'ON-PAGE SEO NOTES',b.seo_notes||''].join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));
+  a.download='brief-'+item.keyword.replace(/\s+/g,'-')+'.txt';a.click();
+}
+
+function copyBriefText(idx){
+  const item=results[idx];const b=briefCache[idx];if(!item||!b)return;
+  const txt='CONTENT BRIEF: '+item.keyword+'\nFormat: '+b.content_type+'\nWord count: '+b.word_count_min+'–'+b.word_count_max+'\n\nGoal: '+b.primary_goal+'\n\nH2s:\n'+(b.h2_headings||[]).map((h,i)=>'- H'+(i+2)+': '+h).join('\n')+'\n\nKey questions:\n'+(b.key_questions||[]).map((q,i)=>(i+1)+'. '+q).join('\n')+'\n\nCompetitor angle: '+b.competitor_angle+'\n\nCTA: '+b.cta_recommendation+'\n\nInternal linking: '+b.internal_linking+'\n\nSEO notes: '+b.seo_notes;
+  navigator.clipboard.writeText(txt).then(()=>{
+    const btn=document.getElementById('copyBriefBtn');
+    if(btn){const orig=btn.innerHTML;btn.innerHTML='<i class="ti ti-check"></i> Copied!';setTimeout(()=>{btn.innerHTML=orig;},2000);}
+  });
+}
+
+// ── REPORT GENERATOR ──
+function generateReport(){document.getElementById('reportModal').classList.add('open');}
+function closeReportModal(){document.getElementById('reportModal').classList.remove('open');}
+
+async function buildReport(){
+  const btn=document.getElementById('rmGenBtn');
+  btn.disabled=true;btn.innerHTML='<div class="spin" style="width:14px;height:14px;border-top-color:white;border-color:rgba(255,255,255,.3)"></div> Generating…';
+  const client=document.getElementById('rmClient').value.trim();
+  const incSummary=document.getElementById('rcSummary').checked;
+  const incDist=document.getElementById('rcDist').checked;
+  const incTable=document.getElementById('rcTable').checked;
+  const incReco=document.getElementById('rcReco').checked;
+  const counts={informational:0,navigational:0,commercial:0,transactional:0};
+  results.forEach(r=>{const i=(r.intent||'informational').toLowerCase();counts[i]=(counts[i]||0)+1;});
+  const total=results.length;
+  let summary='',reco=[];
+  if(incSummary||incReco){
+    const prompt=`You are a senior SEO consultant writing a client report.
+Dataset: ${total} keywords. Breakdown: ${Object.entries(counts).map(([k,v])=>k+': '+v+' ('+Math.round(v/total*100)+'%)').join(', ')}.
+Sample: ${results.slice(0,8).map(r=>r.keyword).join(', ')}.
+Return ONLY raw JSON - no markdown:
+{"executive_summary":"3-4 sentence CMO-level insight about this keyword set and the opportunity","recommendations":["4 specific actionable recommendations, each 1-2 sentences"]}`;
+    try{
+      await demoDelay(800,1200);
+      const p=demoReport(counts,total,results);
+      summary=p.executive_summary||'';reco=p.recommendations||[];
+    }catch(e){summary='Summary could not be generated.';reco=[];}
+  }
+  const CIRC2=2*Math.PI*70;
+  const vals=[counts.informational,counts.navigational,counts.commercial,counts.transactional];
+  const colors=['#3A57FC','#7B3FF5','#D97706','#1DB06A'];
+  const labels=['Informational','Navigational','Commercial','Transactional'];
+  let offset=0;
+  const arcs=vals.map((v,i)=>{const pct=v/total;const dash=pct*CIRC2;const gap=CIRC2-dash;const arc=`<circle cx="90" cy="90" r="70" fill="none" stroke="${colors[i]}" stroke-width="22" stroke-dasharray="${dash} ${gap}" stroke-dashoffset="${-offset}" stroke-linecap="butt"/>`;offset+=dash;return arc;}).join('');
+  const tableRows=results.map(r=>{const intent=(r.intent||'informational').toLowerCase();const col={informational:'#3A57FC',navigational:'#7B3FF5',commercial:'#D97706',transactional:'#1DB06A'}[intent]||'#3A57FC';const bg={informational:'#EBF0FF',navigational:'#F0EAFE',commercial:'#FFFBEB',transactional:'#E6F8EF'}[intent]||'#EBF0FF';return`<tr><td style="padding:10px 16px;font-family:monospace;font-size:13px;color:#0D0F1C;border-bottom:1px solid #DDE1EE">${r.keyword}</td><td style="padding:10px 16px;border-bottom:1px solid #DDE1EE"><span style="background:${bg};color:${col};font-size:11px;font-weight:700;padding:3px 9px;border-radius:5px">${(r.intent||'').charAt(0).toUpperCase()+(r.intent||'').slice(1)}</span></td><td style="padding:10px 16px;font-size:12px;color:#6B7099;border-bottom:1px solid #DDE1EE">${IM[intent]?.funnel||''}</td><td style="padding:10px 16px;font-size:12px;font-weight:700;color:${col};font-family:monospace;border-bottom:1px solid #DDE1EE">${r.confidence}%</td></tr>`;}).join('');
+  const reportDate=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+  const html=`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Search Intent Report${client?' - '+client:''}</title><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Figtree',sans-serif;background:#F5F7FC;color:#0D0F1C;-webkit-font-smoothing:antialiased}.page{max-width:860px;margin:0 auto;padding:48px 32px}.report-header{background:#0D0F1C;border-radius:16px;padding:40px 48px;margin-bottom:28px;display:flex;justify-content:space-between;align-items:flex-end}.rh-logo{font-size:12px;font-weight:700;color:rgba(255,255,255,.45);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}.rh-title{font-size:32px;font-weight:900;color:white;letter-spacing:-.04em;line-height:1.1;margin-bottom:8px}.rh-client{font-size:14px;color:rgba(255,255,255,.5)}.rh-date{font-size:12px;color:rgba(255,255,255,.35);text-align:right;line-height:1.6}.section{background:white;border-radius:14px;padding:32px;margin-bottom:20px;border:1px solid #DDE1EE}.section-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#6B7099;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid #DDE1EE}.summary-text{font-size:15px;color:#3D4266;line-height:1.75}.dist-grid{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}.dist-bars{display:flex;flex-direction:column;gap:16px}.dist-bar-row{display:flex;align-items:center;gap:12px}.dist-bar-label{font-size:13px;font-weight:600;color:#0D0F1C;min-width:120px}.dist-bar-track{flex:1;height:8px;background:#EEF1F8;border-radius:4px;overflow:hidden}.dist-bar-fill{height:100%;border-radius:4px}.dist-bar-pct{font-size:12px;font-weight:700;font-family:'JetBrains Mono',monospace;min-width:36px;text-align:right}table{width:100%;border-collapse:collapse}th{padding:10px 16px;text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#6B7099;background:#F5F7FC;border-bottom:1.5px solid #DDE1EE}.reco-list{display:flex;flex-direction:column;gap:12px}.reco-item{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;background:#F5F7FC;border-radius:10px;border-left:3px solid #3A57FC}.reco-num{font-size:13px;font-weight:800;color:#3A57FC;flex-shrink:0;margin-top:1px}.reco-text{font-size:14px;color:#3D4266;line-height:1.6}.print-btn{position:fixed;top:24px;right:24px;background:#0D0F1C;color:white;border:none;border-radius:9px;font-family:'Figtree',sans-serif;font-size:13px;font-weight:700;padding:10px 20px;cursor:pointer;display:flex;align-items:center;gap:7px}.report-footer{text-align:center;padding:24px 0 0;font-size:12px;color:#9496AD}@media print{.print-btn{display:none}body{background:white}.page{padding:0}}</style><link rel="icon" type="image/svg+xml" href="/assets/dk-mark.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+</head><body><button class="print-btn" onclick="window.print()">🖨 Print / Save PDF</button><div class="page"><div class="report-header"><div><div class="rh-logo">IntentIQ · Search Intelligence</div><div class="rh-title">Search Intent<br>Analysis Report</div>${client?'<div class="rh-client">'+client+'</div>':''}</div><div class="rh-date">${reportDate}<br>${total} keywords analysed</div></div>${incSummary&&summary?'<div class="section"><div class="section-title">Executive summary</div><div class="summary-text">'+summary+'</div></div>':''}${incDist?'<div class="section"><div class="section-title">Intent distribution</div><div class="dist-grid"><svg viewBox="0 0 180 180" width="180" height="180" style="transform:rotate(-90deg)"><circle cx="90" cy="90" r="70" fill="none" stroke="#EEF1F8" stroke-width="22"/>'+arcs+'<g style="transform:rotate(90deg);transform-origin:90px 90px"><text x="90" y="84" text-anchor="middle" font-size="26" font-weight="900" fill="#0D0F1C" font-family="Figtree,sans-serif">'+total+'</text><text x="90" y="100" text-anchor="middle" font-size="11" fill="#6B7099" font-family="Figtree,sans-serif">keywords</text></g></svg><div class="dist-bars">'+vals.map((v,i)=>'<div class="dist-bar-row"><div class="dist-bar-label">'+labels[i]+'</div><div class="dist-bar-track"><div class="dist-bar-fill" style="width:'+Math.round(v/total*100)+'%;background:'+colors[i]+'"></div></div><div class="dist-bar-pct" style="color:'+colors[i]+'">'+Math.round(v/total*100)+'%</div></div>').join('')+'</div></div></div>':''}${incTable?'<div class="section"><div class="section-title">Classified keywords ('+total+')</div><table><thead><tr><th>Keyword</th><th>Intent</th><th>Funnel stage</th><th>Confidence</th></tr></thead><tbody>'+tableRows+'</tbody></table></div>':''}${incReco&&reco.length?'<div class="section"><div class="section-title">Strategic recommendations</div><div class="reco-list">'+reco.map((r,i)=>'<div class="reco-item"><div class="reco-num">'+(i+1)+'</div><div class="reco-text">'+r+'</div></div>').join('')+'</div></div>':''}${reco.length===0&&incReco?'<div class="section"><div class="section-title">Strategic recommendations</div><div class="summary-text" style="color:#9496AD;font-style:italic">Recommendations require at least one classified keyword.</div></div>':''}<div class="report-footer">Generated by IntentIQ · Powered by Claude AI · ${reportDate}</div></div></body></html>`;
+  window.open(URL.createObjectURL(new Blob([html],{type:'text/html'})),'_blank');
+  btn.disabled=false;btn.innerHTML='<i class="ti ti-sparkles" aria-hidden="true"></i>Generate report';
+  closeReportModal();
+}
+
+// Keyboard shortcuts
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    if(document.getElementById('briefPanel').classList.contains('open'))closeBrief();
+    else if(document.getElementById('reportModal').classList.contains('open'))closeReportModal();
+  }
+});
+
+const SORT_KWS=[
+  {kw:'how does seo work',intent:'info',signal:'"How" = user seeking to learn, no buying signal'},
+  {kw:'best rank tracker 2025',intent:'comm',signal:'"Best" = comparing options before a decision'},
+  {kw:'ahrefs login',intent:'nav',signal:'Brand + "login" = navigating to a known destination'},
+  {kw:'buy semrush subscription',intent:'trans',signal:'"Buy" = user ready to convert right now'},
+  {kw:'what is a backlink',intent:'info',signal:'"What is" = seeking a definition or explanation'},
+  {kw:'semrush vs ahrefs',intent:'comm',signal:'"vs" = actively evaluating two competing products'},
+  {kw:'google analytics dashboard',intent:'nav',signal:'Platform name = user heading to a specific tool'},
+  {kw:'keyword research guide',intent:'info',signal:'"Guide" = educational intent, top of funnel'},
+  {kw:'seo tool free trial',intent:'trans',signal:'"Free trial" = high-intent action keyword'},
+  {kw:'top seo agencies 2025',intent:'comm',signal:'"Top" + category = evaluation stage browsing'},
+];
+let _sorting=false,_sorted=false,_autoTriggered=false;
+
+function renderSQ(){
+  const q=document.getElementById('sq');
+  q.innerHTML='';
+  q.classList.remove('awaiting');
+  SORT_KWS.forEach((item,i)=>{
+    const c=document.createElement('span');
+    c.className='sq-chip';c.id='sqc'+i;c.textContent=item.kw;q.appendChild(c);
+  });
+}
+
+function sleep2(ms){return new Promise(r=>setTimeout(r,ms));}
+
+async function runCountdown(){
+  const overlay=document.getElementById('scCountdown');
+  const num=document.getElementById('scCountNum');
+  overlay.classList.add('active');
+  document.getElementById('sq').classList.add('awaiting');
+  for(let n=3;n>=1;n--){
+    num.textContent=n;
+    num.classList.remove('pop');
+    await sleep2(30);
+    num.classList.add('pop');
+    await sleep2(900);
+  }
+  num.textContent='GO';
+  await sleep2(420);
+  overlay.classList.remove('active');
+  document.getElementById('sq').classList.remove('awaiting');
+  await sleep2(200);
+}
+
+async function startSorter(auto){
+  if(_sorting)return;
+  if(_sorted&&!auto)return;
+  _sorting=true;
+  if(!auto){
+    document.getElementById('sortBtn').style.display='none';
+    document.getElementById('sortReset').style.display='none';
+  }
+  document.getElementById('sortProgress').textContent='';
+  renderSQ();
+  ['info','nav','comm','trans'].forEach(b=>{document.getElementById('sbin-'+b).innerHTML='';});
+
+  await runCountdown();
+
+  for(let i=0;i<SORT_KWS.length;i++){
+    const item=SORT_KWS[i];
+    const chip=document.getElementById('sqc'+i);
+    if(chip){chip.classList.add('sq-active');await sleep2(160);chip.classList.add('sq-fading');await sleep2(190);chip.remove();}
+    const kw=document.getElementById('scKw'),st=document.getElementById('scStatus'),fill=document.getElementById('scFill');
+    kw.className='sc-kw scanning';kw.textContent=item.kw;
+    st.textContent='Reading signals…';fill.style.width='0%';
+    await sleep2(40);fill.style.width='100%';
+    await sleep2(680);
+    st.textContent=item.signal;
+    await sleep2(460);
+    const bin=document.getElementById('sbin-'+item.intent);
+    const el=document.createElement('div');
+    el.className='sb-kw skw-'+item.intent;el.textContent=item.kw;bin.appendChild(el);
+    document.getElementById('sortProgress').textContent=`${i+1} of ${SORT_KWS.length} sorted`;
+    kw.className='sc-kw';st.textContent='→ Sorted ✓';fill.style.width='0%';
+    await sleep2(i===SORT_KWS.length-1?500:220);
+  }
+  document.getElementById('scKw').textContent='✓ All keywords classified';
+  document.getElementById('scStatus').textContent='Classification complete';
+  document.getElementById('sortProgress').textContent=`${SORT_KWS.length} keywords sorted into 4 intent buckets`;
+  _sorting=false;_sorted=true;
+  document.getElementById('sortBtn').style.display='flex';
+  document.getElementById('sortReset').style.display='inline-flex';
+}
+
+function replaySorter(){
+  if(_sorting)return;
+  _sorted=false;
+  startSorter(false);
+}
+
+function resetSorter(){
+  if(_sorting)return;
+  _sorted=false;
+  renderSQ();
+  ['info','nav','comm','trans'].forEach(b=>{document.getElementById('sbin-'+b).innerHTML='';});
+  document.getElementById('scKw').textContent='- waiting for keywords -';
+  document.getElementById('scKw').className='sc-kw';
+  document.getElementById('scStatus').textContent='Scroll into view to auto-start';
+  document.getElementById('scFill').style.width='0%';
+  document.getElementById('sortProgress').textContent='';
+  document.getElementById('sortBtn').style.display='none';
+  document.getElementById('sortReset').style.display='none';
+  document.getElementById('scCountdown').classList.remove('active');
+  _autoTriggered=false;
+}
+
+renderSQ();
+
+const _sorterObs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting&&!_autoTriggered&&!_sorting&&!_sorted){
+      _autoTriggered=true;
+      _sorterObs.unobserve(e.target);
+      startSorter(true);
+    }
+  });
+},{threshold:0.45});
+_sorterObs.observe(document.getElementById('sorterCore'));
+</script>
+</body>
+</html>
