@@ -143,9 +143,11 @@
         { label: 'About', hint: 'Page', href: '/about' },
         { label: 'Case Studies', hint: 'Page', href: '/case-studies' },
         { label: 'Speaking', hint: 'Page', href: '/speaking' },
-        { label: 'SEO Glossary', hint: '87 terms', href: '/glossary' },
-        { label: 'SEO Health Check', hint: 'Free tool', href: '/seo-health-check' },
-        { label: 'QueryMind - LLM Journey Mapper', hint: 'Free tool', href: '/querymind' },
+        { label: 'Blog', hint: 'Page', href: '/blog' },
+        { label: 'How to choose an SEO company', hint: 'Guide', href: '/guides/how-to-choose-an-seo-company' },
+        { label: 'The SEO Clock', hint: 'Free tool', href: '/seo-clock' },
+        { label: 'The Sequencer', hint: 'Free tool', href: '/sequencer' },
+        { label: 'Search Intent Analyzer', hint: 'Free tool', href: '/intent-analyzer' },
         { label: 'SEO Consultancy', hint: 'Service', href: '/seo-consultancy' },
         { label: 'SEO Auditing + Roadmaps', hint: 'Service', href: '/seo-audits-and-roadmaps' },
         { label: 'Content Team Guidance', hint: 'Service', href: '/content-team-guidance' },
@@ -297,65 +299,6 @@
       };
       window.addEventListener('scroll', updProg, { passive: true });
       updProg();
-    }
-
-    /* ---- SEO health check quiz ---- */
-    var hcQuiz = document.getElementById('hc-quiz');
-    if (hcQuiz) {
-      var hcQs = [
-        { q: 'How has your organic traffic moved over the last 6 months?', opts: [['Growing steadily', 2], ['Flat', 1], ['Declining', 0], ['We don\u2019t really track it', 0]] },
-        { q: 'Do you know which keywords actually drive revenue - not just traffic?', opts: [['Yes - mapped to pipeline', 2], ['Roughly', 1], ['No', 0]] },
-        { q: 'Do multiple pages on your site rank for the same keyword?', opts: [['No - one page per keyword, by design', 2], ['Not sure', 1], ['Yes, several overlap', 0]] },
-        { q: 'Does ChatGPT / AI Overviews ever cite or recommend you?', opts: [['Yes - and we track it', 2], ['Occasionally, by luck', 1], ['No idea', 0]] },
-        { q: 'How often do you refresh and reoptimise old content?', opts: [['Regular programme', 2], ['Occasionally', 1], ['Never - we only publish new', 0]] }
-      ];
-      var hcIdx = 0, hcScore = 0, hcAnswers = [];
-      var hcQEl = document.getElementById('hc-question');
-      var hcOEl = document.getElementById('hc-options');
-      var hcSteps = document.querySelectorAll('[data-hc-step]');
-      var hcShow = function () {
-        var item = hcQs[hcIdx];
-        hcQEl.textContent = (hcIdx + 1) + '. ' + item.q;
-        hcOEl.innerHTML = '';
-        item.opts.forEach(function (o) {
-          var b = document.createElement('button');
-          b.className = 'hc-opt';
-          b.textContent = o[0];
-          b.addEventListener('click', function () {
-            hcScore += o[1];
-            hcAnswers.push(item.q + ' \u2192 ' + o[0]);
-            hcSteps[hcIdx].style.background = 'oklch(0.55 0.17 255)';
-            hcIdx++;
-            if (hcIdx < hcQs.length) hcShow();
-            else hcDone();
-          });
-          hcOEl.appendChild(b);
-        });
-      };
-      var hcDone = function () {
-        hcQuiz.style.display = 'none';
-        var res = document.getElementById('hc-result');
-        res.style.display = 'block';
-        var v;
-        if (hcScore >= 8) v = ['Strong foundation', 'Your channel is in good shape - the wins now are in AI visibility, CRO, and compounding what works. That\u2019s exactly where a strategist adds leverage over an agency checklist.', '#0e7a47'];
-        else if (hcScore >= 5) v = ['Solid, but leaking', 'The basics are there, but you\u2019re likely losing rankings to cannibalization, decay, or untracked AI answers. A focused quarter of fixes usually moves the needle fast.', '#b58900'];
-        else v = ['Sitting on untapped potential', 'You\u2019re almost certainly leaving traffic and revenue on the table. The good news: sites in this position show the steepest growth once a real strategy lands - that\u2019s where my 275\u2013700% results came from.', '#e04e2b'];
-        document.getElementById('hc-score').textContent = hcScore + '/10';
-        document.getElementById('hc-score').style.color = v[2];
-        document.getElementById('hc-verdict').textContent = v[0];
-        document.getElementById('hc-detail').textContent = v[1];
-        var cta = document.getElementById('hc-cta');
-        if (cta) cta.href = 'mailto:hello@davorkarafiloski.com?subject=' + encodeURIComponent('SEO Health Check: ' + hcScore + '/10 - ' + v[0]) + '&body=' + encodeURIComponent('My answers:\n\n' + hcAnswers.join('\n') + '\n\nMy site: ');
-      };
-      var hcRestart = document.getElementById('hc-restart');
-      if (hcRestart) hcRestart.addEventListener('click', function () {
-        hcIdx = 0; hcScore = 0; hcAnswers = [];
-        hcSteps.forEach(function (s) { s.style.background = '#e3e9f2'; });
-        document.getElementById('hc-result').style.display = 'none';
-        hcQuiz.style.display = 'block';
-        hcShow();
-      });
-      hcShow();
     }
 
     /* ---- ROI forecast calculator (delegated: survives late render) ---- */
