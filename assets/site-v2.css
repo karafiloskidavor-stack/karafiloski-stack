@@ -64,3 +64,5 @@ body.dk-dark .nav-open .nav-links>a,body.dk-dark .nav-open .nav-links>[data-menu
 @media(max-width:480px){.lead-btn{width:100%}}
 body.dk-dark .lead-input{background:#0f1728;border-color:#243350;color:#e6ecf7}
 body.dk-dark .lead-done .lead-msg{color:#e6ecf7!important}
+
+@media(max-width:560px){div[data-cols="2"]{grid-template-columns:1fr!important}}
