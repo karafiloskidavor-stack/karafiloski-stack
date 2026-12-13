@@ -145,7 +145,6 @@
         { label: 'Speaking', hint: 'Page', href: '/speaking' },
         { label: 'Blog', hint: 'Page', href: '/blog' },
         { label: 'How to choose an SEO company', hint: 'Guide', href: '/guides/how-to-choose-an-seo-company' },
-        { label: 'Search Intent Analyzer', hint: 'Free tool', href: '/intent-analyzer' },
         { label: 'All services', hint: 'Page', href: '/services' },
         { label: 'SEO Consulting', hint: 'Service', href: '/services/seo-consulting' },
         { label: 'SEO Auditing + Roadmaps', hint: 'Service', href: '/services/seo-audits-and-roadmaps' },
@@ -397,13 +396,22 @@
     var a = e.target && e.target.closest ? e.target.closest('[data-yt]') : null;
     if (!a) return;
     e.preventDefault();
-    var wrap = a.parentElement;
+    if (a.querySelector('iframe')) return;
+    /* The player goes inside the thumbnail link itself, which always carries the
+       16:9 box (on the homepage the link is the box; on /speaking it fills a
+       16:9 wrapper). Replacing the link collapsed the player to zero height,
+       so only the audio played. */
+    var cs = window.getComputedStyle(a);
+    if (cs.position === 'static') a.style.position = 'relative';
     var f = document.createElement('iframe');
-    f.src = 'https://www.youtube.com/embed/' + a.getAttribute('data-yt') + '?start=' + a.getAttribute('data-start') + '&autoplay=1';
-    f.allow = 'autoplay; encrypted-media; fullscreen';
+    f.src = 'https://www.youtube.com/embed/' + a.getAttribute('data-yt') + '?start=' + (a.getAttribute('data-start') || 0) + '&autoplay=1&rel=0';
+    f.title = (a.querySelector('img') && a.querySelector('img').alt) || 'YouTube video';
+    f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
     f.allowFullscreen = true;
-    f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
-    wrap.replaceChild(f, a);
+    f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;z-index:5;background:#000;border-radius:inherit';
+    a.classList.add('yt-playing');
+    a.style.cursor = 'default';
+    a.appendChild(f);
   });
 
   /* ---- email CTAs ----
@@ -426,7 +434,15 @@
   }
   function copyText(txt) {
     try {
-      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(function () { legacyCopy(txt); });
+        return;
+      }
+      legacyCopy(txt);
+    } catch (_) {}
+  }
+  function legacyCopy(txt) {
+    try {
       var ta = document.createElement('textarea');
       ta.value = txt; ta.style.cssText = 'position:fixed;opacity:0';
       document.body.appendChild(ta); ta.select();
