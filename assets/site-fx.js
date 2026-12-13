@@ -145,8 +145,6 @@
         { label: 'Speaking', hint: 'Page', href: '/speaking' },
         { label: 'Blog', hint: 'Page', href: '/blog' },
         { label: 'How to choose an SEO company', hint: 'Guide', href: '/guides/how-to-choose-an-seo-company' },
-        { label: 'The SEO Clock', hint: 'Free tool', href: '/seo-clock' },
-        { label: 'The Sequencer', hint: 'Free tool', href: '/sequencer' },
         { label: 'Search Intent Analyzer', hint: 'Free tool', href: '/intent-analyzer' },
         { label: 'SEO Consultancy', hint: 'Service', href: '/seo-consultancy' },
         { label: 'SEO Auditing + Roadmaps', hint: 'Service', href: '/seo-audits-and-roadmaps' },

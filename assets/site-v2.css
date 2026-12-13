@@ -1,0 +1,66 @@
+/* davorkarafiloski.com, site-wide design layer (Dec 2026)
+   Navy and azure stay the base; the Search Console violet is blended in as the third colour.
+   Loaded after each page's own styles, so it only adds depth on top of them. */
+
+/* type */
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+::selection{background:#d9e6fb;color:#0e1e36}
+body.dk-dark ::selection{background:#2c3d5e;color:#fff}
+:focus-visible{outline:2px solid oklch(0.55 0.17 256);outline-offset:3px}
+
+/* filled buttons: azure into a touch of violet, lit top edge, tinted shadow */
+a[style*="background: oklch(0.55 0.17 255)"],button[style*="background: oklch(0.55 0.17 255)"]{background-image:linear-gradient(135deg,oklch(0.57 0.17 256) 0%,oklch(0.53 0.18 268) 55%,oklch(0.50 0.19 284) 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.12),0 1px 2px rgba(14,30,54,.16),0 10px 22px -10px rgba(76,64,214,.55)!important;transition:transform .25s ease,box-shadow .25s ease,filter .2s ease}
+a[style*="background: oklch(0.55 0.17 255)"]:hover,button[style*="background: oklch(0.55 0.17 255)"]:hover{opacity:1;transform:translateY(-1px);background-image:linear-gradient(135deg,oklch(0.52 0.17 256) 0%,oklch(0.49 0.18 268) 55%,oklch(0.46 0.19 284) 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 4px rgba(14,30,54,.16),0 16px 30px -12px rgba(76,64,214,.6)!important}
+a[style*="background: oklch(0.55 0.17 255)"]:active,button[style*="background: oklch(0.55 0.17 255)"]:active{transform:none}
+
+/* navy bands and cards: a blue light top right, a violet one bottom left */
+section[style*="background: rgb(14, 30, 54)"]:not(.navy),div[style*="background: rgb(14, 30, 54)"][style*="border-radius: 2"]:not(.navy),div[style*="background: rgb(14, 30, 54)"][style*="padding: clamp"]:not(.navy){background-image:radial-gradient(900px 480px at 88% -10%,rgba(98,146,228,.17),rgba(98,146,228,0) 62%),radial-gradient(800px 460px at 6% 110%,rgba(124,77,219,.16),rgba(124,77,219,0) 60%),linear-gradient(180deg,#10223f 0%,#0c1a30 100%)!important}
+
+/* top bar: frosted glass (classes added by site-v2.js) */
+.nav-glass{background:rgba(255,255,255,.78)!important;-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-bottom-color:rgba(14,30,54,.07)!important}
+body.dk-dark .nav-glass{background:rgba(11,18,32,.78)!important;border-bottom-color:#1c2740!important}
+.nav-cta-m,.nav-menu{display:none}
+
+/* phones: one row (name, call button, menu); links open in a panel */
+@media(max-width:900px){
+  .nav-bar{flex-wrap:nowrap!important;gap:10px!important;padding-top:12px!important;padding-bottom:12px!important}
+  .nav-bar>a:first-child{margin-right:auto;font-size:17px!important}
+  .nav-bar>a:first-child img{width:28px!important;height:28px!important}
+  .nav-cta-m{display:inline-flex!important;padding:10px 16px!important;font-size:14px!important;border-radius:10px}
+  .nav-menu{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;flex:none;width:44px;height:44px;border-radius:12px;border:1px solid #e3e9f2;background:rgba(255,255,255,.7);cursor:pointer;padding:0}
+  .nav-menu span{display:block;width:18px;height:2px;border-radius:2px;background:#0e1e36;transition:transform .3s ease}
+  .nav-open .nav-menu span:first-child{transform:translateY(3.5px) rotate(45deg)}
+  .nav-open .nav-menu span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+  .nav-links{display:none!important}
+  .nav-open .nav-links{display:grid!important;grid-template-columns:minmax(0,1fr) auto;position:absolute;left:0;right:0;top:100%;box-sizing:border-box;width:auto!important;margin:0!important;gap:0!important;padding:8px clamp(20px,5vw,48px) 20px;background:#fff;border-bottom:1px solid #e3e9f2;box-shadow:0 24px 40px -24px rgba(14,30,54,.25);font-size:17px!important}
+  .nav-open .nav-links>a,.nav-open .nav-links>[data-menu]{grid-column:1/-1;padding:14px 0!important;border-bottom:1px solid #eef1f6}
+  .nav-open .nav-links [data-menu]>a{padding:0!important}
+  .nav-open .nav-links [data-menu] [data-drop],.nav-open .nav-links [data-menu] span{display:none!important}
+  .nav-open .nav-links [data-book="nav"]{display:none!important}
+  .nav-open .nav-links #palette-hint{margin-top:16px;justify-self:start;padding:10px 16px!important}
+  .nav-open .nav-links #palette-hint .pl-label{display:inline!important}
+  .nav-open .nav-links #theme-toggle{margin-top:16px;width:44px!important;height:44px!important}
+}
+@media(max-width:360px){.nav-cta-m{padding:9px 12px!important;font-size:13px!important}.nav-menu{width:40px;height:40px}.nav-bar{padding-left:16px!important;padding-right:16px!important}.nav-bar>a:first-child{font-size:15px!important}}
+body.dk-dark .nav-menu{background:rgba(19,28,46,.7);border-color:#243350}
+body.dk-dark .nav-menu span{background:#e6ecf7}
+body.dk-dark .nav-open .nav-links{background:#0b1220;border-color:#1c2740}
+body.dk-dark .nav-open .nav-links>a,body.dk-dark .nav-open .nav-links>[data-menu]{border-color:#1c2740}
+
+/* lead magnet form (checklist downloads) */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.lead-form{position:relative;display:flex;gap:10px;flex-wrap:wrap}
+.lead-input{flex:1 1 220px;min-width:0;font:inherit;font-size:15px;color:#0e1e36;background:#f7f9fc;border:1px solid #dfe6f0;border-radius:10px;padding:13px 14px;outline:none;transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
+.lead-input:focus{background:#fff;border-color:oklch(0.55 0.17 256);box-shadow:0 0 0 4px rgba(76,90,214,.14)}
+.lead-input[aria-invalid="true"]{border-color:#c2410c;box-shadow:0 0 0 4px rgba(194,65,12,.10)}
+.lead-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+.lead-btn{flex:none;font:inherit;font-size:15px;font-weight:700;color:#fff;border:0;border-radius:10px;padding:13px 20px;cursor:pointer;background-image:linear-gradient(135deg,oklch(0.57 0.17 256) 0%,oklch(0.53 0.18 268) 55%,oklch(0.50 0.19 284) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 22px -10px rgba(76,64,214,.55);transition:transform .25s ease,box-shadow .25s ease,filter .2s ease}
+.lead-btn:hover{transform:translateY(-1px);filter:brightness(.94)}
+.lead-btn:disabled{opacity:.7;cursor:default;transform:none}
+.lead-done .lead-form{display:none}
+.lead-done .lead-msg{color:#0e1e36!important;font-size:15px!important;font-weight:600}
+@media(max-width:480px){.lead-btn{width:100%}}
+body.dk-dark .lead-input{background:#0f1728;border-color:#243350;color:#e6ecf7}
+body.dk-dark .lead-done .lead-msg{color:#e6ecf7!important}
